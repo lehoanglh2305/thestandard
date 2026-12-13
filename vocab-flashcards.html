@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="vi" data-ts="study">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vocab Flashcards · The Standard</title>
+<meta name="description" content="Vocab Flashcards của The Standard: 1334 từ và cụm từ IELTS với thẻ lật, luyện viết chính tả và thử thách gõ nhanh. Từ vựng lấy từ Kho từ vựng của trang IELTS Writing.">
+<link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/vocab-flashcards.html">
+<meta property="og:site_name" content="The Standard">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/vocab-flashcards.html">
+<meta property="og:title" content="Vocab Flashcards · The Standard">
+<meta property="og:description" content="1334 từ và cụm từ IELTS: thẻ lật, luyện viết chính tả và thử thách gõ nhanh.">
+<meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og-home.jpg">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4e6cf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Layout: the shared student header, one narrow column (title, progress, set pills, three practice modes, one card with three buttons), then the shared footer.
+   Colours use the site tokens, so the navy and rose gold dark theme from shell.css applies without extra rules. */
+:root{
+  --cocoa:#4b2a22; --cream:#f4e6cf; --cobalt:#1f5bb5; --paper:#fffaf2; --mocha:#7a5648; --sand:#d9c3a3;
+  --ok:#1f4d14; --okBg:#9fd63c; --bad:#9b1c3c;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-sans:Barlow,Arial,sans-serif;
+  --radiusSm:6px; --radiusMd:16px; --radiusLg:28px; --radiusPill:999px;
+  --easeOut:cubic-bezier(.2,0,0,1); --easeSpring:cubic-bezier(.34,1.56,.64,1);
+  --shadow:0 2px 0 rgb(75 42 34 / .10),0 10px 20px -10px rgb(75 42 34 / .24);
+  color-scheme:light;
+}
+:root[data-ts="study"][data-theme="dark"]{--bad:#e8a0a8;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]){--bad:#e8a0a8;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--cocoa);font-family:var(--font-sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--cobalt);text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* shared site menu (same links and order as the other study pages) */
+.tsn{background:var(--cream);border-bottom:1px solid var(--sand)}
+.tsn-row{max-width:1200px;margin:0 auto;padding:0 16px;min-height:68px;display:flex;align-items:center;gap:12px}
+.tsn-brand{margin-right:auto;display:inline-flex;align-items:center;line-height:0}
+.tsn-brand img{height:26px;width:auto}
+.tsn-main{display:none}
+.tsn-links{display:flex;list-style:none;margin:0;padding:0;gap:4px}
+.tsn-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--cocoa);font:600 16px/1 var(--font-sans);text-decoration:none}
+.tsn-links a:hover{background:var(--paper)}
+.tsn-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1.5px solid var(--cocoa);border-radius:12px;background:transparent;color:var(--cocoa);cursor:pointer}
+.tsn-toggle svg{width:22px;height:22px}
+.tsn-panel{max-width:1200px;margin:0 auto;padding:0 16px 16px}
+.tsn-panel[hidden]{display:none}
+.tsn-panel a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--sand);color:var(--cocoa);font:700 22px/1.1 var(--font-display);text-decoration:none}
+.tsn a:focus-visible,.tsn button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+@media (min-width:640px){.tsn-row,.tsn-panel{padding-inline:32px}}
+@media (min-width:1024px){
+  .tsn-row{min-height:76px;padding-inline:48px}
+  .tsn-brand img{height:30px}
+  .tsn-main{display:block}
+  .tsn-toggle,.tsn-panel{display:none!important}
+}
+
+/* page */
+.fwrap{max-width:760px;margin:0 auto;padding:32px 16px 72px;display:flex;flex-direction:column;gap:24px}
+.ftop{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font:700 14px/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--mocha)}
+.ftop h1{font:800 clamp(40px,6vw,64px)/1 var(--font-display);color:var(--cocoa);letter-spacing:.005em}
+.ftop p{color:var(--mocha);font-size:18px;line-height:1.5}
+.progress{display:flex;align-items:center;gap:12px;font:600 16px/1.2 var(--font-sans);color:var(--cocoa)}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--paper);border:1px solid var(--sand);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--cobalt);border-radius:999px;transition:width .45s var(--easeOut)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fpill{font:600 16px/1 var(--font-sans);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--sand);background:var(--paper);color:var(--cocoa);cursor:pointer;transition:background-color .25s,border-color .25s,transform .15s}
+.fpill:hover{transform:translateY(-2px);border-color:var(--mocha)}
+.fpill[aria-pressed="true"]{background:var(--cocoa);border-color:var(--cocoa);color:var(--cream)}
+.fpill.shuffle{margin-left:auto}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:600 16px/1.2 var(--font-sans);color:var(--cocoa)}
+.filters select,.filters input{font:400 18px var(--font-sans);color:var(--cocoa);min-height:44px;padding:0 12px;border:1.5px solid var(--sand);border-radius:var(--radiusSm);background:var(--paper);min-width:0;flex:1 1 200px}
+.filters select:focus,.filters input:focus{outline:3px solid var(--cobalt);outline-offset:1px}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusMd);padding:6px}
+.mode{font:600 17px/1.1 var(--font-sans);min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--cocoa);cursor:pointer;padding:0 6px}
+.mode[aria-selected="true"]{background:var(--cocoa);color:var(--cream)}
+
+.counter{display:flex;justify-content:space-between;gap:12px;color:var(--mocha);font:600 16px/1.3 var(--font-sans);margin-bottom:8px}
+.scene{perspective:1400px}
+.card{display:grid;width:100%;transform-style:preserve-3d;transition:transform .45s var(--easeOut);cursor:pointer;border-radius:var(--radiusLg)}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusLg);padding:28px 24px;min-height:420px;box-shadow:var(--shadow)}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.word{font:800 clamp(44px,12vw,76px)/1.05 var(--font-display);color:var(--cocoa);overflow-wrap:anywhere}
+.word.md{font-size:clamp(34px,8vw,50px)}.word.sm{font-size:clamp(26px,6vw,34px);line-height:1.2}
+.badge{display:inline-flex;align-items:center;padding:2px 14px;border-radius:999px;background:var(--cream);border:1px solid var(--sand);color:var(--cocoa);font:600 16px/26px var(--font-sans)}
+.hint{color:var(--mocha);font-size:16px}
+.back{transform:rotateY(180deg);display:flex;flex-direction:column;gap:16px}
+.backtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.backword{font:800 32px/1.1 var(--font-display);color:var(--cocoa)}
+.backword.sm{font-size:24px}
+.plain{background:var(--cobalt);color:var(--cream);font:600 17px/1.3 var(--font-sans);border-radius:999px;padding:2px 16px}
+.meaning{font:600 21px/1.4 var(--font-sans)}
+.label{margin:0 0 4px;font:700 14px/1.3 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--mocha)}
+.back ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:19px;line-height:1.45}
+.cols{display:flex;flex-wrap:wrap;gap:8px}
+.tip{margin:0;padding:12px 16px;border-radius:var(--radiusMd);background:var(--cream);border:1px solid var(--sand);font-size:17px;line-height:1.5}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:420px;background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusLg);padding:24px}
+.empty h2{font:800 30px/1.1 var(--font-display)}
+.empty p{color:var(--mocha)}
+.actions{display:flex;gap:12px;margin-top:16px}
+.fbtn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 16px;border:2px solid transparent;border-radius:var(--radiusMd);font:600 18px/1.1 var(--font-sans);cursor:pointer;transition:transform .15s,background-color .25s,box-shadow .25s}
+.fbtn:not(:disabled):hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.fbtn:not(:disabled):active{transform:scale(.97);box-shadow:none}
+.fbtn.primary{background:var(--cocoa);border-color:var(--cocoa);color:var(--cream)}
+.fbtn.secondary{background:var(--paper);color:var(--cocoa);border-color:var(--cocoa)}
+.fbtn.soft{background:var(--cobalt);border-color:var(--cobalt);color:var(--cream)}
+.fbtn:disabled{background:transparent;color:var(--mocha);border-color:var(--sand);cursor:not-allowed;opacity:.7}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.link{font:600 16px/1.2 var(--font-sans);background:none;border:0;color:var(--cobalt);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 4px}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.scene{animation:fadeup .45s var(--easeOut) both}
+
+.panel{background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusLg);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.panel .label{margin:0}
+.clue{margin:0;font:600 21px/1.4 var(--font-sans)}
+.cloze{margin:0;font-size:19px;line-height:1.5;padding:12px 16px;background:var(--cream);border-radius:var(--radiusSm)}
+.hintline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mocha);font-size:16px}
+.letters{font:700 26px/1.2 var(--font-display);letter-spacing:.2em;color:var(--cocoa);overflow-wrap:anywhere}
+.typein{font:400 22px var(--font-sans);color:var(--cocoa);width:100%;min-height:60px;padding:0 16px;border:2px solid var(--sand);border-radius:var(--radiusMd);background:var(--paper)}
+.typein:focus{outline:3px solid var(--cobalt);outline-offset:1px}
+.typein.ok{border-color:var(--ok);background:color-mix(in srgb,var(--okBg) 30%,var(--paper))}
+.typein.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.fb{margin:0;min-height:30px;font:600 18px/1.4 var(--font-sans)}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.answer{font:800 26px/1.1 var(--font-display);color:var(--cocoa)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--cream);border:1px solid var(--sand);border-radius:var(--radiusMd);padding:10px 12px;text-align:center}
+.stat b{display:block;font:800 32px/1.1 var(--font-display);color:var(--cocoa);font-variant-numeric:tabular-nums}
+.stat span{font:700 13px/1.3 var(--font-display);color:var(--mocha);text-transform:uppercase;letter-spacing:.12em}
+.stat.low b{color:var(--bad)}
+.target{font:800 clamp(34px,9vw,56px)/1.15 var(--font-display);color:var(--cocoa);text-align:center;overflow-wrap:anywhere;min-height:66px}
+.target .done{color:var(--ok)}.target .err{color:var(--bad);text-decoration:underline}
+.timebar{height:12px;border-radius:999px;background:var(--cream);border:1px solid var(--sand);overflow:hidden}
+.timebar i{display:block;height:100%;width:100%;background:var(--cobalt);border-radius:999px;transition:width 1s linear}
+.timebar.low i{background:var(--bad)}
+.durs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:600 16px/1.2 var(--font-sans);color:var(--cocoa)}
+.fres{text-align:center;display:flex;flex-direction:column;gap:6px}
+.fres h2{font:800 32px/1.1 var(--font-display)}
+.missed{margin:0;padding-left:22px;font-size:18px;text-align:left}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.pop{animation:pop .45s var(--easeSpring)}
+
+details{background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusMd);padding:4px 16px}
+summary{font:700 22px/1.2 var(--font-display);color:var(--cocoa);cursor:pointer;min-height:52px;display:flex;align-items:center}
+.tablewrap{overflow-x:auto;padding-bottom:12px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:480px;font-size:17px;line-height:1.4;border-radius:var(--radiusMd);overflow:hidden}
+th{background:var(--cocoa);color:var(--cream);text-align:left;padding:10px 14px;font:700 15px/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
+td{padding:10px 14px;border-top:1px solid var(--sand)}
+tr:nth-child(even) td{background:var(--cream)}
+td.formal{font-weight:600;color:var(--cocoa)}
+.st{display:inline-block;border-radius:999px;padding:0 12px;font:600 15px/1.6 var(--font-sans)}
+.st.known{background:var(--cobalt);color:var(--cream)}
+.st.learning{border:1.5px solid var(--mocha);color:var(--cocoa)}
+.st.new{color:var(--mocha);font-weight:400}
+.reset{align-self:flex-start}
+
+@media (max-width:520px){
+  .face{padding:22px 16px;min-height:460px}
+  .back ul{font-size:18px}
+  .meaning{font-size:19px}
+  .fbtn{font-size:16px}
+  .fpill{padding:0 14px}
+  .panel{padding:18px 16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="assets/footer.css?v=20261110a">
+<script src="assets/theme.js?v=20261115a"></script>
+<link rel="stylesheet" href="assets/shell.css?v=20261115a">
+</head>
+<body>
+<header class="tsn">
+    <div class="tsn-row">
+      <a class="tsn-brand" href="./" aria-label="The Standard, trang chủ"><img class="mark-light" alt="The Standard." src="assets/logo-black.png" width="760" height="96"><img class="mark-dark" alt="" src="assets/logo-white.png" width="760" height="96"></a>
+      <nav class="tsn-main" aria-label="Học tập"><ul class="tsn-links"><li><a href="./">Trang chủ</a></li><li><a href="route-map.html">Lộ trình A1 đến C2</a></li><li><a href="learning-hub.html">Tự học</a></li><li><a href="writing.html">IELTS Writing</a></li><li><a href="lo-trinh-ielts.html">Lộ trình IELTS</a></li><li><a href="vocab-flashcards.html" aria-current="page">Vocab Flashcards</a></li></ul></nav>
+      <button type="button" class="themeb" data-theme-btn></button>
+      
+      <button type="button" class="tsn-toggle" aria-expanded="false" aria-controls="tsnPanel" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="tsn-panel" id="tsnPanel" hidden><a href="./">Trang chủ</a><a href="route-map.html">Lộ trình A1 đến C2</a><a href="learning-hub.html">Tự học</a><a href="writing.html">IELTS Writing</a><a href="lo-trinh-ielts.html">Lộ trình IELTS</a><a href="vocab-flashcards.html" aria-current="page">Vocab Flashcards</a></div>
+  </header>
+
+<div class="eng-band eng-cobalt eng-land" role="presentation"></div>
+<main class="fwrap" lang="en" id="main">
+<header class="ftop">
+  <span class="eyebrow">IELTS vocabulary</span>
+  <h1>Vocab Flashcards</h1>
+  <p>Tap a card to flip it. <span id="total" class="num">1334</span> cards in 8 sets. Parts 1 to 7 come from the Kho từ vựng on the <a href="writing.html">IELTS Writing</a> page.</p>
+</header>
+<section aria-label="Deck settings" style="display:flex;flex-direction:column;gap:14px">
+  <div class="progress"><span id="progressText" class="num">Known 0 of 1334</span><div class="bar"><i id="progressBar"></i></div></div>
+  <div class="pills" id="pills" role="group" aria-label="Choose a set"></div>
+  <div class="filters">
+    <label for="subSel">Group</label><select id="subSel"></select>
+    <label for="q" class="vh">Search</label><input id="q" type="search" placeholder="Search a word">
+  </div>
+</section>
+
+<div class="modes" role="tablist" aria-label="Practice mode">
+  <button class="mode" role="tab" id="m-cards" aria-selected="true" type="button">Flashcards</button>
+  <button class="mode" role="tab" id="m-spell" aria-selected="false" type="button">Spelling</button>
+  <button class="mode" role="tab" id="m-speed" aria-selected="false" type="button">Speed challenge</button>
+</div>
+<section aria-label="Flashcard" id="sec-cards">
+  <div class="counter"><span id="groupName">All words</span><span id="counter" class="num">1 / 1334</span></div>
+  <div id="stage"></div>
+  <div class="actions">
+    <button class="fbtn secondary" id="learnBtn" type="button">Still learning</button>
+    <button class="fbtn soft" id="knownBtn" type="button">Got it</button>
+  </div>
+  <div class="actions">
+    <button class="fbtn primary" id="flipBtn" type="button">Show meaning</button>
+  </div>
+  <div class="nav">
+    <button class="link" id="prevBtn" type="button">Previous</button>
+    <button class="link" id="nextBtn" type="button">Next</button>
+  </div>
+</section>
+
+<section aria-label="Spelling practice" id="sec-spell" hidden>
+  <div class="counter"><span id="spGroup">Spelling</span><span id="spCounter" class="num">1 / 1</span></div>
+  <div class="panel" id="spPanel">
+    <p class="label">Type the word or phrase that fits</p>
+    <div class="hintline"><span class="badge" id="spPos">noun</span><span id="spLen"></span></div>
+    <p class="clue" id="spClue"></p>
+    <p class="cloze" id="spEx"></p>
+    <div class="letters" id="spLetters" aria-live="polite"></div>
+    <label for="spInput" class="vh">Your answer</label>
+    <input class="typein" id="spInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type, then press Enter">
+    <p class="fb" id="spFb" aria-live="polite"></p>
+    <div class="actions" style="margin-top:0">
+      <button class="fbtn secondary" id="spHint" type="button">Show a letter</button>
+      <button class="fbtn primary" id="spCheck" type="button">Check</button>
+    </div>
+    <div class="nav" style="margin-top:0">
+      <button class="link" id="spSkip" type="button">Skip this word</button>
+      <span id="spScore" class="num" style="font:600 16px/1.2 var(--font-sans);align-self:center"></span>
+    </div>
+  </div>
+  <p class="hint" style="margin:10px 0 0">Words you misspell are added to Still learning.</p>
+</section>
+
+<section aria-label="Speed typing challenge" id="sec-speed" hidden>
+  <div class="counter"><span id="spdGroup">Speed challenge</span><span id="spdPool" class="num"></span></div>
+  <div class="panel">
+    <div class="stats">
+      <div class="stat" id="stTime"><b id="spdTime">60</b><span>Seconds</span></div>
+      <div class="stat"><b id="spdScore">0</b><span>Words</span></div>
+      <div class="stat"><b id="spdWpm">0</b><span>WPM</span></div>
+    </div>
+    <div class="timebar" id="spdBarWrap"><i id="spdBar"></i></div>
+    <div id="spdStart" class="fres">
+      <h2>Type as many words as you can</h2>
+      <p class="hint" style="margin:0">Each word changes as soon as you type it correctly. Spelling must be exact.</p>
+      <div class="durs" style="justify-content:center;margin-top:8px" role="group" aria-label="Time limit">
+        <span>Time:</span>
+        <button class="fpill" type="button" data-d="30" aria-pressed="false">30 s</button>
+        <button class="fpill" type="button" data-d="60" aria-pressed="true">60 s</button>
+        <button class="fpill" type="button" data-d="90" aria-pressed="false">90 s</button>
+      </div>
+      <p class="hint" style="margin:0" id="spdBest"></p>
+    </div>
+    <div id="spdPlay" hidden>
+      <div class="target" id="spdTarget" aria-live="polite"></div>
+      <label for="spdInput" class="vh">Type the word</label>
+      <input class="typein" id="spdInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing">
+    </div>
+    <div id="spdEnd" class="fres" hidden>
+      <h2 id="spdEndTitle">Time is up</h2>
+      <p class="clue" id="spdEndText" style="font-weight:400"></p>
+      <div id="spdMissWrap"><p class="label">Practise these again</p><ul class="missed" id="spdMissed"></ul></div>
+    </div>
+    <div class="actions" style="margin-top:0">
+      <button class="fbtn primary" id="spdGo" type="button">Start</button>
+    </div>
+  </div>
+</section>
+
+<details id="allList">
+  <summary>See all cards in this set (<span id="total2" class="num">0</span>)</summary>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Word or phrase</th><th>Basic form</th><th>Type</th><th>Status</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</details>
+<div><button class="link reset" id="resetBtn" type="button">Reset progress</button></div>
+</main>
+<footer class="sf sf-eng sf-ink-cobalt sf-e-field">
+  <div class="sf-ticker" aria-hidden="true"><div class="sf-ticker-track"><div class="sf-ticker-group"><span>IELTS</span><i></i><span>TOEIC</span><i></i><span>APTIS</span><i></i><span>Foundation</span><i></i><span data-fvi="1 kèm 1" data-fen="1 on 1">1 kèm 1</span><i></i><span>Online</span><i></i><span>Lê Hoàng</span><i></i></div><div class="sf-ticker-group"><span>IELTS</span><i></i><span>TOEIC</span><i></i><span>APTIS</span><i></i><span>Foundation</span><i></i><span data-fvi="1 kèm 1" data-fen="1 on 1">1 kèm 1</span><i></i><span>Online</span><i></i><span>Lê Hoàng</span><i></i></div></div></div>
+  <div class="sf-inner">
+    <div class="sf-cta">
+      <div class="sf-cta-text">
+        <p class="sf-kicker" data-fvi="Học 1 kèm 1 cùng Lê Hoàng" data-fen="One to one with Lê Hoàng">Học 1 kèm 1 cùng Lê Hoàng</p>
+        <h2 class="sf-head" data-fvi="Đi từng bước đến đúng đích" data-fen="One step at a time, to the right goal">Đi từng bước đến đúng đích</h2>
+      </div>
+      <div class="sf-actions">
+        <a class="sf-btn sf-btn-main" href="https://zalo.me/0382308059" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-fvi="Nhắn Zalo" data-fen="Message on Zalo">Nhắn Zalo</span></a>
+        <a class="sf-btn sf-btn-ghost" href="mailto:lehoang.lh2305@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Gửi email" data-fen="Send email">Gửi email</span></a>
+      </div>
+    </div>
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <img class="sf-logo" src="assets/logo-white.png" alt="The Standard" width="760" height="96">
+        <p class="sf-tag" data-fvi="Từng bước, đúng lộ trình, đến đúng đích." data-fen="Step by step, on the right route, to the right goal.">Từng bước, đúng lộ trình, đến đúng đích.</p>
+        <ul class="sf-contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Zalo 0382308059</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>lehoang.lh2305@gmail.com</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Online toàn quốc, offline tại Gò Vấp" data-fen="Online nationwide, offline in Gò Vấp">Online toàn quốc, offline tại Gò Vấp</span></li>
+        </ul>
+      </div>
+      <nav class="sf-col" aria-label="Khoá học" data-fvl="Khoá học" data-fel="Courses">
+        <h3 data-fvi="Khoá học" data-fen="Courses">Khoá học</h3>
+        <a href="index.html#services">IELTS</a>
+        <a href="index.html#services">TOEIC</a>
+        <a href="index.html#services">APTIS</a>
+        <a href="index.html#services" data-fvi="Tiếng Anh nền tảng" data-fen="Foundation English">Tiếng Anh nền tảng</a>
+      </nav>
+      <nav class="sf-col" aria-label="Học liệu" data-fvl="Học liệu" data-fel="Resources">
+        <h3 data-fvi="Học liệu" data-fen="Resources">Học liệu</h3>
+        <a href="route-map.html" data-fvi="Lộ trình" data-fen="Route map">Lộ trình</a>
+        <a href="learning-hub.html" data-fvi="Tự học" data-fen="Self study">Tự học</a>
+      </nav>
+      <nav class="sf-col" aria-label="Về tôi" data-fvl="Về tôi" data-fel="About">
+        <h3 data-fvi="Về tôi" data-fen="About">Về tôi</h3>
+        <a href="index.html#about" data-fvi="Giới thiệu" data-fen="About me">Giới thiệu</a>
+        <a href="index.html#how" data-fvi="Cách học" data-fen="How it works">Cách học</a>
+        <a href="index.html#apply" data-fvi="Đăng ký học" data-fen="Apply">Đăng ký học</a>
+      </nav>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <p data-fvi="© 2026 The Standard. Bảo lưu mọi quyền." data-fen="© 2026 The Standard. All rights reserved.">© 2026 The Standard. Bảo lưu mọi quyền.</p>
+    <p data-fvi="Lê Hoàng, Thạc sĩ TESOL, Đại học York" data-fen="Lê Hoàng, MA TESOL, University of York">Lê Hoàng, Thạc sĩ TESOL, Đại học York</p>
+  </div>
+</footer>
+<script src="assets/footer.js?v=20261115a" defer></script>
+<script src="assets/vocab-flashcards-deck.js?v=20261213a"></script>
+<script>
+var DECKALL = window.DECK || [];
+var PARTS = [
+ {id:"F", label:"Formal words", name:"Formal words"},
+ {id:"1", label:"Part 1 Upgrades", name:"Part 1. Word upgrade ladders"},
+ {id:"2", label:"Part 2 Topics", name:"Part 2. Topic words, three levels"},
+ {id:"3", label:"Part 3 Collocations", name:"Part 3. Collocation maps"},
+ {id:"4", label:"Part 4 Academic", name:"Part 4. Academic words"},
+ {id:"5", label:"Part 5 Phrases", name:"Part 5. Phrase bank"},
+ {id:"6", label:"Part 6 Traps", name:"Part 6. Traps and confusing pairs"},
+ {id:"7", label:"Part 7 Teacher list", name:"Part 7. Teacher word list"},
+ {id:"L", label:"Still learning", name:"Words still learning"}
+];
+var KEY = "ielts-formal-words-v1";
+var marks = {};
+try { marks = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { marks = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} }
+function kid(c){ return c.p === "F" ? c.w : c.p + "|" + c.s + "|" + c.w; }
+
+var state = {part:"F", sub:"", q:"", shuffle:false, deck:[], i:0, flipped:false};
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function shuffled(a){ var b=a.slice(); for (var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+function inPart(c){ return state.part === "L" ? marks[kid(c)] === "learning" : c.p === state.part; }
+function subsOf(){ var seen = [], out = []; DECKALL.forEach(function(c){ if (inPart(c) && seen.indexOf(c.s) < 0) { seen.push(c.s); out.push(c.s); } }); return out; }
+function renderSubs(){
+  var sel = $("subSel"), subs = subsOf();
+  sel.innerHTML = '<option value="">All groups (' + subs.length + ')</option>' + subs.map(function(s){
+    var n = DECKALL.filter(function(c){ return inPart(c) && c.s === s; }).length;
+    return '<option value="' + esc(s) + '"' + (s === state.sub ? " selected" : "") + '>' + esc(s) + ' (' + n + ')</option>';
+  }).join("");
+  sel.disabled = subs.length < 2;
+}
+function build(){
+  var q = state.q.trim().toLowerCase();
+  var list = DECKALL.filter(function(c){
+    if (q) return (c.w + " " + c.pl).toLowerCase().indexOf(q) >= 0;
+    return inPart(c) && (!state.sub || c.s === state.sub);
+  });
+  if (state.shuffle) list = shuffled(list);
+  state.deck = list; state.i = 0; state.flipped = false;
+  renderSubs(); render();
+}
+function renderPills(){
+  var box = $("pills"); box.innerHTML = "";
+  PARTS.forEach(function(m){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "fpill"; b.textContent = m.label;
+    b.setAttribute("aria-pressed", String(!state.q && state.part === m.id));
+    b.addEventListener("click", function(){ state.part = m.id; state.sub = ""; state.q = ""; $("q").value = ""; build(); });
+    box.appendChild(b);
+  });
+  var s = document.createElement("button");
+  s.type = "button"; s.className = "fpill shuffle"; s.textContent = "Shuffle";
+  s.setAttribute("aria-pressed", String(state.shuffle));
+  s.addEventListener("click", function(){ state.shuffle = !state.shuffle; build(); });
+  box.appendChild(s);
+}
+function sizeClass(w){ return w.length > 34 ? " sm" : w.length > 16 ? " md" : ""; }
+function li(t){ return "<li>" + esc(t) + "</li>"; }
+function render(){
+  renderPills();
+  var knownAll = DECKALL.filter(function(c){ return marks[kid(c)] === "known"; }).length;
+  $("progressText").textContent = "Known " + knownAll + " of " + DECKALL.length;
+  $("progressBar").style.width = (knownAll / DECKALL.length * 100) + "%";
+  var part = PARTS.filter(function(p){ return p.id === state.part; })[0];
+  $("groupName").textContent = state.q ? 'Search: ' + state.q : (part.name + (state.sub ? ", " + state.sub : ""));
+
+  var stage = $("stage"), has = state.deck.length > 0;
+  ["prevBtn","nextBtn","flipBtn","learnBtn","knownBtn"].forEach(function(id){ $(id).disabled = !has; });
+  if (!has) {
+    $("counter").textContent = "0 / 0";
+    stage.innerHTML = state.q ? '<div class="empty"><h2>No match</h2><p>Try a shorter word, or clear the search box.</p></div>'
+      : '<div class="empty"><h2>No cards here yet</h2><p>Mark a card as Still learning and it will show up here.</p></div>';
+  } else {
+    var c = state.deck[state.i];
+    $("counter").textContent = (state.i + 1) + " / " + state.deck.length;
+    var back = '<div class="backtop"><span class="backword' + (c.w.length > 34 ? " sm" : "") + '">' + esc(c.w) + '</span>' +
+        (c.pl ? '<span class="plain">' + esc(c.pll) + ': ' + esc(c.pl) + '</span>' : '') + '</div>' +
+        (c.m ? '<p class="meaning">' + esc(c.m) + '</p>' : '') +
+        (c.ex.length ? '<div><p class="label">' + (c.ex.length > 1 ? 'Examples' : 'Example') + '</p><ul>' + c.ex.map(li).join("") + '</ul></div>' : '') +
+        (c.col.length ? '<div><p class="label">' + (c.p === "2" ? 'Topic collocations' : 'Collocations and patterns') + '</p><div class="cols">' + c.col.map(function(x){ return '<span class="badge">' + esc(x) + '</span>'; }).join("") + '</div></div>' : '') +
+        (c.tip ? '<p class="tip"><b>Tip:</b> ' + esc(c.tip) + '</p>' : '');
+    stage.innerHTML =
+      '<div class="scene"><div class="card' + (state.flipped ? " flipped" : "") + '" id="card" role="button" tabindex="0" aria-label="Flashcard for ' + esc(c.w) + '. Press to flip.">' +
+        '<div class="face front" aria-hidden="' + state.flipped + '">' +
+          '<div class="word' + sizeClass(c.w) + '">' + esc(c.w) + '</div>' +
+          (c.pos ? '<span class="badge">' + esc(c.pos) + '</span>' : '') +
+          '<div class="hint">' + esc(c.s) + '</div>' +
+        '</div>' +
+        '<div class="face back" aria-hidden="' + (!state.flipped) + '">' + back + '</div>' +
+      '</div></div>';
+    $("card").addEventListener("click", flip);
+  }
+  $("flipBtn").textContent = state.flipped ? "Show word" : "Show meaning";
+  renderTable();
+}
+function renderTable(){
+  $("total2").textContent = state.deck.length;
+  $("tbody").innerHTML = state.deck.map(function(c){
+    var s = marks[kid(c)];
+    var st = s === "known" ? '<span class="st known">Known</span>' : s === "learning" ? '<span class="st learning">Still learning</span>' : '<span class="st new">New</span>';
+    return '<tr><td class="formal">' + esc(c.w) + '</td><td>' + esc(c.pl) + '</td><td>' + esc(c.pos) + '</td><td>' + st + '</td></tr>';
+  }).join("");
+}
+function flip(){
+  if (!state.deck.length) return;
+  state.flipped = !state.flipped;
+  var card = $("card"); if (!card) return;
+  card.classList.toggle("flipped", state.flipped);
+  var faces = card.querySelectorAll(".face");
+  faces[0].setAttribute("aria-hidden", String(state.flipped)); faces[1].setAttribute("aria-hidden", String(!state.flipped));
+  $("flipBtn").textContent = state.flipped ? "Show word" : "Show meaning";
+}
+function go(d){ if (!state.deck.length) return; state.i = (state.i + d + state.deck.length) % state.deck.length; state.flipped = false; render(); }
+function mark(v){
+  if (!state.deck.length) return;
+  var c = state.deck[state.i]; marks[kid(c)] = v; save();
+  if (state.part === "L" && !state.q && v === "known") { state.deck.splice(state.i, 1); if (state.i >= state.deck.length) state.i = 0; state.flipped = false; renderSubs(); render(); }
+  else go(1);
+}
+$("prevBtn").addEventListener("click", function(){ go(-1); });
+$("nextBtn").addEventListener("click", function(){ go(1); });
+$("flipBtn").addEventListener("click", flip);
+$("knownBtn").addEventListener("click", function(){ mark("known"); });
+$("learnBtn").addEventListener("click", function(){ mark("learning"); });
+$("resetBtn").addEventListener("click", function(){ marks = {}; save(); build(); });
+$("subSel").addEventListener("change", function(e){ state.sub = e.target.value; build(); });
+var qt; $("q").addEventListener("input", function(e){ clearTimeout(qt); qt = setTimeout(function(){ state.q = e.target.value; build(); }, 200); });
+document.addEventListener("keydown", function(e){
+  var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "SELECT")) return; if (typeof mode !== "undefined" && mode !== "cards") return;
+  var onCard = t && t.id === "card", onBody = t === document.body;
+  if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+  else if ((e.key === " " || e.key === "Enter") && (onCard || onBody)) { flip(); e.preventDefault(); }
+});
+
+/* ===== Practice modes ===== */
+var mode = "cards";
+function norm(s){ return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?]+$/,""); }
+function alts(w){ var a = w.split(/,\s+|\s+or\s+|\s*\/\s*/).map(norm).filter(Boolean); a.unshift(norm(w)); return a; }
+function spellable(c){ return c.w.indexOf("...") < 0 && c.w.length <= 40; }
+function rxEsc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+function mask(text, c){
+  var parts = c.w.split(/,\s+|\s+or\s+|\s*\/\s*/).concat([c.w]).filter(function(x){ return x.length > 1; }).sort(function(a,b){ return b.length - a.length; });
+  var out = text;
+  parts.forEach(function(p){ out = out.replace(new RegExp(rxEsc(p), "gi"), "_____"); });
+  return out;
+}
+function setMode(m){
+  mode = m;
+  [["cards","m-cards","sec-cards"],["spell","m-spell","sec-spell"],["speed","m-speed","sec-speed"]].forEach(function(x){
+    $(x[1]).setAttribute("aria-selected", String(x[0] === m)); $(x[2]).hidden = x[0] !== m;
+  });
+  $("allList").hidden = m !== "cards";
+  if (m !== "speed") stopSpeed(false);
+  if (m === "spell") startSpell();
+  if (m === "speed") resetSpeed();
+}
+$("m-cards").addEventListener("click", function(){ setMode("cards"); });
+$("m-spell").addEventListener("click", function(){ setMode("spell"); });
+$("m-speed").addEventListener("click", function(){ setMode("speed"); });
+
+/* Spelling */
+var sp = {list:[], i:0, shown:0, tries:0, right:0, done:0, locked:false};
+function startSpell(){
+  sp.list = shuffled(state.deck.filter(spellable)); sp.i = 0; sp.right = 0; sp.done = 0;
+  $("spGroup").textContent = "Spelling: " + $("groupName").textContent;
+  showSpell();
+}
+function showSpell(){
+  var has = sp.list.length > 0;
+  ["spHint","spCheck","spSkip","spInput"].forEach(function(id){ $(id).disabled = !has; });
+  if (!has) {
+    $("spCounter").textContent = "0 / 0"; $("spPos").textContent = "";
+    $("spClue").textContent = "No words to spell in this set. Choose another set or group.";
+    $("spEx").hidden = true; $("spLetters").textContent = ""; $("spLen").textContent = ""; $("spFb").textContent = ""; $("spScore").textContent = "";
+    return;
+  }
+  var c = sp.list[sp.i]; sp.shown = 0; sp.tries = 0; sp.locked = false;
+  $("spCounter").textContent = (sp.i + 1) + " / " + sp.list.length;
+  $("spPos").textContent = c.pos || "word"; $("spPos").hidden = !c.pos;
+  var a = c.w.split(/,\s+|\s+or\s+|\s*\/\s*/);
+  $("spLen").textContent = a.length > 1 ? "Any one of " + a.length + " answers is fine" : c.w.length + " characters" + (c.w.indexOf(" ") >= 0 ? ", " + c.w.split(" ").length + " words" : "");
+  var clue = c.m ? mask(c.m, c) : "";
+  if (c.pl) clue = (c.pll === "avoid" ? "Correct this: " : "Better word for: ") + c.pl + (clue ? ". " + clue : "");
+  $("spClue").textContent = clue || "Type the word.";
+  var ex = c.ex.length ? mask(c.ex[0], c) : "";
+  $("spEx").textContent = ex; $("spEx").hidden = !ex || ex === c.ex[0];
+  $("spLetters").textContent = ""; $("spFb").textContent = ""; $("spFb").className = "fb";
+  var inp = $("spInput"); inp.value = ""; inp.className = "typein"; inp.placeholder = "Type, then press Enter";
+  $("spCheck").textContent = "Check";
+  $("spScore").textContent = sp.done ? "Right first time: " + sp.right + " of " + sp.done : "";
+  try { inp.focus({preventScroll:true}); } catch (e) {}
+}
+function spLettersShow(){
+  var w = sp.list[sp.i].w, out = "";
+  for (var k = 0; k < w.length; k++) out += (k < sp.shown || w[k] === " " || w[k] === ",") ? w[k] : "_";
+  $("spLetters").textContent = out;
+}
+$("spHint").addEventListener("click", function(){
+  if (!sp.list.length || sp.locked) return;
+  var w = sp.list[sp.i].w; sp.shown = Math.min(w.length, sp.shown + 1);
+  while (sp.shown < w.length && w[sp.shown - 1] === " ") sp.shown++;
+  spLettersShow(); $("spInput").focus();
+});
+function spNext(){ sp.i++; if (sp.i >= sp.list.length) { sp.list = shuffled(sp.list); sp.i = 0; } showSpell(); }
+function spCheck(){
+  if (!sp.list.length) return;
+  var c = sp.list[sp.i], inp = $("spInput"), fb = $("spFb"), v = norm(inp.value);
+  if (sp.locked) { if (v === norm(c.w)) { spNext(); } else { inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); fb.textContent = "Copy the answer exactly to continue: " + c.w; } return; }
+  if (!v) return;
+  if (alts(c.w).indexOf(v) >= 0) {
+    sp.done++; if (sp.tries === 0 && sp.shown === 0) sp.right++;
+    inp.className = "typein ok pop"; fb.className = "fb ok"; fb.textContent = "Correct. " + c.w;
+    $("spScore").textContent = "Right first time: " + sp.right + " of " + sp.done;
+    sp.locked = true; inp.blur();
+    setTimeout(function(){ if (sp.list[sp.i] === c) spNext(); }, 900);
+    return;
+  }
+  sp.tries++;
+  marks[kid(c)] = "learning"; save();
+  inp.className = "typein bad"; void inp.offsetWidth; inp.classList.add("shake");
+  fb.className = "fb bad";
+  if (sp.tries >= 3) {
+    sp.done++; sp.locked = true;
+    fb.innerHTML = 'The answer is <span class="answer">' + esc(c.w) + '</span>. Type it once to continue.';
+    inp.value = ""; inp.placeholder = "Type the answer"; $("spCheck").textContent = "Continue";
+  } else {
+    fb.textContent = "Not quite. " + (3 - sp.tries) + (3 - sp.tries === 1 ? " try" : " tries") + " left. Use Show a letter if you are stuck.";
+  }
+}
+$("spCheck").addEventListener("click", function(){ if (sp.locked && $("spFb").className === "fb ok") return; spCheck(); });
+$("spInput").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); if (sp.locked && $("spFb").className === "fb ok") return; spCheck(); } });
+$("spSkip").addEventListener("click", function(){ if (!sp.list.length) return; var c = sp.list[sp.i]; marks[kid(c)] = "learning"; save(); sp.done++; spNext(); });
+
+/* Speed challenge */
+var BESTKEY = "ielts-speed-best-v1", best = {};
+try { best = JSON.parse(localStorage.getItem(BESTKEY) || "{}") || {}; } catch (e) { best = {}; }
+var spd = {dur:60, left:60, timer:null, pool:[], cur:null, score:0, chars:0, typed:0, errs:0, missed:[], running:false};
+function speedKey(){ return state.q ? "search" : state.part + "|" + state.sub + "|" + spd.dur; }
+function speedPool(){ return state.deck.filter(function(c){ return c.w.indexOf("...") < 0 && c.w.length <= 24; }); }
+function resetSpeed(){
+  stopSpeed(false);
+  spd.pool = speedPool();
+  $("spdGroup").textContent = "Speed: " + $("groupName").textContent;
+  $("spdPool").textContent = spd.pool.length + " words";
+  $("spdTime").textContent = spd.dur; $("spdScore").textContent = "0"; $("spdWpm").textContent = "0";
+  $("spdBar").style.transition = "none"; $("spdBar").style.width = "100%"; $("spdBarWrap").classList.remove("low"); $("stTime").classList.remove("low");
+  $("spdStart").hidden = false; $("spdPlay").hidden = true; $("spdEnd").hidden = true;
+  var b = best[speedKey()];
+  $("spdBest").textContent = spd.pool.length ? (b ? "Your best here: " + b.score + " words, " + b.wpm + " WPM" : "No best score yet for this set.") : "No short words in this set. Choose another set or group.";
+  $("spdGo").textContent = "Start"; $("spdGo").disabled = !spd.pool.length;
+}
+document.querySelectorAll("[data-d]").forEach(function(b){
+  b.addEventListener("click", function(){
+    spd.dur = +b.getAttribute("data-d");
+    document.querySelectorAll("[data-d]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+    resetSpeed();
+  });
+});
+function pickWord(){
+  var c; do { c = spd.pool[Math.floor(Math.random() * spd.pool.length)]; } while (spd.pool.length > 1 && c === spd.cur);
+  spd.cur = c; drawTarget("");
+}
+function drawTarget(v){
+  var w = spd.cur.w, ok = 0, nv = v.replace(/[’‘]/g,"'"), nw = w.replace(/[’‘]/g,"'");
+  while (ok < nv.length && ok < nw.length && nv[ok].toLowerCase() === nw[ok].toLowerCase()) ok++;
+  var bad = nv.length > ok;
+  $("spdTarget").innerHTML = '<span class="done">' + esc(w.slice(0, ok)) + '</span>' + (bad ? '<span class="err">' + esc(w.slice(ok, ok + 1) || " ") + '</span>' + esc(w.slice(ok + 1)) : esc(w.slice(ok)));
+  return bad;
+}
+function startSpeed(){
+  spd.pool = speedPool(); if (!spd.pool.length) return;
+  spd.left = spd.dur; spd.score = 0; spd.chars = 0; spd.typed = 0; spd.errs = 0; spd.missed = []; spd.running = true; spd.cur = null;
+  $("spdStart").hidden = true; $("spdEnd").hidden = true; $("spdPlay").hidden = false;
+  $("spdScore").textContent = "0"; $("spdWpm").textContent = "0"; $("spdTime").textContent = spd.left;
+  $("spdBar").style.transition = "none"; $("spdBar").style.width = "100%"; void $("spdBar").offsetWidth; $("spdBar").style.transition = "";
+  $("spdGo").textContent = "Stop";
+  pickWord(); var inp = $("spdInput"); inp.value = ""; inp.className = "typein"; inp.focus();
+  spd.timer = setInterval(function(){
+    spd.left--; $("spdTime").textContent = spd.left;
+    $("spdBar").style.width = (spd.left / spd.dur * 100) + "%";
+    var low = spd.left <= 10; $("spdBarWrap").classList.toggle("low", low); $("stTime").classList.toggle("low", low);
+    var mins = (spd.dur - spd.left) / 60; $("spdWpm").textContent = mins > 0 ? Math.round(spd.chars / 5 / mins) : 0;
+    if (spd.left <= 0) stopSpeed(true);
+  }, 1000);
+}
+function stopSpeed(show){
+  if (spd.timer) { clearInterval(spd.timer); spd.timer = null; }
+  if (!spd.running) return; spd.running = false;
+  if (!show) return;
+  if (spd.cur && $("spdInput").value) spd.missed.push(spd.cur.w);
+  var used = (spd.dur - Math.max(spd.left, 0)) / 60, wpm = used > 0 ? Math.round(spd.chars / 5 / used) : 0;
+  var acc = spd.typed ? Math.round((spd.typed - spd.errs) / spd.typed * 100) : 100;
+  var k = speedKey(), prev = best[k], isBest = !prev || spd.score > prev.score;
+  if (isBest && spd.score > 0) { best[k] = {score:spd.score, wpm:wpm}; try { localStorage.setItem(BESTKEY, JSON.stringify(best)); } catch (e) {} }
+  $("spdWpm").textContent = wpm;
+  $("spdPlay").hidden = true; $("spdEnd").hidden = false;
+  $("spdEndTitle").textContent = isBest && spd.score > 0 ? "New best score" : "Time is up";
+  $("spdEndText").textContent = spd.score + " words, " + wpm + " WPM, " + acc + "% of keys correct." + (prev && !isBest ? " Your best here is " + prev.score + " words." : "");
+  var miss = spd.missed.filter(function(x, i, a){ return a.indexOf(x) === i; });
+  $("spdMissWrap").hidden = !miss.length;
+  $("spdMissed").innerHTML = miss.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
+  $("spdGo").textContent = "Play again";
+}
+$("spdGo").addEventListener("click", function(){ if (spd.running) stopSpeed(true); else startSpeed(); });
+$("spdInput").addEventListener("input", function(e){
+  if (!spd.running) return;
+  var inp = e.target, v = inp.value;
+  if (e.inputType && e.inputType.indexOf("insert") === 0) spd.typed++;
+  var bad = drawTarget(v);
+  if (bad && e.inputType && e.inputType.indexOf("insert") === 0) { spd.errs++; if (spd.missed.indexOf(spd.cur.w) < 0) spd.missed.push(spd.cur.w); }
+  inp.classList.toggle("bad", bad);
+  if (norm(v) === norm(spd.cur.w)) {
+    spd.score++; spd.chars += spd.cur.w.length + 1;
+    $("spdScore").textContent = spd.score;
+    var s = $("spdScore"); s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop");
+    inp.value = ""; inp.classList.remove("bad"); pickWord();
+  }
+});
+
+/* keep modes in step with the chosen set */
+var _build = build;
+build = function(){ _build(); if (mode === "spell") startSpell(); if (mode === "speed") resetSpeed(); };
+
+$("total").textContent = DECKALL.length;
+build();
+</script>
+<script>if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });</script>
+<script>
+/* shared site menu: open and close the phone menu */
+(function(){
+  var t=document.querySelector('.tsn-toggle'),p=document.getElementById('tsnPanel');
+  if(!t||!p)return;
+  function set(o){t.setAttribute('aria-expanded',String(o));p.hidden=!o;}
+  t.addEventListener('click',function(){set(p.hidden);});
+  p.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);t.focus();}});
+  var mq=window.matchMedia('(min-width:1024px)');
+  var off=function(m){if(m.matches)set(false);};
+  if(mq.addEventListener)mq.addEventListener('change',off);else if(mq.addListener)mq.addListener(off);
+})();
+</script>
+</body>
+</html>
