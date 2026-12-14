@@ -445,7 +445,7 @@ function applyEv(v) {
       A.pose = 'super'; A.poseT = 0; A.x = A.bx + A.dir * 150; D.pose = v.blocked ? 'block' : 'hurt';
       const n = Math.max(1, Math.min(10, v.words));
       for (let i = 0; i < n; i++) later(.12 * i, () => { D.flash = v.blocked ? .3 : 1; D.poseT = 0; impact(D, 0, null, true); if (v.blocked) SFX.block(); });
-      later(.12 * n + .1, () => { D.hp = Math.max(0, D.hp - v.dmg); impact(D, v.dmg, v.blocked ? 'ĐỠ!' : v.exact ? 'K.O. COMBO!' : 'COMBO x' + v.words, false, true); if (!v.blocked) SFX.big(); });
+      later(.12 * n + .1, () => { D.hp = Math.max(0, D.hp - v.dmg); impact(D, v.dmg, v.blocked ? 'ĐỠ!' : v.words === 0 ? 'TRƯỢT!' : v.exact ? 'K.O. COMBO!' : 'COMBO x' + v.words, false, true); if (!v.blocked) SFX.big(); });
       later(.12 * n + .9, () => { A.pose = 'idle'; A.x = A.bx; D.pose = 'idle'; });
       G.lastSup = v; panel('supres'); break; }
     case 'rend': {

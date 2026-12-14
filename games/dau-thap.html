@@ -181,6 +181,8 @@ td.wrongans{color:var(--pink)}
 .btn2:hover{transform:translateY(-2px)}
 .btn2.gray{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 .btn2.sm{font-size:16px;min-height:40px;padding:0 16px}
+.modal{position:fixed;inset:0;background:rgba(27,36,51,.55);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}.modal.on{display:flex}.modal .panel{max-width:400px;text-align:center}.modal .row{justify-content:center}
+.exitbtn{display:none;position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--blue);font-size:18px;z-index:2}
 .pause{position:absolute;inset:0;background:rgba(27,36,51,.55);display:none;align-items:center;justify-content:center;border-radius:20px;color:#fff;font-family:'Lexend',sans-serif;font-weight:600;font-size:32px;flex-direction:column;gap:14px}
 .pause.on{display:flex}
 .pt{width:58px;height:58px;display:block;margin:0 auto}
@@ -221,15 +223,17 @@ button,canvas,.chip,.opt{touch-action:manipulation}
 .pchip{background:#fff;border:2px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;text-align:left;font:700 17px 'Nunito',sans-serif;color:var(--ink)}
 .pchip.me{border-color:var(--blue)}
 .pchip:disabled{cursor:default}
-@media (max-width:599px){body.inbattle .top{display:none}.opts{gap:6px}.opt{min-height:44px}.qpanel{padding:12px 16px}.fb{margin-top:6px;font-size:17px}.hand{grid-auto-flow:column;grid-auto-columns:76px;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin-top:10px}.hand button{scroll-snap-align:start;min-height:76px}.side .row{display:none}.elx .num{height:38px;font-size:19px}.elx .seg i{height:18px}body.inbattle .wrap{padding:8px}.battle{gap:10px}.side{gap:10px}.netgrid,.teams{grid-template-columns:1fr}.roomcode{font-size:44px}.qpanel .qins{margin-top:6px}.qtext{margin:4px 0 10px}}
+@media (max-width:599px){body.inbattle .top{display:none}.exitbtn{display:grid;place-items:center}.opts{gap:6px}.opt{min-height:44px}.qpanel{padding:12px 16px}.fb{margin-top:6px;font-size:17px}.hand{grid-auto-flow:column;grid-auto-columns:76px;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin-top:10px}.hand button{scroll-snap-align:start;min-height:76px}.side .row{display:none}.elx .num{height:38px;font-size:19px}.elx .seg i{height:18px}body.inbattle .wrap{padding:8px}.battle{gap:10px}.side{gap:10px}.netgrid,.teams{grid-template-columns:1fr}.roomcode{font-size:44px}.qpanel .qins{margin-top:6px}.qtext{margin:4px 0 10px}}
 @media (max-width:1000px){.home{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.qtext{font-size:24px}.stats{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.top h1{display:none}.wrap{padding:12px}}
 @media (max-width:599px){.brand small{display:none}.brand b{font-size:17px;white-space:nowrap}.brand svg{width:34px;height:34px}.top{gap:10px;padding:8px 10px}.pill{font-size:17px;padding:4px 12px}.ibtn{width:42px;height:42px}.battle{grid-template-columns:1fr;justify-items:center}.side{width:100%}.side .panel:last-child{order:-1}.qpanel{min-height:0}.panel{padding:16px}.opt{font-size:18px;min-height:48px;padding:6px 10px}.hand{grid-template-columns:repeat(4,1fr)}.hand button{min-height:74px}.pt{width:44px;height:44px}.tip{display:none}.cards{grid-template-columns:repeat(4,1fr)}.qtext{font-size:22px}.crowns{top:auto;bottom:8px;left:8px;right:auto;font-size:12px;padding:2px 8px}.opts:not(.two){grid-template-columns:1fr}.arenaCard .nm{font-size:26px}.endc h2{font-size:30px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:599px){.opts.short{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.short .opt{flex-direction:column;gap:2px;text-align:center;justify-content:center;font-size:16px;padding:4px;min-height:56px}.opts.short .opt .k{width:24px;height:24px;font-size:12px}.opts.short .opt::after{margin:0;font-size:12px}.hand button{min-height:64px}.hand .pt{width:38px;height:38px}.qtext{font-size:20px;margin:2px 0 8px}.qins{font-size:14px;margin-top:4px}.qpanel{min-height:0}}
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
+<div class="modal" id="quitBox" role="dialog" aria-modal="true" aria-labelledby="quitT"><div class="panel"><h2 id="quitT">Thoát trận đang đấu?</h2><p class="hint">Kết quả trận này sẽ không được tính.</p><div class="row"><button class="btn2" id="quitYes">Thoát trận</button><button class="btn2 gray" id="quitNo">Chơi tiếp</button></div></div></div>
 <div class="wrap">
   <header class="top">
     <div class="brand" aria-label="The Standard English Academy">
@@ -271,6 +275,7 @@ button,canvas,.chip,.opt{touch-action:manipulation}
         <canvas id="cv"></canvas>
         <div class="hud"><span class="clock" id="clock">3:00</span></div>
         <div class="crowns" id="crowns"></div>
+        <button class="exitbtn" id="exitBtn" aria-label="Thoát trận">✕</button>
         <div class="pause" id="pauseBox">Tạm dừng<button class="btn2 gray" id="resumeBtn">Chơi tiếp</button></div>
       </div>
       <div class="side">
@@ -409,7 +414,9 @@ function drawHome() {
     MAGIC.map(k => `<div class="cardv magic"><span class="c" style="background:var(--purple)">0</span><img class="pt" src="${portrait(k)}" alt="">${esc(CARDS[k].name)}<span class="sub">câu khó</span></div>`).join('');
 }
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); document.body.classList.toggle('inbattle', id === '#sBattle'); window.scrollTo(0, 0); }
-$('#homeBtn').onclick = () => { if (B && !B.over) { if (!confirm('Thoát trận đang đấu?')) return; B.over = true; } B = null; drawHome(); show('#sHome'); };
+function quitBattle() { if (typeof NET !== 'undefined' && NET) { try { NET.peer.destroy(); } catch (e) {} NET = null; REC = null; } if (B) B.over = true; B = null; $('#quitBox').classList.remove('on'); drawHome(); show('#sHome'); }
+function askQuit() { if (B && !B.over) { if (!NET && !B.paused) { B.paused = true; B.quitPause = true; } $('#quitBox').classList.add('on'); return; } quitBattle(); }
+$('#homeBtn').onclick = askQuit;
 
 /* ---------- questions ---------- */
 const CONTR = [["haven't", 'have not'], ["hasn't", 'has not'], ["isn't", 'is not'], ["aren't", 'are not'], ["wasn't", 'was not'], ["weren't", 'were not'], ["won't", 'will not'], ["don't", 'do not'], ["doesn't", 'does not'], ["didn't", 'did not'], ["can't", 'cannot'], ["can't", 'can not'], ["couldn't", 'could not'], ["mustn't", 'must not'], ["shouldn't", 'should not'], ["i'm", 'i am'], ["it's", 'it is'], ["he's", 'he is'], ["she's", 'she is'], ["they're", 'they are'], ["we're", 'we are'], ["you're", 'you are']];
@@ -456,7 +463,7 @@ function nextQuestion() {
     body = `<div class="qtext">${t.includes('___') ? t.replace('___', '<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false">') : t + ' <input id="ans" autocomplete="off">'}</div><button class="chk" id="chk">${IC.check} Kiểm tra</button>`;
   } else {
     B.opts = q.t === 'tf' ? ['Đúng', 'Sai'] : shuffle([q.c, ...q.w]);
-    body = `<div class="qtext">${esc(q.q)}</div><div class="opts ${B.opts.length === 2 ? 'two' : ''}">${B.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${k + 1}</span>${esc(o)}</button>`).join('')}</div>`;
+    body = `<div class="qtext">${esc(q.q)}</div><div class="opts ${B.opts.length === 2 ? 'two' : ''} ${B.opts.every(o => o.length <= 16) ? 'short' : ''}">${B.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${k + 1}</span>${esc(o)}</button>`).join('')}</div>`;
   }
   $('#qpanel').classList.remove('qin'); void $('#qpanel').offsetWidth; $('#qpanel').classList.add('qin');
   $('#qpanel').innerHTML = `<div class="qmeta"><span class="l"><span class="qno">Câu ${++B.qn}</span><span class="badge">+${gain * (B.double ? 2 : 1)} ${IC.bolt}</span>${q.t === 'gap' ? '<span class="badge out">Câu gõ: thưởng gấp đôi</span>' : ''}${hard ? `<span class="badge hardtag">${IC.gem} Câu khó: thưởng lá phép</span>` : ''}${S.missed[q.id] ? `<span class="badge revtag">${IC.pin} Ôn lại câu sai</span>` : ''}</span><span class="streak" id="streak">${B.streak ? IC.fire + B.streak : ''}</span></div><div class="qins">${esc(q.ins)}</div>${body}<div class="fb" id="fb"></div>`;
@@ -1532,6 +1539,8 @@ $('#rules').innerHTML = [
   [IC.key, 'Phím 1, 2, 3 để chọn đáp án nhanh. Phím P để tạm dừng.']
 ].map(([i, t]) => `<li>${i}<span>${t}</span></li>`).join('');
 Object.keys(S.missed).forEach(id => { if (!ITEM[id]) delete S.missed[id]; }); save();
+$('#exitBtn').onclick = askQuit; $('#quitYes').onclick = quitBattle;
+$('#quitNo').onclick = () => { $('#quitBox').classList.remove('on'); if (B && B.quitPause) { B.paused = false; B.quitPause = false; last = performance.now(); } };
 drawHome();
 </script>
 </body>
