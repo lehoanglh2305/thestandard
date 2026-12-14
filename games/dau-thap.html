@@ -231,6 +231,47 @@ button,canvas,.chip,.opt{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:599px){.opts.short{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.short .opt{flex-direction:column;gap:2px;text-align:center;justify-content:center;font-size:16px;padding:4px;min-height:56px}.opts.short .opt .k{width:24px;height:24px;font-size:12px}.opts.short .opt::after{margin:0;font-size:12px}.hand button{min-height:64px}.hand .pt{width:38px;height:38px}.qtext{font-size:20px;margin:2px 0 8px}.qins{font-size:14px;margin-top:4px}.qpanel{min-height:0}}
 @media (max-width:599px){.brand img{height:20px}}
+
+/* ---------- emotes ---------- */
+.emobtn{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid var(--line);font-size:24px;line-height:1;display:grid;place-items:center;z-index:3;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18);transition:transform .15s}
+.emobtn:hover{transform:scale(1.06)}.emobtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.emobtn[disabled]{cursor:default;transform:none}
+.emobtn .cd{position:absolute;inset:-2px;border-radius:999px;background:conic-gradient(rgba(41,76,123,.55) var(--p,0%),transparent 0);pointer-events:none}
+.emowheel{position:absolute;right:10px;bottom:66px;width:min(300px,calc(100% - 20px));background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px;z-index:4;box-shadow:0 10px 28px rgba(27,36,51,.25);transform-origin:100% 100%;animation:emoIn .18s ease-out}
+.emowheel[hidden]{display:none}
+.emowheel .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.emowheel button.e{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:#fff;font:600 15px/1.15 'Lexend',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.emowheel button.e:hover,.emowheel button.e:focus-visible{border-color:var(--blue);background:#eef4fb;outline:none}
+.emowheel button.e span{font-size:22px}
+.emowheel .mute{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 4px 2px;font:500 13px 'Lexend',sans-serif;color:var(--ink);cursor:pointer}
+.emowheel .mute input{width:18px;height:18px;accent-color:var(--blue)}
+@keyframes emoIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.emolayer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.emo{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:72%;padding:8px 14px 8px 10px;background:#fff;border:3px solid var(--blue);border-radius:20px;box-shadow:0 8px 20px rgba(27,36,51,.28);font:700 17px/1.15 'Lexend',sans-serif;color:var(--ink);white-space:nowrap;animation:emoPop 2.6s cubic-bezier(.2,1.4,.4,1) forwards}
+.emo.foe{border-color:var(--pink)}
+.emo::after{content:'';position:absolute;left:50%;width:14px;height:14px;background:#fff;border:3px solid var(--blue);border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg);bottom:-9px}
+.emo.foe::after{border-color:var(--pink);border-bottom:0;border-right:0;border-top:3px solid var(--pink);border-left:3px solid var(--pink);bottom:auto;top:-9px}
+.emo .ej{font-size:30px;display:inline-block}
+.emo .tx span{display:inline-block;opacity:0;animation:emoLet .35s cubic-bezier(.2,1.6,.4,1) forwards}
+.emo small{position:absolute;left:12px;top:-18px;font:600 11px 'Lexend',sans-serif;color:#fff;background:var(--blue);padding:1px 7px;border-radius:999px}
+.emo.foe small{top:auto;bottom:-18px;background:var(--pink)}
+@keyframes emoPop{0%{opacity:0;transform:translateX(-50%) scale(.3)}12%{opacity:1;transform:translateX(-50%) scale(1.08)}18%{transform:translateX(-50%) scale(1)}85%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(.9)}}
+@keyframes emoLet{0%{opacity:0;transform:translateY(10px) scale(.4)}100%{opacity:1;transform:none}}
+.emo-0 .ej{transform-origin:70% 80%;animation:emoWave .5s ease-in-out 4 alternate}
+.emo-1 .ej{animation:emoThumb .45s cubic-bezier(.2,1.6,.4,1) 3}
+.emo-2 .ej{animation:emoWow .7s ease-out both}
+.emo-3 .ej{animation:emoTilt .6s ease-in-out 3 alternate}
+.emo-4 .ej{animation:emoFire .25s ease-in-out 8 alternate}
+.emo-5 .ej{animation:emoShake .2s ease-in-out 8 alternate}
+@keyframes emoWave{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+@keyframes emoThumb{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) scale(1.15)}}
+@keyframes emoWow{0%{transform:scale(.4)}45%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes emoTilt{from{transform:rotate(-14deg) translateX(-2px)}to{transform:rotate(14deg) translateX(2px)}}
+@keyframes emoFire{from{transform:scale(1) translateY(0);filter:brightness(1)}to{transform:scale(1.18) translateY(-3px);filter:brightness(1.25)}}
+@keyframes emoShake{from{transform:translateX(-3px) rotate(-6deg)}to{transform:translateX(3px) rotate(6deg)}}
+@media (max-width:599px){.emobtn{width:44px;height:44px;font-size:22px;right:8px;bottom:8px}.emowheel{bottom:60px;right:8px}.emo{font-size:15px;max-width:86%}.emo .ej{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.emo,.emo .ej,.emo .tx span,.emowheel{animation:none!important}.emo .tx span{opacity:1}.emo{animation:emoFade 2.6s linear forwards!important}}
+@keyframes emoFade{0%,85%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -274,6 +315,9 @@ button,canvas,.chip,.opt{touch-action:manipulation}
         <canvas id="cv"></canvas>
         <div class="hud"><span class="clock" id="clock">3:00</span></div>
         <div class="crowns" id="crowns"></div>
+        <div class="emolayer" id="emoLayer" aria-live="polite"></div>
+        <button class="emobtn" id="emoBtn" type="button" aria-label="Gửi emote" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">😊</span></button>
+        <div class="emowheel" id="emoWheel" hidden></div>
         <button class="exitbtn" id="exitBtn" aria-label="Thoát trận">✕</button>
         <div class="pause" id="pauseBox">Tạm dừng<button class="btn2 gray" id="resumeBtn">Chơi tiếp</button></div>
       </div>
@@ -757,7 +801,8 @@ function startBattle(opt = {}) {
     units: [], shots: [], spells: [], parts: [], banners: [], nums: [], shake: 0, sel: null, queue: buildQueue(), qn: 0, asked: 0, right: 0, streak: 0, wrong: [], cpuThink: 2,
     phase: 'count', countT: 3.6, lastCount: 4, double: false, afford: {},
     missBefore: missCount(), wrongIds: new Set(), okIds: new Set(), cleared: 0 };
-  show('#sBattle'); sizeCanvas(); renderHand();
+  show('#sBattle'); sizeCanvas(); renderHand(); emoReset();
+  if (!NET && Math.random() < .5) emoBot(0, 2600);
   $('#qpanel').innerHTML = '<div class="qtext" style="text-align:center;margin-top:60px;color:var(--blue)">Chuẩn bị...</div>';
   if (NET) { B.umap = {}; if (FLIP()) B.towers.forEach(t => t.y = H - t.y); REC = NET.role === 'host' ? [] : null; NET.st = 0; }
   last = performance.now(); requestAnimationFrame(loop);
@@ -893,6 +938,7 @@ function damage(o, d, heavy) {
       smoke(o.x, o.y, 22, 16);
       burst(o.x, o.y, 40, ['#fde047', '#fb923c', '#ffffff'], 200, 'spark', .7, 3);
       P({ type: 'crown', x: o.x, y: o.y, tx: W - 40, ty: o.side ? 28 : 46, life: 1.2, max: 1.2, size: 22 });
+      if (o.kind) emoTower(o.side);
       banner(NET ? TEAMNAME[1 - o.side] + ' phá được tháp!' : o.side ? 'Bạn phá được tháp!' : 'Mất một tháp!', { size: 34, dur: 1.3, col: '#FFFFFF', stroke: o.side ? '#294C7B' : '#C6174D' });
       if (o.kind === 'p') {
         B.towers.find(t => t.side === o.side && t.kind === 'king').active = true;
@@ -1063,7 +1109,9 @@ function cpuMove() {
   }
 }
 function end() {
-  if (B.over) return; B.over = true;
+  if (B.over) return;
+  if (!NET) { EMO.bot = -1e9; emoShow(5, 1, 'Máy', 'bot'); }
+  emoClose(); B.over = true;
   if (NET && NET.role === 'host') { const sn = snapshot(); sendAll({ t: 'e', c: [crowns(0), crowns(1)], s: sn }); }
   const ms = VS(), me = B.final ? B.final[ms] : crowns(ms), cpu = B.final ? B.final[1 - ms] : crowns(1 - ms);
   const res = me > cpu ? 1 : me < cpu ? -1 : 0;
@@ -1383,6 +1431,7 @@ function hostMsg(conn, m) {
     NET.conns[conn.peer] = conn; NET.players.push({ id: conn.peer, name: String(m.name || 'Người chơi').slice(0, 16), side });
     lobbyBroadcast(); renderLobby(); SFX.ok(); return;
   }
+  if (m.t === 'em' && B && !B.over) { emoFromPeer(conn, m); return; }
   if (m.t === 'd' && B && !B.over && B.phase === 'fight') {
     const p = NET.players.find(x => x.id === conn.peer); if (!p || !CARDS[m.k]) return;
     act(p.side, m.k, +m.x, +m.y);
@@ -1417,8 +1466,108 @@ function clientMsg(m) {
   if (m.t === 'lobby') { NET.mode = m.mode; NET.players = m.players; const me = m.players.find(p => p.id === m.you); if (me) NET.side = me.side; if (!B) renderLobby(); return; }
   if (m.t === 'start') { NET.side = m.side; startBattle({ ai: m.ai }); return; }
   if (m.t === 's' && B && !B.over) { applySnap(m); return; }
+  if (m.t === 'em') { emoFromHost(m); return; }
   if (m.t === 'e' && B) { if (m.s) applySnap(m.s); B.final = m.c; end(); }
 }
+/* ---------- emotes: short English lines with animation ---------- */
+const EMOTES = [
+  { e: '👋', t: 'Good luck!' }, { e: '👍', t: 'Nice move!' }, { e: '😮', t: 'Wow!' },
+  { e: '😅', t: 'Oops!' }, { e: '🔥', t: "Let's go!" }, { e: '🤝', t: 'Well played!' }
+];
+const EMO_GAP = 3000;
+const EMO = { last: -1e9, bot: -1e9, peers: {}, cdTimer: 0 };
+function emoMuted() { return !!S.emoOff; }
+function emoReset() { const l = $('#emoLayer'); if (l) l.innerHTML = ''; emoClose(); EMO.last = -1e9; EMO.bot = -1e9; EMO.peers = {}; emoCd(); }
+function emoClose() { const w = $('#emoWheel'), b = $('#emoBtn'); if (w) w.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
+function emoWheelHtml() {
+  return '<div class="g" role="menu">' + EMOTES.map((m, i) => `<button class="e" role="menuitem" type="button" data-i="${i}"><span aria-hidden="true">${m.e}</span>${esc(m.t)}</button>`).join('') + '</div>' +
+    `<label class="mute"><input type="checkbox" id="emoMute" ${emoMuted() ? 'checked' : ''}>Ẩn emote của đối thủ</label>`;
+}
+function emoCd() {
+  const b = $('#emoBtn'); if (!b) return;
+  cancelAnimationFrame(EMO.cdTimer);
+  const step = () => {
+    const left = EMO.last + EMO_GAP - performance.now();
+    let cd = b.querySelector('.cd');
+    if (left > 0) {
+      if (!cd) { cd = document.createElement('span'); cd.className = 'cd'; b.appendChild(cd); }
+      cd.style.setProperty('--p', (left / EMO_GAP * 100).toFixed(1) + '%'); b.disabled = true;
+      EMO.cdTimer = requestAnimationFrame(step);
+    } else { if (cd) cd.remove(); b.disabled = false; }
+  };
+  step();
+}
+function emoSound() { _tone(880, .07, 'sine', 0, .08); _tone(1320, .09, 'triangle', .05, .06); }
+function emoShow(i, side, name, key) {
+  const m = EMOTES[i], layer = $('#emoLayer'); if (!m || !layer || !B) return;
+  const mine = side === VS();
+  if (!mine && emoMuted()) return;
+  key = key || (mine ? 'me' : 'foe');
+  const old = layer.querySelector(`[data-key="${key}"]`); if (old) old.remove();
+  const used = [...layer.querySelectorAll(mine ? '.emo:not(.foe)' : '.emo.foe')].map(x => x.dataset.slot);
+  const slot = ['50', '27', '73'].find(x => !used.includes(x)) || '50';
+  const el = document.createElement('div');
+  el.className = 'emo emo-' + i + (mine ? '' : ' foe'); el.dataset.key = key; el.dataset.slot = slot;
+  el.style.left = slot + '%';
+  if (mine) el.style.bottom = '17%'; else el.style.top = '13%';
+  const letters = [...m.t].map((c, n) => `<span style="animation-delay:${(.12 + n * .035).toFixed(3)}s">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
+  el.innerHTML = `<span class="ej" aria-hidden="true">${m.e}</span><span class="tx" aria-label="${esc(m.t)}">${letters}</span>` + (name ? `<small>${esc(name)}</small>` : '');
+  layer.appendChild(el); emoSound();
+  setTimeout(() => el.remove(), 2700);
+}
+function emoSend(i) {
+  if (!B || !EMOTES[i]) return;
+  const now = performance.now(); if (now - EMO.last < EMO_GAP) return;
+  EMO.last = now; emoClose(); emoCd();
+  if (!NET) { emoShow(i, 0, '', 'me'); emoBotReply(i); return; }
+  const meName = NET.role === 'host' ? (NET.players[0] || {}).name : (NET.players.find(p => p.id === NET.peer.id) || {}).name;
+  emoShow(i, VS(), perTeam() > 1 ? meName : '', 'me');
+  if (NET.role === 'host') sendAll({ t: 'em', i, side: 0, n: meName || '', id: 'host' });
+  else try { NET.conn.send({ t: 'em', i }); } catch (e) {}
+}
+/* host: an emote from a player in the room, passed on to everyone */
+function emoFromPeer(conn, m) {
+  const p = NET.players.find(x => x.id === conn.peer); if (!p || !EMOTES[m.i]) return;
+  const now = performance.now(); if (now - (EMO.peers[p.id] || 0) < EMO_GAP - 300) return;
+  EMO.peers[p.id] = now;
+  emoShow(m.i, p.side, perTeam() > 1 || p.side !== VS() ? p.name : '', p.id);
+  sendAll({ t: 'em', i: m.i, side: p.side, n: p.name, id: p.id });
+}
+function emoFromHost(m) {
+  if (!B || m.id === NET.peer.id || !EMOTES[m.i]) return;
+  emoShow(m.i, m.side, perTeam() > 1 || m.side !== VS() ? m.n : '', m.id);
+}
+/* the computer answers now and then when you play against it */
+function emoBot(i, delay) {
+  if (NET || !B) return;
+  const now = performance.now(); if (now - EMO.bot < 6000) return;
+  EMO.bot = now + (delay || 0);
+  setTimeout(() => { if (B && !NET) emoShow(i, 1, 'Máy', 'bot'); }, delay || 0);
+}
+function emoBotReply(i) {
+  if (Math.random() > .55) return;
+  const pick = i === 0 ? 0 : i === 5 ? 5 : i === 1 ? 4 : i === 3 ? 2 : [1, 4, 0][rnd(3)];
+  emoBot(pick, 900 + rnd(900));
+}
+function emoTower(lostSide) {
+  if (NET || !B || B.over || Math.random() > .7) return;
+  emoBot(lostSide === 1 ? [2, 3][rnd(2)] : 4, 700);
+}
+$('#emoBtn').onclick = e => {
+  e.stopPropagation();
+  const w = $('#emoWheel'), b = $('#emoBtn');
+  if (!w.hidden) return emoClose();
+  w.innerHTML = emoWheelHtml(); w.hidden = false; b.setAttribute('aria-expanded', 'true');
+  const first = w.querySelector('button.e'); if (first) first.focus();
+};
+$('#emoWheel').onclick = e => {
+  e.stopPropagation();
+  const b = e.target.closest('button.e'); if (b) emoSend(+b.dataset.i);
+};
+$('#emoWheel').onchange = e => { if (e.target.id === 'emoMute') { S.emoOff = e.target.checked; save(); if (S.emoOff) $('#emoLayer').querySelectorAll('.emo.foe').forEach(x => x.remove()); } };
+document.addEventListener('click', e => { const w = $('#emoWheel'); if (w && !w.hidden && !w.contains(e.target)) emoClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const w = $('#emoWheel'); if (w && !w.hidden) { emoClose(); $('#emoBtn').focus(); } } });
+
 function leaveRoom() { if (NET) { try { NET.peer.destroy(); } catch (e) {} } NET = null; REC = null; setStatus(''); if (B) { B = null; } openOnline(); }
 
 /* host: compact picture of the match, about 15 times a second */
