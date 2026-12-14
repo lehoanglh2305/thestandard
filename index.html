@@ -277,6 +277,9 @@ html.anim-paused .hero-show img{animation-play-state:paused!important}
 .learn-card.map{background:var(--review);color:var(--reviewInk)}
 .learn-card.ielts{background:var(--cobalt);color:var(--cream)}
 @media (min-width:860px){.learn-card.ielts{grid-column:1 / -1;min-height:240px}}
+.learn-card.games{background:var(--cobalt);color:var(--cream)}
+.learn-card.games h3,.learn-card.games .eyebrow{color:var(--cream)}
+@media (min-width:860px){.learn-card.games{grid-column:1 / -1;min-height:240px}}
 .learn-card .eyebrow{align-self:flex-start}
 .learn-card h3{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,40px);line-height:1}
 .learn-card p{font-size:17px;max-width:32em}
@@ -933,7 +936,7 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
 </script>
 <link rel="stylesheet" href="assets/footer.css?v=20261110a">
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
-<link rel="stylesheet" href="assets/fx.css?v=20261214a">
+<link rel="stylesheet" href="assets/fx.css?v=20261214b">
 </head>
 <body>
 
@@ -1363,6 +1366,12 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
         <p data-vi="Luyện cấu trúc câu, xem 12 thì trên một dòng thời gian, học bài chuyên sâu cho từng thì, và vào thẳng các công cụ IELTS." data-en="Practise sentence structure, see the 12 tenses on one timeline, study full lessons for each tense, and go straight to the IELTS tools.">Luyện cấu trúc câu, xem 12 thì trên một dòng thời gian, học bài chuyên sâu cho từng thì, và vào thẳng các công cụ IELTS.</p>
         <span class="learn-go"><span data-vi="Vào tự học" data-en="Start self study">Vào tự học</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
+      <a class="learn-card games reveal-lid" href="games/index.html">
+        <span class="stamp eyebrow" data-vi="Trò chơi" data-en="Games">Trò chơi</span>
+        <h3 data-vi="Ngữ pháp bằng trò chơi" data-en="Grammar through games">Ngữ pháp bằng trò chơi</h3>
+        <p data-vi="Đấu Tháp Ngữ Pháp và Võ Đài Ngữ Pháp. Đấu với máy, đấu online 1 vs 1 hoặc cả lớp cùng chơi." data-en="Grammar Tower Battle and Grammar Arena. Play the computer, go online 1 vs 1, or play as a whole class.">Đấu Tháp Ngữ Pháp và Võ Đài Ngữ Pháp. Đấu với máy, đấu online 1 vs 1 hoặc cả lớp cùng chơi.</p>
+        <span class="learn-go"><span data-vi="Chọn trò chơi" data-en="Pick a game">Chọn trò chơi</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -1411,6 +1420,7 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
         <h3 data-fvi="Học liệu" data-fen="Resources">Học liệu</h3>
         <a href="route-map.html" data-fvi="Lộ trình" data-fen="Route map">Lộ trình</a>
         <a href="learning-hub.html" data-fvi="Tự học" data-fen="Self study">Tự học</a>
+              <a href="games/index.html" data-fvi="Trò chơi ngữ pháp" data-fen="Grammar games">Trò chơi ngữ pháp</a>
       </nav>
       <nav class="sf-col" aria-label="Về tôi" data-fvl="Về tôi" data-fel="About">
         <h3 data-fvi="Về tôi" data-fen="About">Về tôi</h3>
@@ -1717,6 +1727,6 @@ cover.addEventListener('pointerdown',function(e){
   });
 })();
 </script>
-<script src="assets/fx.js?v=20261214a" defer></script>
+<script src="assets/fx.js?v=20261214b" defer></script>
 </body>
 </html>

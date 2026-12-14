@@ -244,7 +244,7 @@
     [].forEach.call(document.querySelectorAll('[data-fx~="pop"]'), bindPop);
     [].forEach.call(document.querySelectorAll('[data-fx~="skeleton-frame"]'), bindSkeleton);
     [].forEach.call(document.querySelectorAll('[data-fx~="gooey"]'), bindGooey);
-    [].forEach.call(document.querySelectorAll(".tsn-toggle, .navtoggle"), bindBars);
+    [].forEach.call(document.querySelectorAll(".tsn-toggle"), bindBars);
     [].forEach.call(document.querySelectorAll("[data-theme-btn]"), bindIconSwap);
     [].forEach.call(document.querySelectorAll(".chk input[type=checkbox], .chk2 input[type=checkbox]"), function (i) { i.classList.add("fx-check"); });
   }
