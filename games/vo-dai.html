@@ -110,7 +110,10 @@ th{background:var(--blue);color:#fff;padding:8px 12px}td{padding:8px 12px;border
 @media (max-width:560px){.top .title{font-size:21px}.top{gap:8px}.wrap{padding:10px}.brand small,.brand b{display:none}.fsel{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}.hero h2{font-size:34px}.hero canvas{display:none}.qbox{padding:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:599px){.brand img{height:20px}}
-@media (max-width:560px){.brand img{height:15px}.top .title{font-size:19px;line-height:1.05}}
+/* title centred in the header; on phones it gets its own row under the logo */
+.top{position:relative}.top .brand{margin-right:auto}
+@media (min-width:761px){.top .title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;white-space:nowrap;pointer-events:none}}
+@media (max-width:760px){.brand img{height:20px}.top{flex-wrap:wrap;row-gap:6px}.top .title{order:10;flex:1 0 100%;text-align:center;font-size:24px;line-height:1.05}}
 </style>
 </head>
 <body>
