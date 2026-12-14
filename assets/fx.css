@@ -1,0 +1,169 @@
+/* The Standard: shared micro interactions.
+   Every effect is opt in (a data-fx attribute, a class, or a TSFX call from assets/fx.js).
+   Colours come from each page's own tokens with fallbacks, so light and dark both work.
+   All motion stops under prefers-reduced-motion, and on the home page when the visitor pauses animations. */
+:root{--fx-ease:cubic-bezier(.2,0,0,1);--fx-spring:cubic-bezier(.34,1.56,.64,1);--fx-hl:rgb(255 255 255 / .55)}
+:root[data-ts="study"][data-theme="dark"]{--fx-hl:rgb(255 255 255 / .13)}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]){--fx-hl:rgb(255 255 255 / .13)}}
+
+/* 1. 3D tilt, with a glare that follows the pointer. Uses the individual rotate property, so it
+      adds to any transform the element already has. */
+.fx-persp{perspective:1100px}
+.fx-tilt{position:relative;transition:transform .25s var(--fx-ease),rotate .18s ease-out,scale .25s ease-out,border-color .2s,box-shadow .2s;will-change:rotate}
+.fx-tilt.is-tilting{scale:1.025;box-shadow:0 22px 34px -18px rgb(0 0 0 / .45)}
+.fx-glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgb(255 255 255 / .26),transparent 62%)}
+.fx-tilt.is-tilting .fx-glare{opacity:1}
+
+/* 2. Number pop in: each character springs up in turn */
+.fx-pc{display:inline-block;animation:fxPop .6s var(--fx-spring) both;animation-delay:calc(var(--i,0) * 80ms)}
+@keyframes fxPop{0%{opacity:0;transform:translateY(.55em) scale(.3)}60%{opacity:1;transform:translateY(-.08em) scale(1.18)}100%{opacity:1;transform:none}}
+
+/* 3. Text state swap: the old label rises out, the new one drops in */
+.fx-swwrap{display:inline-grid;overflow:hidden;padding-block:.14em;margin-block:-.14em}
+.fx-swwrap>span{grid-area:1/1;display:block;text-align:center;white-space:nowrap}
+.fx-sw-in{animation:fxSwIn .38s var(--fx-spring) both}
+.fx-sw-out{animation:fxSwOut .24s var(--fx-ease) both}
+@keyframes fxSwIn{from{opacity:0;transform:translateY(70%)}to{opacity:1;transform:none}}
+@keyframes fxSwOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-70%)}}
+
+/* 4. Confetti canvas */
+.fx-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10000}
+
+/* 5. Gooey plus: round buttons bud out of one blob. The blobs sit under the SVG goo filter, the real buttons above it. */
+.fx-goo{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 14px));width:56px;height:56px;z-index:60}
+.fx-goo-blobs{position:absolute;inset:0;filter:url(#fx-goo-f)}
+.fx-goo-blobs i{position:absolute;inset:0;border-radius:50%;background:var(--cobalt,#1f5bb5);transition:transform .5s var(--fx-spring);transition-delay:calc(var(--i,0) * 40ms)}
+.fx-goo.is-open .fx-goo-blobs i{transform:translateY(calc(var(--i,0) * -64px))}
+.fx-goo-main,.fx-goo-item{position:absolute;inset:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--cream,#f4e6cf);cursor:pointer}
+.fx-goo-main svg,.fx-goo-item svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fx-goo-main svg{transition:transform .45s var(--fx-spring)}
+.fx-goo.is-open .fx-goo-main svg{transform:rotate(135deg)}
+.fx-goo-item{opacity:0;pointer-events:none;transform:scale(.4);transition:opacity .2s,transform .35s var(--fx-spring);transition-delay:0s}
+.fx-goo.is-open .fx-goo-item{opacity:1;pointer-events:auto;transform:translateY(calc(var(--i,0) * -64px));transition-delay:calc(var(--i,0) * 60ms + .12s)}
+.fx-goo-item span{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:6px 12px;border-radius:999px;background:var(--cocoa,#4b2a22);color:var(--cream,#f4e6cf);font:600 14px/1.2 var(--font-sans,Barlow,Arial,sans-serif);white-space:nowrap;box-shadow:0 6px 14px -6px rgb(0 0 0 / .5)}
+.fx-goo button:focus-visible{outline:3px solid var(--cocoa,#4b2a22);outline-offset:3px}
+
+/* 6. Icon swap: the new icon spins in; the menu bars turn into a cross */
+.fx-iconin{animation:fxIconIn .45s var(--fx-spring) both}
+@keyframes fxIconIn{from{opacity:0;transform:rotate(-100deg) scale(.4)}to{opacity:1;transform:none}}
+.fx-bars{position:relative;display:block;width:22px;height:16px}
+.fx-bars i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .32s var(--fx-ease),opacity .2s,top .32s var(--fx-ease)}
+.fx-bars i:nth-child(1){top:0}.fx-bars i:nth-child(2){top:7px}.fx-bars i:nth-child(3){top:14px}
+[aria-expanded="true"]>.fx-bars i:nth-child(1){top:7px;transform:rotate(45deg)}
+[aria-expanded="true"]>.fx-bars i:nth-child(2){opacity:0;transform:scaleX(.2)}
+[aria-expanded="true"]>.fx-bars i:nth-child(3){top:7px;transform:rotate(-45deg)}
+
+/* 7. Success check: a ring draws, then the tick */
+.fx-tick{width:28px;height:28px;display:inline-block;flex:none}
+.fx-tick circle{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:63;stroke-dashoffset:63;animation:fxDraw .45s var(--fx-ease) forwards}
+.fx-tick path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:fxDraw .32s .28s var(--fx-ease) forwards}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+.fx-field{position:relative;display:block}
+.fx-field>.fx-tick{position:absolute;right:14px;top:50%;margin-top:-14px;color:var(--ok,#1f4d14);pointer-events:none;animation:fxTickOut .3s 1.3s ease-in forwards}
+@keyframes fxTickOut{to{opacity:0;transform:scale(.7)}}
+
+/* 9. Card stack: two cards wait behind the current one and fan out on hover */
+.fx-stack{position:relative;margin-bottom:24px}
+.fx-stack::before,.fx-stack::after{content:"";position:absolute;inset:0;border-radius:var(--radiusLg,28px);background:var(--paper,#fffaf2);border:1px solid var(--sand,#d9c3a3);transition:transform .45s var(--fx-spring),opacity .3s}
+.fx-stack::before{z-index:-1;transform:translateY(10px) scale(.965);opacity:.85}
+.fx-stack::after{z-index:-2;transform:translateY(20px) scale(.93);opacity:.55}
+@media (hover:hover){
+  .fx-stack:hover::before{transform:translate(-16px,12px) rotate(-2.4deg) scale(.97)}
+  .fx-stack:hover::after{transform:translate(16px,22px) rotate(2.4deg) scale(.95)}
+}
+
+/* 10. Error shake */
+.fx-shake{animation:fxShake .38s}
+@keyframes fxShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
+
+/* 11. Input clear with dissolve */
+.fx-field input{padding-right:44px}
+.fx-clear{position:absolute;right:6px;top:50%;margin-top:-18px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mocha,#7a5648);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background-color .2s,transform .2s var(--fx-spring)}
+.fx-clear:hover{background:var(--cream,#f4e6cf);transform:rotate(90deg)}
+.fx-field input::-webkit-search-cancel-button{display:none}
+.fx-dissolve{position:absolute;left:0;top:0;pointer-events:none;white-space:pre;overflow:hidden}
+.fx-dissolve span{display:inline-block;animation:fxDissolve .65s ease-in forwards;animation-delay:calc(var(--i,0) * 22ms)}
+@keyframes fxDissolve{to{opacity:0;filter:blur(7px);transform:translateY(-10px) scale(1.25)}}
+
+/* 12 and 15. Skeleton with an organic shimmer: two soft lights drift at different speeds, so it never repeats evenly */
+.fx-skelhost{position:relative}
+.fx-skel{position:absolute;inset:0;z-index:2;display:grid;align-content:start;gap:16px;padding:26px 22px;background:var(--paper,#fffaf2);transition:opacity .5s var(--fx-ease),transform .5s var(--fx-ease)}
+.fx-skel.is-done{opacity:0;transform:scale(1.015);pointer-events:none}
+.fx-sk{position:relative;overflow:hidden;height:46px;border-radius:12px;background:color-mix(in srgb,var(--sand,#d9c3a3) 55%,transparent)}
+.fx-sk.h{height:34px;width:62%}.fx-sk.s{height:18px;width:80%}.fx-sk.t{height:22px;width:44%}
+.fx-sk::before,.fx-sk::after{content:"";position:absolute;inset:-60% -30%;pointer-events:none}
+.fx-sk::before{background:radial-gradient(38% 55% at 30% 50%,var(--fx-hl),transparent 70%);animation:fxOrgA 3.3s ease-in-out infinite alternate}
+.fx-sk::after{background:radial-gradient(30% 48% at 70% 45%,var(--fx-hl),transparent 70%);animation:fxOrgB 4.7s ease-in-out infinite alternate}
+@keyframes fxOrgA{0%{transform:translate(-45%,8%) scale(1)}50%{transform:translate(5%,-12%) scale(1.25)}100%{transform:translate(55%,6%) scale(.9)}}
+@keyframes fxOrgB{0%{transform:translate(60%,-10%) scale(.9)}45%{transform:translate(0,14%) scale(1.2)}100%{transform:translate(-55%,-4%) scale(1)}}
+
+/* 13. Text reveal: each word slides up out of a mask */
+.fx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.fx-w>span{display:inline-block;transform:translateY(108%)}
+.fx-rv.fx-go .fx-w>span{animation:fxRise .75s var(--fx-ease) both;animation-delay:calc(var(--w,0) * 75ms)}
+@keyframes fxRise{from{transform:translateY(108%)}to{transform:none}}
+.hero-copy .fx-rv{animation:none}
+
+/* 14. Shimmer text: a light band travels along the letters */
+.fx-shimmer{background-image:linear-gradient(100deg,var(--fx-sb,var(--cocoa,#4b2a22)) 38%,var(--fx-sh,var(--cobalt,#1f5bb5)) 50%,var(--fx-sb,var(--cocoa,#4b2a22)) 62%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:fxShim 2.4s linear infinite}
+@keyframes fxShim{from{background-position:130% 0}to{background-position:-130% 0}}
+
+/* 16. Dropdown morph: the panel grows out of its button */
+.tsn-panel:not([hidden]){animation:fxMorphDown .4s var(--fx-ease) both;transform-origin:top center}
+.tsn-panel:not([hidden]) a{animation:fxLinkIn .4s var(--fx-ease) both;animation-delay:calc(var(--n,0) * 45ms + 80ms)}
+.tsn-panel a:nth-child(2){--n:1}.tsn-panel a:nth-child(3){--n:2}.tsn-panel a:nth-child(4){--n:3}.tsn-panel a:nth-child(5){--n:4}.tsn-panel a:nth-child(6){--n:5}.tsn-panel a:nth-child(7){--n:6}
+@keyframes fxMorphDown{from{clip-path:inset(0 0 100% 0 round 18px);opacity:.3}to{clip-path:inset(0 0 -20px 0 round 0);opacity:1}}
+@keyframes fxLinkIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.goalp:not([hidden]){animation:fxMorphGoal .38s var(--fx-ease) both;transform-origin:top right}
+@keyframes fxMorphGoal{from{clip-path:inset(0 0 calc(100% - 44px) 40% round 22px);opacity:.35;transform:scale(.94)}to{clip-path:inset(0 0 0 0 round 16px);opacity:1;transform:none}}
+
+/* 17. Toast: slides up, shows a countdown line, slides away */
+.fx-toasts{position:fixed;left:50%;bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 12px));transform:translateX(-50%);z-index:10001;display:flex;flex-direction:column-reverse;gap:8px;align-items:center;width:min(92vw,420px);pointer-events:none}
+.fx-toast{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px 14px 14px;border-radius:14px;background:var(--cocoa,#4b2a22);color:var(--cream,#f4e6cf);box-shadow:0 14px 30px -12px rgb(0 0 0 / .55);font:600 16px/1.3 var(--font-sans,Barlow,Arial,sans-serif);animation:fxToastIn .5s var(--fx-spring) both}
+.fx-toast.is-out{animation:fxToastOut .3s var(--fx-ease) both}
+.fx-toast .fx-tick{width:24px;height:24px}
+.fx-toast .fx-t-msg{flex:1;min-width:0}
+.fx-toast button{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.fx-toast .fx-t-act{text-decoration:underline;text-underline-offset:3px}
+.fx-toast button:hover{background:rgb(255 255 255 / .14)}
+.fx-toast::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;opacity:.45;transform-origin:left;animation:fxCount var(--ms,3400ms) linear forwards}
+.fx-toast:hover::after{animation-play-state:paused}
+@keyframes fxToastIn{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes fxToastOut{to{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes fxCount{to{transform:scaleX(0)}}
+
+/* 18. Like button: the heart fills with a spring and sparks fly out */
+.fx-like{position:relative;flex:none;width:56px;min-height:56px;display:grid;place-items:center;padding:0;border:2px solid var(--sand,#d9c3a3);border-radius:16px;background:var(--paper,#fffaf2);color:var(--mocha,#7a5648);cursor:pointer;transition:transform .15s,border-color .2s,color .2s,background-color .2s}
+.fx-like svg{width:26px;height:26px;fill:transparent;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill .2s}
+.fx-like:hover{border-color:var(--bad,#9b1c3c);color:var(--bad,#9b1c3c)}
+.fx-like[aria-pressed="true"]{color:var(--bad,#9b1c3c);border-color:var(--bad,#9b1c3c)}
+.fx-like[aria-pressed="true"] svg{fill:currentColor;animation:fxHeart .5s var(--fx-spring)}
+@keyframes fxHeart{0%{transform:scale(.4)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+.fx-lb{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--bad,#9b1c3c);pointer-events:none;animation:fxSpark .6s var(--fx-ease) forwards}
+@keyframes fxSpark{to{transform:rotate(var(--a)) translateY(-34px) scale(.2);opacity:0}}
+
+/* 19. Learn more: the arrow slides on a growing line */
+.course-grid .card .go{position:relative;align-self:flex-start}
+.course-grid .card .go::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--fx-ease)}
+.course-grid .card:hover .go::after,.course-grid .card:focus-visible .go::after{transform:scaleX(1)}
+.course-grid .card:hover .go .ico{transform:translateX(7px)}
+
+/* 20. Checkbox: the box fills, then the tick draws */
+input.fx-check{-webkit-appearance:none;appearance:none;position:relative;flex:none;margin:0;border:2px solid var(--coral,var(--cobalt,#1f5bb5));border-radius:6px;background:transparent;cursor:pointer;transition:background-color .2s,transform .25s var(--fx-spring),box-shadow .2s}
+input.fx-check:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--coral,var(--cobalt,#1f5bb5)) 18%,transparent)}
+input.fx-check:active{transform:scale(.86)}
+input.fx-check:checked{background:var(--coral,var(--cobalt,#1f5bb5))}
+input.fx-check::after{content:"";position:absolute;left:30%;top:8%;width:28%;height:56%;border:solid var(--on-primary,#fffaf2);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:0}
+input.fx-check:checked::after{opacity:1;animation:fxChk .3s .05s var(--fx-ease) both}
+@keyframes fxChk{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+input.fx-check:focus-visible{outline:3px solid var(--coral,var(--cobalt,#1f5bb5));outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-pc,.fx-sw-in,.fx-sw-out,.fx-iconin,.fx-shake,.fx-dissolve span,.fx-toast,.fx-toast::after,.fx-lb,.fx-sk::before,.fx-sk::after,.fx-shimmer,.tsn-panel:not([hidden]),.tsn-panel:not([hidden]) a,.goalp:not([hidden]),input.fx-check::after{animation:none!important}
+  .fx-tick circle,.fx-tick path{animation:none!important;stroke-dashoffset:0}
+  .fx-w>span{transform:none!important;animation:none!important}
+  .fx-goo-blobs i,.fx-goo-item,.fx-goo-main svg,.fx-stack::before,.fx-stack::after,.fx-bars i,.fx-tilt{transition:none!important}
+  .fx-field>.fx-tick{animation:none!important}
+  .fx-skel{transition:none}
+}
+html.anim-paused .fx-sk::before,html.anim-paused .fx-sk::after,html.anim-paused .fx-shimmer{animation-play-state:paused!important}
