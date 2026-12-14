@@ -60,6 +60,8 @@ h2{font-size:22px;line-height:30px;margin:0 0 10px}
 .chip:hover{border-color:var(--aqua);transform:translateY(-1px)}
 .chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 .topicbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.diffs{margin-top:4px}.diffs+.hint{margin:8px 0 0}
+.go .dlab{font-size:.7em;opacity:.85;margin-left:6px;font-weight:700}
 .tgroup{margin-top:14px}
 .glab{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .chip .cnt{font-size:12px;font-weight:700;color:var(--muted);margin-left:4px}
@@ -298,6 +300,11 @@ button,canvas,.chip,.opt{touch-action:manipulation}
           <h2>Chọn chủ điểm ngữ pháp</h2>
           <div id="lessonChips"></div>
         </div>
+        <div class="sec">
+          <h2>Độ khó của máy</h2>
+          <div class="chips diffs" id="diffChips" role="radiogroup" aria-label="Độ khó của máy"></div>
+          <p class="hint" id="diffNote"></p>
+        </div>
         <div class="reviewBox" id="reviewBox"></div>
         <button class="go" id="battleBtn"></button>
         <button class="go alt" id="onlineBtn"></button>
@@ -438,6 +445,16 @@ const ARENAS = [
   { min: 450, name: 'Đỉnh Núi Rồng', grass: '#EDD3E0', grass2: '#E4C5D5', cpu: { regen: 1.35, smart: .9 } }
 ];
 const arenaOf = t => { let a = 0; ARENAS.forEach((x, i) => { if (t >= x.min) a = i; }); return a; };
+/* ---------- computer difficulty: Easy, Medium, Hard, or Auto (by trophies, then eased or pushed by the student's answers) ---------- */
+const DIFFS = {
+  easy: { name: 'Dễ', note: 'Cho bạn mới bắt đầu: máy nạp năng lượng chậm, ít phòng thủ, chỉ dùng thẻ cơ bản.', cpu: { regen: 4.2, smart: .1 }, think: [1.8, 1.4], basic: 3, win: 10, lose: 0 },
+  normal: { name: 'Vừa', note: 'Máy chơi vững vàng, thỉnh thoảng phòng thủ.', cpu: { regen: 2.6, smart: .4 }, think: [1.2, 1.2], win: 20, lose: 10 },
+  hard: { name: 'Khó', note: 'Máy nạp nhanh, biết phòng thủ và dùng cả Phù thủy, Rồng.', cpu: { regen: 1.5, smart: .85 }, think: [.7, 1], extra: true, win: 40, lose: 15 },
+  auto: { name: 'Tự động', note: 'Máy mạnh dần theo cúp. Trong trận, bạn trả lời sai nhiều thì máy chậm lại, đúng liên tục thì máy nhanh hơn.', win: 30, lose: 15, adapt: true }
+};
+const DIFF_ORDER = ['easy', 'normal', 'hard', 'auto'];
+const diffKey = () => DIFFS[S.diff] ? S.diff : 'auto';
+const battleLabel = () => IC.swords + ' Vào trận! <small class="dlab">' + DIFFS[diffKey()].name + '</small>';
 const MAGIC = ['lightning', 'heal', 'tornado'];
 const unlocked = () => Object.keys(CARDS).filter(k => CARDS[k].unlock >= 0 && S.trophies >= CARDS[k].unlock).sort((a, b) => CARDS[a].unlock - CARDS[b].unlock);
 
@@ -447,6 +464,12 @@ function drawHome() {
   $('#trophyPill').innerHTML = IC.trophy + S.trophies;
   const pct = next ? Math.round((S.trophies - A.min) / (next.min - A.min) * 100) : 100;
   $('#arenaCard').innerHTML = `<span class="drop" style="width:180px;height:180px;right:-40px;top:-60px"></span><span class="drop" style="width:70px;height:70px;right:120px;bottom:-30px"></span><div class="lab">Đấu trường ${ai + 1} / ${ARENAS.length}</div><div class="nm">${esc(A.name)}</div><div class="st"><span>${IC.trophy} ${S.trophies} cúp</span><span>${IC.flag} ${S.wins} trận thắng</span></div><div class="tbar"><i style="width:${pct}%"></i></div><div class="nx">${next ? 'Còn ' + (next.min - S.trophies) + ' cúp để lên ' + esc(next.name) : 'Bạn đã ở đấu trường cao nhất!'}</div>`;
+  const dk = diffKey();
+  $('#diffChips').innerHTML = DIFF_ORDER.map(k => { const d = DIFFS[k]; return `<button class="chip ${k === dk ? 'sel' : ''}" role="radio" aria-checked="${k === dk}" data-d="${k}">${d.name}<span class="cnt">+${d.win}</span></button>`; }).join('');
+  const D0 = DIFFS[dk];
+  $('#diffNote').textContent = D0.note + ' Thắng +' + D0.win + ' cúp, thua ' + (D0.lose ? '−' + D0.lose + ' cúp.' : 'không mất cúp.');
+  document.querySelectorAll('#diffChips .chip').forEach(b => b.onclick = () => { S.diff = b.dataset.d; save(); drawHome(); });
+  $('#battleBtn').innerHTML = battleLabel();
   const byL = {}; Object.keys(S.missed).forEach(id => { const it = ITEM[id]; if (it) byL[it.L] = (byL[it.L] || 0) + 1; });
   const mc = missCount();
   $('#reviewBox').innerHTML = mc ? `${IC.pin}<div><b>Lỗi cần ôn: ${mc} câu</b><small>${Object.entries(byL).map(([L, n]) => esc(lessonName(L)) + ': ' + n).join(' · ')}</small></div>` : '';
@@ -541,6 +564,7 @@ function _answer(ok, given) {
       if (m.ok >= 2) { delete S.missed[q.id]; B.cleared++; setTimeout(() => B && lbanner('Đã gạch 1 lỗi cũ!', { size: 30, dur: 1.2, col: '#DDF2F3', stroke: '#294C7B', y: H / 2 + 120 }), 300); }
       save();
     }
+    if (DIFFS[B.diff].adapt) B.adapt = Math.max(.85, B.adapt - .04);
     B.right++; B.streak++; const g = (q.t === 'gap' ? 4 : 2) * (B.double ? 2 : 1);
     B.elx[0] = Math.min(10, B.elx[0] + g); SFX.ok(); flyOrbs(Math.min(6, g));
     fb.className = 'fb ok pop'; fb.innerHTML = `${IC.check} Chính xác! +${g} ${IC.bolt}`;
@@ -555,6 +579,7 @@ function _answer(ok, given) {
     if (B.streak % 3 === 0) { B.free.freeze++; SFX.combo(); banner('COMBO x' + B.streak + '!', { size: 50, dur: 1.4, col: '#FFFFFF', stroke: '#C6174D' }); setTimeout(() => B && lbanner('+1 thẻ Băng', { size: 30, dur: 1.2, col: '#DDF2F3', stroke: '#294C7B', y: H / 2 + 20 }), 500); burst(W / 2, H / 2 - 40, 40, ['#85CED1', '#C6174D', '#ffffff'], 200, 'spark', .8, 3); renderHand(); }
   } else {
     B.streak = 0; SFX.no();
+    if (DIFFS[B.diff].adapt) B.adapt = Math.min(1.45, B.adapt + .1);
     // wrong answers cost energy, so guessing fast no longer pays
     const lost = B.elx[0] >= 1 ? 1 : 0; B.elx[0] = Math.max(0, B.elx[0] - 1);
     const nb = $('#elxNum'); nb.classList.remove('drain'); void nb.offsetWidth; nb.classList.add('drain'); setTimeout(() => nb.classList.remove('drain'), 600);
@@ -800,7 +825,8 @@ function tower(side, kind, x, y) {
 }
 function startBattle(opt = {}) {
   const ai = opt.ai !== undefined ? opt.ai : arenaOf(S.trophies);
-  B = { ai, cpu: ARENAS[ai].cpu, time: 180, over: false, paused: false, elx: [5, 5], free: { freeze: 0, rage: 0, mirror: 0, lightning: 0, heal: 0, tornado: 0 },
+  const dk = (typeof NET !== 'undefined' && NET) ? 'auto' : diffKey();
+  B = { ai, diff: dk, adapt: 1, cpu: DIFFS[dk].cpu || ARENAS[ai].cpu, time: 180, over: false, paused: false, elx: [5, 5], free: { freeze: 0, rage: 0, mirror: 0, lightning: 0, heal: 0, tornado: 0 },
     towers: [tower(0, 'king', 180, 585), tower(0, 'p', 80, 505), tower(0, 'p', 280, 505), tower(1, 'king', 180, 55), tower(1, 'p', 80, 135), tower(1, 'p', 280, 135)],
     units: [], shots: [], spells: [], parts: [], banners: [], nums: [], shake: 0, sel: null, queue: buildQueue(), qn: 0, asked: 0, right: 0, streak: 0, wrong: [], cpuThink: 2,
     phase: 'count', countT: 3.6, lastCount: 4, double: false, afford: {},
@@ -989,8 +1015,8 @@ function update(dt) {
   const prev = B.time; B.time -= dt;
   if (prev > 60 && B.time <= 60) { B.double = true; banner('1 PHÚT CUỐI!', { size: 46, dur: 1.6, col: '#FFFFFF', stroke: '#C6174D' }); setTimeout(() => B && banner('Năng lượng x2', { size: 34, dur: 1.4, col: '#DDF2F3' }), 900); SFX.combo(); }
   if (B.time <= 0) { B.time = 0; end(); return; }
-  if (!NET) { B.elx[1] = Math.min(10, B.elx[1] + dt / B.cpu.regen * (B.double ? 2 : 1));
-  B.cpuThink -= dt; if (B.cpuThink <= 0) { cpuMove(); B.cpuThink = .8 + Math.random() * 1.2; } }
+  if (!NET) { B.elx[1] = Math.min(10, B.elx[1] + dt / (B.cpu.regen * B.adapt) * (B.double ? 2 : 1));
+  B.cpuThink -= dt; if (B.cpuThink <= 0) { cpuMove(); const th = DIFFS[B.diff].think || [.8, 1.2]; B.cpuThink = (th[0] + Math.random() * th[1]) * Math.sqrt(B.adapt); } }
   // towers
   B.towers.forEach(t => {
     t.atk = Math.max(0, t.atk - dt * 3); t.hit = Math.max(0, t.hit - dt);
@@ -1096,7 +1122,7 @@ function tickFx(dt) {
   B.shake = Math.max(0, B.shake - dt * 30);
 }
 function cpuMove() {
-  const smart = B.cpu.smart, list = unlocked().concat(B.ai >= 2 ? ['wizard', 'dragon'] : []).filter((v, i, a) => a.indexOf(v) === i && CARDS[v].unlock >= 0);
+  const D = DIFFS[B.diff], smart = B.cpu.smart, list = (D.basic ? unlocked().slice(0, D.basic) : unlocked()).concat(D.extra || (!D.basic && D.adapt && B.ai >= 2) ? ['wizard', 'dragon'] : []).filter((v, i, a) => a.indexOf(v) === i && CARDS[v].unlock >= 0);
   const threats = B.units.filter(u => u.side === 0 && u.y < RIVER + 60);
   if (threats.length && Math.random() < .4 + smart * .5) {
     const t = threats[0];
@@ -1120,7 +1146,8 @@ function end() {
   const ms = VS(), me = B.final ? B.final[ms] : crowns(ms), cpu = B.final ? B.final[1 - ms] : crowns(1 - ms);
   const res = me > cpu ? 1 : me < cpu ? -1 : 0;
   const before = S.trophies, beforeA = arenaOf(before), beforeCards = unlocked();
-  if (NET) {} else if (res === 1) { S.trophies += 30; S.wins++; } else if (res === -1) { S.trophies = Math.max(ARENAS[beforeA].min, S.trophies - 15); }
+  const DF = DIFFS[B.diff];
+  if (NET) {} else if (res === 1) { S.trophies += DF.win; S.wins++; } else if (res === -1) { S.trophies = Math.max(ARENAS[beforeA].min, S.trophies - DF.lose); }
   save();
   const newCards = unlocked().filter(k => !beforeCards.includes(k)), newA = arenaOf(S.trophies) > beforeA;
   B.endT = 0;
@@ -1832,7 +1859,7 @@ if (new URLSearchParams(location.search).get('phong')) setTimeout(openOnline, 50
 window.__test = { get B() { return B; }, end, spawn, update, choose, cast, damage };
 
 $('#homeBtn').innerHTML = IC.home;
-$('#battleBtn').innerHTML = IC.swords + ' Vào trận!';
+$('#battleBtn').innerHTML = battleLabel();
 $('#pauseBtn').innerHTML = IC.pause + ' Tạm dừng';
 $('#resumeBtn').innerHTML = IC.play + ' Chơi tiếp';
 $('#rules').innerHTML = [
@@ -1845,7 +1872,7 @@ $('#rules').innerHTML = [
   [IC.pin, 'Câu làm sai sẽ quay lại ở các trận sau. Làm đúng ở 2 trận khác nhau thì được gạch khỏi danh sách ôn.'],
   [IC.shield, 'Trụ bền hơn. Khi một trụ bị phá, bên mất trụ nhận ngay một Người tuyết để phản công.'],
   [IC.clock, 'Trận đấu 3 phút. Phút cuối năng lượng nhân đôi. Phá được nhiều tháp hơn thì thắng.'],
-  [IC.trophy, 'Thắng +30 cúp, thua −15 cúp. Đủ cúp sẽ lên đấu trường mới, máy mạnh hơn.'],
+  [IC.trophy, 'Chọn độ khó của máy: Dễ, Vừa, Khó hoặc Tự động. Khó cho nhiều cúp hơn. Đủ cúp sẽ lên đấu trường mới.'],
   [IC.key, 'Phím 1, 2, 3 để chọn đáp án nhanh. Phím P để tạm dừng.']
 ].map(([i, t]) => `<li>${i}<span>${t}</span></li>`).join('');
 Object.keys(S.missed).forEach(id => { if (!ITEM[id]) delete S.missed[id]; }); save();
