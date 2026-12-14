@@ -179,6 +179,9 @@ td.formal{font-weight:600;color:var(--cocoa)}
 .st.learning{border:1.5px solid var(--mocha);color:var(--cocoa)}
 .st.new{color:var(--mocha);font-weight:400}
 .reset{align-self:flex-start}
+.fx-field input{width:100%}
+.scene.fx-stack{margin-bottom:24px}
+@media (max-width:899px){.fx-goo{display:none}}
 
 @media (max-width:520px){
   .face{padding:22px 16px;min-height:460px}
@@ -191,6 +194,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/footer.css?v=20261110a">
+<link rel="stylesheet" href="assets/fx.css?v=20261214a">
 <script src="assets/theme.js?v=20261115a"></script>
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
 </head>
@@ -210,15 +214,15 @@ td.formal{font-weight:600;color:var(--cocoa)}
 <main class="fwrap" lang="en" id="main">
 <header class="ftop">
   <span class="eyebrow">IELTS vocabulary</span>
-  <h1>Vocab Flashcards</h1>
-  <p>Tap a card to flip it. <span id="total" class="num">1334</span> cards in 8 sets. Parts 1 to 7 come from the Kho từ vựng on the <a href="writing.html">IELTS Writing</a> page.</p>
+  <h1 data-fx="reveal">Vocab Flashcards</h1>
+  <p>Tap a card to flip it. <span id="total" class="num" data-fx="pop">1334</span> cards in 8 sets. Parts 1 to 7 come from the Kho từ vựng on the <a href="writing.html">IELTS Writing</a> page.</p>
 </header>
 <section aria-label="Deck settings" style="display:flex;flex-direction:column;gap:14px">
   <div class="progress"><span id="progressText" class="num">Known 0 of 1334</span><div class="bar"><i id="progressBar"></i></div></div>
   <div class="pills" id="pills" role="group" aria-label="Choose a set"></div>
   <div class="filters">
     <label for="subSel">Group</label><select id="subSel"></select>
-    <label for="q" class="vh">Search</label><input id="q" type="search" placeholder="Search a word">
+    <label for="q" class="vh">Search</label><span class="fx-field" style="flex:1 1 200px;min-width:0"><input id="q" type="search" placeholder="Search a word"><button type="button" class="fx-clear" id="qClear" aria-label="Clear search" hidden>&times;</button></span>
   </div>
 </section>
 
@@ -236,6 +240,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
   </div>
   <div class="actions">
     <button class="fbtn primary" id="flipBtn" type="button">Show meaning</button>
+    <button class="fx-like" id="likeBtn" type="button" aria-pressed="false" aria-label="Save this word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.35-9.5-9C.9 8.5 2.8 4.5 6.5 4.5c2.1 0 3.7 1.1 5.5 3.3 1.8-2.2 3.4-3.3 5.5-3.3 3.7 0 5.6 4 4 7.5C19 16.65 12 21 12 21z"/></svg></button>
   </div>
   <div class="nav">
     <button class="link" id="prevBtn" type="button">Previous</button>
@@ -252,7 +257,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
     <p class="cloze" id="spEx"></p>
     <div class="letters" id="spLetters" aria-live="polite"></div>
     <label for="spInput" class="vh">Your answer</label>
-    <input class="typein" id="spInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type, then press Enter">
+    <div class="fx-field"><input class="typein" id="spInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type, then press Enter"></div>
     <p class="fb" id="spFb" aria-live="polite"></p>
     <div class="actions" style="margin-top:0">
       <button class="fbtn secondary" id="spHint" type="button">Show a letter</button>
@@ -312,6 +317,14 @@ td.formal{font-weight:600;color:var(--cocoa)}
   </div>
 </details>
 <div><button class="link reset" id="resetBtn" type="button">Reset progress</button></div>
+<div class="fx-goo" data-fx="gooey" id="fxGoo">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="fx-goo-f"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></defs></svg>
+  <div class="fx-goo-blobs" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
+  <button type="button" class="fx-goo-item" style="--i:1" id="gShuffle" aria-label="Shuffle the cards"><span>Shuffle</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+  <button type="button" class="fx-goo-item" style="--i:2" id="gSearch" aria-label="Search for a word"><span>Search</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"/></svg></button>
+  <button type="button" class="fx-goo-item" style="--i:3" id="gTop" aria-label="Back to the top"><span>Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button type="button" class="fx-goo-main" aria-expanded="false" aria-label="Quick actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
 </main>
 <footer class="sf sf-eng sf-ink-cobalt sf-e-field">
   <div class="sf-ticker" aria-hidden="true"><div class="sf-ticker-track"><div class="sf-ticker-group"><span>IELTS</span><i></i><span>TOEIC</span><i></i><span>APTIS</span><i></i><span>Foundation</span><i></i><span data-fvi="1 kèm 1" data-fen="1 on 1">1 kèm 1</span><i></i><span>Online</span><i></i><span>Lê Hoàng</span><i></i></div><div class="sf-ticker-group"><span>IELTS</span><i></i><span>TOEIC</span><i></i><span>APTIS</span><i></i><span>Foundation</span><i></i><span data-fvi="1 kèm 1" data-fen="1 on 1">1 kèm 1</span><i></i><span>Online</span><i></i><span>Lê Hoàng</span><i></i></div></div></div>
@@ -362,6 +375,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
   </div>
 </footer>
 <script src="assets/footer.js?v=20261115a" defer></script>
+<script src="assets/fx.js?v=20261214a" defer></script>
 <script src="assets/vocab-flashcards-deck.js?v=20261213a"></script>
 <script>
 var DECKALL = window.DECK || [];
@@ -374,9 +388,15 @@ var PARTS = [
  {id:"5", label:"Part 5 Phrases", name:"Part 5. Phrase bank"},
  {id:"6", label:"Part 6 Traps", name:"Part 6. Traps and confusing pairs"},
  {id:"7", label:"Part 7 Teacher list", name:"Part 7. Teacher word list"},
- {id:"L", label:"Still learning", name:"Words still learning"}
+ {id:"L", label:"Still learning", name:"Words still learning"},
+ {id:"S", label:"Saved", name:"Saved words"}
 ];
 var KEY = "ielts-formal-words-v1";
+var FAVKEY = "ielts-flash-saved-v1", favs = {};
+try { favs = JSON.parse(localStorage.getItem(FAVKEY) || "{}") || {}; } catch (e) { favs = {}; }
+function saveFav(){ try { localStorage.setItem(FAVKEY, JSON.stringify(favs)); } catch (e) {} }
+function fx(){ return window.TSFX; }
+function fxText(node, t){ if (fx()) fx().swap(node, t); else node.textContent = t; }
 var marks = {};
 try { marks = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { marks = {}; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} }
@@ -386,7 +406,7 @@ var state = {part:"F", sub:"", q:"", shuffle:false, deck:[], i:0, flipped:false}
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function shuffled(a){ var b=a.slice(); for (var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
-function inPart(c){ return state.part === "L" ? marks[kid(c)] === "learning" : c.p === state.part; }
+function inPart(c){ return state.part === "L" ? marks[kid(c)] === "learning" : state.part === "S" ? !!favs[kid(c)] : c.p === state.part; }
 function subsOf(){ var seen = [], out = []; DECKALL.forEach(function(c){ if (inPart(c) && seen.indexOf(c.s) < 0) { seen.push(c.s); out.push(c.s); } }); return out; }
 function renderSubs(){
   var sel = $("subSel"), subs = subsOf();
@@ -436,6 +456,7 @@ function render(){
   if (!has) {
     $("counter").textContent = "0 / 0";
     stage.innerHTML = state.q ? '<div class="empty"><h2>No match</h2><p>Try a shorter word, or clear the search box.</p></div>'
+      : state.part === "S" ? '<div class="empty"><h2>No saved words yet</h2><p>Tap the heart under a card to save it here.</p></div>'
       : '<div class="empty"><h2>No cards here yet</h2><p>Mark a card as Still learning and it will show up here.</p></div>';
   } else {
     var c = state.deck[state.i];
@@ -447,7 +468,7 @@ function render(){
         (c.col.length ? '<div><p class="label">' + (c.p === "2" ? 'Topic collocations' : 'Collocations and patterns') + '</p><div class="cols">' + c.col.map(function(x){ return '<span class="badge">' + esc(x) + '</span>'; }).join("") + '</div></div>' : '') +
         (c.tip ? '<p class="tip"><b>Tip:</b> ' + esc(c.tip) + '</p>' : '');
     stage.innerHTML =
-      '<div class="scene"><div class="card' + (state.flipped ? " flipped" : "") + '" id="card" role="button" tabindex="0" aria-label="Flashcard for ' + esc(c.w) + '. Press to flip.">' +
+      '<div class="scene fx-stack"><div class="card' + (state.flipped ? " flipped" : "") + '" id="card" role="button" tabindex="0" aria-label="Flashcard for ' + esc(c.w) + '. Press to flip.">' +
         '<div class="face front" aria-hidden="' + state.flipped + '">' +
           '<div class="word' + sizeClass(c.w) + '">' + esc(c.w) + '</div>' +
           (c.pos ? '<span class="badge">' + esc(c.pos) + '</span>' : '') +
@@ -457,7 +478,8 @@ function render(){
       '</div></div>';
     $("card").addEventListener("click", flip);
   }
-  $("flipBtn").textContent = state.flipped ? "Show word" : "Show meaning";
+  fxText($("flipBtn"), state.flipped ? "Show word" : "Show meaning");
+  syncLike(); syncClear();
   renderTable();
 }
 function renderTable(){
@@ -475,12 +497,23 @@ function flip(){
   card.classList.toggle("flipped", state.flipped);
   var faces = card.querySelectorAll(".face");
   faces[0].setAttribute("aria-hidden", String(state.flipped)); faces[1].setAttribute("aria-hidden", String(!state.flipped));
-  $("flipBtn").textContent = state.flipped ? "Show word" : "Show meaning";
+  fxText($("flipBtn"), state.flipped ? "Show word" : "Show meaning");
 }
 function go(d){ if (!state.deck.length) return; state.i = (state.i + d + state.deck.length) % state.deck.length; state.flipped = false; render(); }
+function knownCount(){ return DECKALL.filter(function(c){ return marks[kid(c)] === "known"; }).length; }
+function celebrate(c){
+  var t = fx(); if (!t) return;
+  t.confetti($("knownBtn"), {count:14, power:6});
+  var n = knownCount();
+  var left = DECKALL.filter(function(x){ return x.p === c.p && marks[kid(x)] !== "known"; }).length;
+  var pn = PARTS.filter(function(p){ return p.id === c.p; })[0];
+  if (left === 0 && pn) { t.confetti(null, {count:90, power:12}); t.toast("Set complete: " + pn.label, {kind:"ok", ms:5000}); }
+  else if (n % 10 === 0) { t.confetti(null, {count:50, power:10}); t.toast(n + " words known. Keep going.", {kind:"ok"}); }
+}
 function mark(v){
   if (!state.deck.length) return;
   var c = state.deck[state.i]; marks[kid(c)] = v; save();
+  if (v === "known") celebrate(c);
   if (state.part === "L" && !state.q && v === "known") { state.deck.splice(state.i, 1); if (state.i >= state.deck.length) state.i = 0; state.flipped = false; renderSubs(); render(); }
   else go(1);
 }
@@ -489,7 +522,30 @@ $("nextBtn").addEventListener("click", function(){ go(1); });
 $("flipBtn").addEventListener("click", flip);
 $("knownBtn").addEventListener("click", function(){ mark("known"); });
 $("learnBtn").addEventListener("click", function(){ mark("learning"); });
-$("resetBtn").addEventListener("click", function(){ marks = {}; save(); build(); });
+$("resetBtn").addEventListener("click", function(){
+  var prev = marks; marks = {}; save(); build();
+  if (fx()) fx().toast("Progress reset", {ms:7000, action:{label:"Undo", fn:function(){ marks = prev; save(); build(); }}});
+});
+function syncLike(){
+  var b = $("likeBtn"), c = state.deck[state.i];
+  b.disabled = !c; b.setAttribute("aria-pressed", String(!!(c && favs[kid(c)])));
+  b.setAttribute("aria-label", c && favs[kid(c)] ? "Remove from saved" : "Save this word");
+}
+$("likeBtn").addEventListener("click", function(){
+  var c = state.deck[state.i]; if (!c) return;
+  var k = kid(c);
+  if (favs[k]) { delete favs[k]; } else {
+    favs[k] = 1;
+    if (fx()) { fx().burst(this); fx().toast("Saved. Find it under Saved.", {kind:"ok", ms:2200}); }
+  }
+  saveFav(); syncLike();
+});
+function syncClear(){ $("qClear").hidden = !$("q").value; }
+$("qClear").addEventListener("click", function(){ if (fx()) fx().clearInput($("q")); else { $("q").value = ""; $("q").dispatchEvent(new Event("input", {bubbles:true})); } });
+$("q").addEventListener("input", syncClear);
+$("gShuffle").addEventListener("click", function(){ state.shuffle = !state.shuffle; build(); if (fx()) fx().toast(state.shuffle ? "Shuffle on" : "Shuffle off", {ms:1600}); });
+$("gSearch").addEventListener("click", function(){ var q = $("q"); q.scrollIntoView({behavior: (fx() && fx().reduced()) ? "auto" : "smooth", block:"center"}); setTimeout(function(){ q.focus({preventScroll:true}); }, 300); });
+$("gTop").addEventListener("click", function(){ window.scrollTo({top:0, behavior: (fx() && fx().reduced()) ? "auto" : "smooth"}); });
 $("subSel").addEventListener("change", function(e){ state.sub = e.target.value; build(); });
 var qt; $("q").addEventListener("input", function(e){ clearTimeout(qt); qt = setTimeout(function(){ state.q = e.target.value; build(); }, 200); });
 document.addEventListener("keydown", function(e){
@@ -554,7 +610,7 @@ function showSpell(){
   $("spEx").textContent = ex; $("spEx").hidden = !ex || ex === c.ex[0];
   $("spLetters").textContent = ""; $("spFb").textContent = ""; $("spFb").className = "fb";
   var inp = $("spInput"); inp.value = ""; inp.className = "typein"; inp.placeholder = "Type, then press Enter";
-  $("spCheck").textContent = "Check";
+  fxText($("spCheck"), "Check");
   $("spScore").textContent = sp.done ? "Right first time: " + sp.right + " of " + sp.done : "";
   try { inp.focus({preventScroll:true}); } catch (e) {}
 }
@@ -580,6 +636,7 @@ function spCheck(){
     inp.className = "typein ok pop"; fb.className = "fb ok"; fb.textContent = "Correct. " + c.w;
     $("spScore").textContent = "Right first time: " + sp.right + " of " + sp.done;
     sp.locked = true; inp.blur();
+    if (fx()) fx().check(inp.parentNode);
     setTimeout(function(){ if (sp.list[sp.i] === c) spNext(); }, 900);
     return;
   }
@@ -590,7 +647,7 @@ function spCheck(){
   if (sp.tries >= 3) {
     sp.done++; sp.locked = true;
     fb.innerHTML = 'The answer is <span class="answer">' + esc(c.w) + '</span>. Type it once to continue.';
-    inp.value = ""; inp.placeholder = "Type the answer"; $("spCheck").textContent = "Continue";
+    inp.value = ""; inp.placeholder = "Type the answer"; fxText($("spCheck"), "Continue");
   } else {
     fb.textContent = "Not quite. " + (3 - sp.tries) + (3 - sp.tries === 1 ? " try" : " tries") + " left. Use Show a letter if you are stuck.";
   }
@@ -615,7 +672,7 @@ function resetSpeed(){
   $("spdStart").hidden = false; $("spdPlay").hidden = true; $("spdEnd").hidden = true;
   var b = best[speedKey()];
   $("spdBest").textContent = spd.pool.length ? (b ? "Your best here: " + b.score + " words, " + b.wpm + " WPM" : "No best score yet for this set.") : "No short words in this set. Choose another set or group.";
-  $("spdGo").textContent = "Start"; $("spdGo").disabled = !spd.pool.length;
+  fxText($("spdGo"), "Start"); $("spdGo").disabled = !spd.pool.length;
 }
 document.querySelectorAll("[data-d]").forEach(function(b){
   b.addEventListener("click", function(){
@@ -641,7 +698,7 @@ function startSpeed(){
   $("spdStart").hidden = true; $("spdEnd").hidden = true; $("spdPlay").hidden = false;
   $("spdScore").textContent = "0"; $("spdWpm").textContent = "0"; $("spdTime").textContent = spd.left;
   $("spdBar").style.transition = "none"; $("spdBar").style.width = "100%"; void $("spdBar").offsetWidth; $("spdBar").style.transition = "";
-  $("spdGo").textContent = "Stop";
+  fxText($("spdGo"), "Stop");
   pickWord(); var inp = $("spdInput"); inp.value = ""; inp.className = "typein"; inp.focus();
   spd.timer = setInterval(function(){
     spd.left--; $("spdTime").textContent = spd.left;
@@ -662,12 +719,15 @@ function stopSpeed(show){
   if (isBest && spd.score > 0) { best[k] = {score:spd.score, wpm:wpm}; try { localStorage.setItem(BESTKEY, JSON.stringify(best)); } catch (e) {} }
   $("spdWpm").textContent = wpm;
   $("spdPlay").hidden = true; $("spdEnd").hidden = false;
-  $("spdEndTitle").textContent = isBest && spd.score > 0 ? "New best score" : "Time is up";
+  var newBest = isBest && spd.score > 0;
+  $("spdEndTitle").textContent = newBest ? "New best score" : "Time is up";
+  $("spdEndTitle").classList.toggle("fx-shimmer", newBest);
+  if (newBest && fx()) { fx().confetti($("spdEndTitle"), {count:70, power:11}); fx().toast("New best: " + spd.score + " words", {kind:"ok"}); }
   $("spdEndText").textContent = spd.score + " words, " + wpm + " WPM, " + acc + "% of keys correct." + (prev && !isBest ? " Your best here is " + prev.score + " words." : "");
   var miss = spd.missed.filter(function(x, i, a){ return a.indexOf(x) === i; });
   $("spdMissWrap").hidden = !miss.length;
   $("spdMissed").innerHTML = miss.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
-  $("spdGo").textContent = "Play again";
+  fxText($("spdGo"), "Play again");
 }
 $("spdGo").addEventListener("click", function(){ if (spd.running) stopSpeed(true); else startSpeed(); });
 $("spdInput").addEventListener("input", function(e){
