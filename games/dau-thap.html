@@ -459,7 +459,7 @@ function drawHome() {
     MAGIC.map(k => `<div class="cardv magic"><span class="c" style="background:var(--purple)">0</span><img class="pt" src="${portrait(k)}" alt="">${esc(CARDS[k].name)}<span class="sub">câu khó</span></div>`).join('');
 }
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); document.body.classList.toggle('inbattle', id === '#sBattle'); window.scrollTo(0, 0); }
-function quitBattle() { if (typeof NET !== 'undefined' && NET) { try { NET.peer.destroy(); } catch (e) {} NET = null; REC = null; } if (B) B.over = true; B = null; $('#quitBox').classList.remove('on'); drawHome(); show('#sHome'); }
+function quitBattle() { if (typeof NET !== 'undefined' && NET) { clearTimeout(NET.retryT); try { NET.peer.destroy(); } catch (e) {} NET = null; REC = null; netWake(false); } if (B) B.over = true; B = null; $('#quitBox').classList.remove('on'); drawHome(); show('#sHome'); }
 function askQuit() { if (B && !B.over) { if (!NET && !B.paused) { B.paused = true; B.quitPause = true; } $('#quitBox').classList.add('on'); return; } quitBattle(); }
 $('#homeBtn').onclick = askQuit;
 
@@ -1356,7 +1356,47 @@ function loadJS(src) {
 }
 function roomCode() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from({ length: 5 }, () => a[rnd(a.length)]).join(''); }
 const WEBURL = 'https://lehoanglh2305.github.io/thestandard/games/dau-thap.html';
-function netErr(err) { const t = err && err.type; if (['network', 'server-error', 'socket-error', 'socket-closed', 'browser-incompatible', 'webrtc'].includes(t)) { const el = $('#netStatus'); if (el) el.innerHTML = 'Trang này không cho phép kết nối online. Hãy mở game tại <a href="' + WEBURL + '" target="_blank" rel="noopener">' + WEBURL + '</a> để đấu online.'; } else setStatus('Lỗi kết nối: ' + t); }
+/* ---------- online: clearer errors, reconnect, keep the host's screen on ---------- */
+const NET_WEB = /^https?:$/.test(location.protocol);
+const NET_FRAMED = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+const NET_LOST = ['network', 'server-error', 'socket-error', 'socket-closed', 'disconnected'];
+let WAKE = null;
+function netWake(on) {
+  if (on) { if (WAKE || !navigator.wakeLock || document.visibilityState !== 'visible') return; navigator.wakeLock.request('screen').then(w => { WAKE = w; w.addEventListener('release', () => { if (WAKE === w) WAKE = null; }); }).catch(() => {}); }
+  else if (WAKE) { const w = WAKE; WAKE = null; w.release().catch(() => {}); }
+}
+function netErr(err) {
+  const t = (err && err.type) || '';
+  if (!NET_WEB || t === 'browser-incompatible' || (NET_FRAMED && NET_LOST.includes(t))) {
+    const el = $('#netStatus'); if (el) el.innerHTML = 'Trang này không cho phép kết nối online. Hãy mở game tại <a href="' + WEBURL + '" target="_blank" rel="noopener">' + WEBURL + '</a> để đấu online.';
+    return;
+  }
+  if (NET_LOST.includes(t)) { netRetry(); return; }
+  if (t === 'webrtc' || t === 'negotiation-failed') return setStatus('Hai máy chưa kết nối trực tiếp được với nhau. Hãy cho cả hai máy dùng chung một mạng Wi-Fi, tắt VPN, rồi thử lại.');
+  setStatus('Lỗi kết nối (' + t + '). Hãy thử lại.');
+}
+/* the matchmaking server dropped us (phone call, app switch, weak signal): players already in the room keep playing; reconnect so new players can join */
+function netRetry() {
+  if (!NET || !NET.peer || NET.peer.destroyed || NET.retryT) return;
+  NET.tries = (NET.tries || 0) + 1;
+  if (NET.tries > 6) return setStatus('Không kết nối lại được với máy chủ ghép phòng. Kiểm tra mạng, rồi rời phòng và tạo phòng mới.');
+  setStatus('Mất kết nối tới máy chủ ghép phòng. Đang kết nối lại...');
+  NET.retryT = setTimeout(() => {
+    if (!NET) return; NET.retryT = 0;
+    try { if (NET.peer.disconnected && !NET.peer.destroyed) NET.peer.reconnect(); } catch (e) {}
+    setTimeout(() => { if (NET && NET.peer && NET.peer.disconnected && !NET.peer.destroyed) netRetry(); }, 4000);
+  }, Math.min(800 * NET.tries, 4000));
+}
+function netWatch(peer) {
+  peer.on('disconnected', () => { if (NET && NET.peer === peer) netRetry(); });
+  peer.on('open', () => { if (NET && NET.peer === peer && NET.tries) { NET.tries = 0; setStatus(NET.role === 'host' ? 'Đã kết nối lại. Phòng vẫn mở.' : 'Đã kết nối lại.'); } });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (!NET) return netWake(false);
+  if (NET.role === 'host') netWake(true);
+  if (NET.peer && NET.peer.disconnected && !NET.peer.destroyed) { NET.tries = 0; netRetry(); }
+});
 function setStatus(t) { const el = $('#netStatus'); if (el) el.textContent = t || ''; }
 function myName() { const v = (($('#netName') || {}).value || S.name || '').trim().slice(0, 16) || 'Người chơi'; S.name = v; save(); return v; }
 function sendAll(m) { if (!NET || NET.role !== 'host') return; Object.values(NET.conns).forEach(c => { try { if (c.open) c.send(m); } catch (e) {} }); }
@@ -1413,8 +1453,12 @@ async function hostRoom(mode) {
   try { await loadJS(PEERJS); } catch (e) { return setStatus('Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.'); }
   const code = roomCode(), peer = new Peer(ROOMPFX + code);
   NET = { role: 'host', mode, code, peer, side: 0, id: 'host', players: [{ id: 'host', name, side: 0 }], conns: {} };
-  peer.on('open', () => { setStatus('Phòng đã sẵn sàng. Gửi mã cho bạn bè.'); renderLobby(); });
-  peer.on('error', err => { if (err.type === 'unavailable-id') { try { peer.destroy(); } catch (e) {} NET = null; hostRoom(mode); } else netErr(err); });
+  netWatch(peer);
+  peer.on('open', () => { if (NET && NET.tries) return; setStatus('Phòng đã sẵn sàng. Gửi mã cho bạn bè.'); renderLobby(); netWake(true); });
+  peer.on('error', err => {
+    if (err.type === 'unavailable-id' && NET && NET.tries) { NET.tries = 99; setStatus('Mã phòng cũ đã hết hạn trên máy chủ. Người đã vào phòng vẫn chơi được. Nếu còn người chưa vào, hãy đóng phòng rồi tạo phòng mới.'); return; }
+    if (err.type === 'unavailable-id') { try { peer.destroy(); } catch (e) {} NET = null; hostRoom(mode); } else netErr(err);
+  });
   peer.on('connection', conn => {
     conn.on('data', m => hostMsg(conn, m));
     conn.on('close', () => {
@@ -1453,10 +1497,14 @@ async function joinRoom(code) {
   try { await loadJS(PEERJS); } catch (e) { return setStatus('Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.'); }
   const peer = new Peer();
   NET = { role: 'client', code, peer, side: 1, players: [], mode: '1v1' };
+  netWatch(peer);
   peer.on('open', id => {
+    if (!NET || NET.peer !== peer || NET.conn) return;
     NET.id = id;
     const conn = peer.connect(ROOMPFX + code, { reliable: true }); NET.conn = conn;
-    conn.on('open', () => { conn.send({ t: 'hi', name }); setStatus('Đã vào phòng.'); });
+    const slow = setTimeout(() => { if (NET && NET.conn === conn && !conn.open) setStatus('Chưa vào được phòng. Nếu hai máy dùng hai mạng khác nhau (ví dụ 4G và Wi-Fi), hãy thử dùng chung một mạng Wi-Fi.'); }, 15000);
+    conn.on('error', () => netErr({ type: 'webrtc' }));
+    conn.on('open', () => { clearTimeout(slow); conn.send({ t: 'hi', name }); setStatus('Đã vào phòng.'); });
     conn.on('data', clientMsg);
     conn.on('close', () => { if (!NET) return; toast('Mất kết nối với chủ phòng'); B = null; leaveRoom(); });
   });
@@ -1570,7 +1618,7 @@ $('#emoWheel').onchange = e => { if (e.target.id === 'emoMute') { S.emoOff = e.t
 document.addEventListener('click', e => { const w = $('#emoWheel'); if (w && !w.hidden && !w.contains(e.target)) emoClose(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const w = $('#emoWheel'); if (w && !w.hidden) { emoClose(); $('#emoBtn').focus(); } } });
 
-function leaveRoom() { if (NET) { try { NET.peer.destroy(); } catch (e) {} } NET = null; REC = null; setStatus(''); if (B) { B = null; } openOnline(); }
+function leaveRoom() { if (NET) { clearTimeout(NET.retryT); try { NET.peer.destroy(); } catch (e) {} } NET = null; netWake(false); REC = null; setStatus(''); if (B) { B = null; } openOnline(); }
 
 /* host: compact picture of the match, about 15 times a second */
 function snapshot() {
