@@ -1,7 +1,7 @@
 /* The Standard: lets the route map and learning hub open without internet.
    Pages: newest copy from the internet when online, saved copy when offline.
    Change VERSION after an update to clear old saved files. */
-const VERSION = "ts-2026-12-14g";
+const VERSION = "ts-2026-12-14h";
 const FONTS = "ts-fonts";
 const CORE = ["./route-map.html", "./learning-hub.html", "./writing.html", "./lo-trinh-ielts.html", "./task1-tai-che-lon-nhom.html", "./vocab-flashcards.html", "./assets/vocab-flashcards-deck.js", "./ngu-phap/hien-tai-don.html", "./404.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./assets/logo-black.png", "./assets/logo-letters.svg", "./assets/logo-dot.svg", "./assets/logo-white.png", "./assets/footer.css", "./assets/shell.css", "./assets/fx.css", "./assets/fx.js", "./assets/nav.css", "./assets/nav.js", "./assets/theme.js", "./assets/three-r128.min.js", "./assets/footer.js", "./fonts/playfair-400.woff2",
   "./NotoSans-Regular.woff2", "./NotoSans-Medium.woff2", "./NotoSans-SemiBold.woff2", "./NotoSans-Bold.woff2",
@@ -23,6 +23,8 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   // The grammar games load their own libraries and need the live network: leave them alone.
   if (url.origin === self.location.origin && url.pathname.includes("/games/")) return;
+  // Video uses range requests that the cache cannot store: let the browser fetch it directly.
+  if (req.destination === "video" || /\.(mp4|webm)$/i.test(url.pathname)) return;
   if (url.origin === self.location.origin) {
     if (req.mode === "navigate") {
       e.respondWith(fetch(req).then(res => keep(VERSION, req, res))

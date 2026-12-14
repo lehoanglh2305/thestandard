@@ -117,6 +117,8 @@ th{background:var(--blue);color:#fff;padding:8px 12px}td{padding:8px 12px;border
 .top{position:relative}.top .brand{margin-right:auto}
 @media (min-width:761px){.top .title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;white-space:nowrap;pointer-events:none}}
 @media (max-width:760px){.brand img{height:20px}.top{flex-wrap:wrap;row-gap:6px}.top .title{order:10;flex:1 0 100%;text-align:center;font-size:24px;line-height:1.05}}
+.netq{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font:600 12px/1.6 'Lexend',sans-serif;vertical-align:middle;white-space:nowrap}
+.netq.good{background:#dcfce7;color:#166534}.netq.ok{background:#fef3c7;color:#92400e}.netq.bad{background:#fee2e2;color:#991b1b}
 </style>
 </head>
 <body>
@@ -417,6 +419,7 @@ function endRound(w, ko) {
 function applyEv(v) {
   if (!G) return;
   switch (v.e) {
+    case 'sync': (v.hp || []).forEach((h, i) => { if (G.p[i]) G.p[i].hp = h; }); (v.m || []).forEach((x, i) => { if (G.p[i]) G.p[i].meter = x; }); if (v.wins) G.wins = v.wins; if (v.round) G.round = v.round; if (v.time != null) G.time = v.time; toast('Đã kết nối lại'); break;
     case 'round':
       G.round = v.n; G.time = ROUNDT; G.phase = 'intro'; G.q = null; G.sup = null; G.turn = (v.n - 1) % 2;
       G.p.forEach((p, i) => { p.hp = 100; p.stun = 0; p.pose = 'idle'; p.poseT = 0; p.x = p.bx; p.combo = 0; });
@@ -736,7 +739,75 @@ const PEERJS = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', Q
 function loadJS(src) { return new Promise((ok, no) => { const o = document.querySelector(`script[src="${src}"]`); if (o && o._ok) return ok(); const s = document.createElement('script'); s.src = src; s.onload = () => { s._ok = true; ok(); }; s.onerror = () => no(); document.head.appendChild(s); }); }
 function sendNet(m) { if (!NET) return; try { if (NET.role === 'host') { if (NET.conn && NET.conn.open) NET.conn.send(m); } else if (NET.conn && NET.conn.open) NET.conn.send(m); } catch (e) {} }
 const WEBURL = 'https://lehoanglh2305.github.io/thestandard/games/vo-dai.html';
-function netErr(e) { const t = e && e.type; if (['network', 'server-error', 'socket-error', 'socket-closed', 'browser-incompatible', 'webrtc'].includes(t)) { const el = $('#netStatus'); if (el) el.innerHTML = 'Trang này không cho phép kết nối online. Hãy mở game tại <a href="' + WEBURL + '" target="_blank" rel="noopener">' + WEBURL + '</a> để đấu online.'; } else status('Lỗi kết nối: ' + t); }
+/* ---------- online: clearer errors, reconnect, keep the host's screen on ---------- */
+const NET_WEB = /^https?:$/.test(location.protocol);
+const NET_FRAMED = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+const NET_LOST = ['network', 'server-error', 'socket-error', 'socket-closed', 'disconnected'];
+let WAKE = null;
+function netWake(on) {
+  if (on) { if (WAKE || !navigator.wakeLock || document.visibilityState !== 'visible') return; navigator.wakeLock.request('screen').then(w => { WAKE = w; w.addEventListener('release', () => { if (WAKE === w) WAKE = null; }); }).catch(() => {}); }
+  else if (WAKE) { const w = WAKE; WAKE = null; w.release().catch(() => {}); }
+}
+/* ICE: Google and Cloudflare STUN, then the PeerJS relay (TURN) when a direct path fails */
+const ICE = { config: { iceServers: [
+  { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' },
+  { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }
+] } };
+const BEAT = 2000, DEAD = 7000, GRACE = 20000;
+function myTok() {
+  try { let t = sessionStorage.getItem('ts_net_tok'); if (!t) { t = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('ts_net_tok', t); } return t; }
+  catch (e) { return window.__tsTok || (window.__tsTok = Math.random().toString(36).slice(2, 10)); }
+}
+/* direct (peer to peer) or relay (through the TURN server), read from the browser's WebRTC stats */
+async function connKind(conn) {
+  try {
+    const pc = conn && conn.peerConnection; if (!pc) return '';
+    const st = await pc.getStats(); let pair = null;
+    st.forEach(r => { if (r.type === 'transport' && r.selectedCandidatePairId) pair = st.get(r.selectedCandidatePairId); });
+    if (!pair) st.forEach(r => { if (r.type === 'candidate-pair' && r.state === 'succeeded' && (r.selected || r.nominated)) pair = r; });
+    if (!pair) return '';
+    const l = st.get(pair.localCandidateId), r = st.get(pair.remoteCandidateId);
+    return (l && l.candidateType === 'relay') || (r && r.candidateType === 'relay') ? 'relay' : 'direct';
+  } catch (e) { return ''; }
+}
+function qBadge(rtt, kind, away) {
+  if (away) return '<span class="netq bad">mất kết nối</span>';
+  if (rtt == null) return '';
+  const c = rtt < 150 ? 'good' : rtt < 400 ? 'ok' : 'bad';
+  return `<span class="netq ${c}" title="${kind === 'relay' ? 'Kết nối qua máy trung chuyển' : 'Kết nối trực tiếp'}">${rtt} ms${kind === 'relay' ? ' · trung chuyển' : ''}</span>`;
+}
+function netErr(err) {
+  const t = (err && err.type) || '';
+  if (!NET_WEB || t === 'browser-incompatible' || (NET_FRAMED && NET_LOST.includes(t))) {
+    const el = $('#netStatus'); if (el) el.innerHTML = 'Trang này không cho phép kết nối online. Hãy mở game tại <a href="' + WEBURL + '" target="_blank" rel="noopener">' + WEBURL + '</a> để đấu online.';
+    return;
+  }
+  if (NET_LOST.includes(t)) { netRetry(); return; }
+  if (t === 'webrtc' || t === 'negotiation-failed') return status('Hai máy chưa kết nối trực tiếp được với nhau. Hãy cho cả hai máy dùng chung một mạng Wi-Fi, tắt VPN, rồi thử lại.');
+  status('Lỗi kết nối (' + t + '). Hãy thử lại.');
+}
+/* the matchmaking server dropped us (phone call, app switch, weak signal): players already in the room keep playing; reconnect so new players can join */
+function netRetry() {
+  if (!NET || !NET.peer || NET.peer.destroyed || NET.retryT) return;
+  NET.tries = (NET.tries || 0) + 1;
+  if (NET.tries > 6) return status('Không kết nối lại được với máy chủ ghép phòng. Kiểm tra mạng, rồi rời phòng và tạo phòng mới.');
+  status('Mất kết nối tới máy chủ ghép phòng. Đang kết nối lại...');
+  NET.retryT = setTimeout(() => {
+    if (!NET) return; NET.retryT = 0;
+    try { if (NET.peer.disconnected && !NET.peer.destroyed) NET.peer.reconnect(); } catch (e) {}
+    setTimeout(() => { if (NET && NET.peer && NET.peer.disconnected && !NET.peer.destroyed) netRetry(); }, 4000);
+  }, Math.min(800 * NET.tries, 4000));
+}
+function netWatch(peer) {
+  peer.on('disconnected', () => { if (NET && NET.peer === peer) netRetry(); });
+  peer.on('open', () => { if (NET && NET.peer === peer && NET.tries) { NET.tries = 0; status(NET.role === 'host' ? 'Đã kết nối lại. Phòng vẫn mở.' : 'Đã kết nối lại.'); } });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (!NET) return netWake(false);
+  if (NET.role === 'host') netWake(true);
+  if (NET.peer && NET.peer.disconnected && !NET.peer.destroyed) { NET.tries = 0; netRetry(); }
+});
 function status(t) { const el = $('#netStatus'); if (el) el.textContent = t || ''; }
 function myName() { const v = (($('#netName') || {}).value || S.name || '').trim().slice(0, 14) || 'Người chơi'; S.name = v; save(); return v; }
 function openOnline() {
@@ -753,7 +824,7 @@ function openOnline() {
   }
   const url = location.origin + location.pathname + '?phong=' + NET.code + ((S.topics || []).length ? '&chude=' + S.topics.join(',') : ''), web = /^https?:/.test(location.protocol);
   box.innerHTML = `<h2>Phòng</h2><div class="row" style="gap:28px"><div><div class="roomcode">${esc(NET.code)}</div>${NET.role === 'host' ? '<p class="hint">Đưa mã này cho đối thủ.</p>' : ''}</div>${NET.role === 'host' && web ? '<div class="qr" id="qr"></div>' : ''}</div>
-    <p class="big">${NET.role === 'host' ? (NET.peerName ? 'Đối thủ: <b>' + esc(NET.peerName) + '</b> đã vào phòng.' : 'Đang chờ đối thủ...') : 'Đã vào phòng. Chờ chủ phòng bắt đầu.'}</p>
+    <p class="big">${NET.role === 'host' ? (NET.peerName ? 'Đối thủ: <b>' + esc(NET.peerName) + '</b> đã vào phòng.' : 'Đang chờ đối thủ...') : 'Đã vào phòng. Chờ chủ phòng bắt đầu.'}</p>${NET.conn && NET.conn.open ? `<p class="hint">Kết nối: <span id="netQ">${qBadge(NET.rtt, NET.kind) || 'đang đo...'}</span></p>` : ''}
     <div class="row">${NET.role === 'host' ? `<button class="btn pink" id="st" ${NET.peerName ? '' : 'disabled'}>Bắt đầu trận</button>` : ''}<button class="btn white" id="lv">Rời phòng</button></div><div class="status" id="netStatus"></div>`;
   $('#lv').onclick = () => leaveRoom();
   if (NET.role === 'host') { $('#st').onclick = () => { const pl = [{ name: myName(), fighter: S.fighter }, { name: NET.peerName, fighter: NET.peerFighter }]; NET.conn.send({ t: 'start', pl, topics: selTopics() }); startFight('online', pl, { me: 0 }); };
@@ -763,35 +834,105 @@ function code5() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.fr
 async function host() {
   myName(); status('Đang tạo phòng...');
   try { await loadJS(PEERJS); } catch (e) { return status('Không tải được phần kết nối. Kiểm tra mạng.'); }
-  const code = code5(), peer = new Peer(PFX + code);
+  const code = code5(), peer = new Peer(PFX + code, ICE);
   NET = { role: 'host', code, peer };
-  peer.on('open', () => openOnline());
-  peer.on('error', e => { if (e.type === 'unavailable-id') { NET = null; host(); } else netErr(e); });
+  netWatch(peer);
+  peer.on('open', () => { if (!NET || NET.peer !== peer) return; if (!NET.beat) NET.beat = setInterval(vdBeat, BEAT); if (NET.tries) return; openOnline(); netWake(true); });
+  peer.on('error', e => {
+    if (e.type === 'unavailable-id' && NET && NET.tries) { NET.tries = 99; status('Mã phòng cũ đã hết hạn trên máy chủ. Nếu đối thủ chưa vào, hãy rời phòng rồi tạo phòng mới.'); return; }
+    if (e.type === 'unavailable-id') { NET = null; host(); } else netErr(e);
+  });
   peer.on('connection', conn => {
-    if (NET.conn && NET.conn.open) { conn.on('open', () => { conn.send({ t: 'full' }); setTimeout(() => conn.close(), 300); }); return; }
-    NET.conn = conn;
-    conn.on('data', m => { if (m.t === 'hi') { NET.peerName = String(m.name || 'Đối thủ').slice(0, 14); NET.peerFighter = (m.fighter | 0) % 4; openOnline(); } else if (m.t === 'in' && G) handleInput(1, m.inp); });
-    conn.on('close', () => { if (!NET) return; toast('Đối thủ đã rời phòng'); NET.conn = null; NET.peerName = null; if (G) { quitFight(); } openOnline(); });
+    const full = () => { try { conn.send({ t: 'full' }); } catch (e) {} setTimeout(() => conn.close(), 300); };
+    if (NET.conn && NET.conn.open) { conn.on('open', full); return; }
+    conn.on('data', m => {
+      if (!NET) return;
+      if (m.t === 'hi') {
+        const tok = String(m.tok || '').slice(0, 16);
+        if (NET.awayT) {
+          if (!tok || tok !== NET.peerTok) return full();
+          NET.awayT = 0; clearTimeout(NET.awayTimer); NET.conn = conn; NET.last = Date.now(); NET.rtt = null; toast('Đối thủ đã quay lại');
+          if (G) { const g = G; try { conn.send({ t: 'ev', ev: { e: 'sync', hp: g.p.map(x => x.hp), m: g.p.map(x => x.meter), wins: g.wins, round: g.round, time: g.time } }); } catch (e) {} }
+          else openOnline();
+          return;
+        }
+        if (NET.conn && NET.conn !== conn && NET.conn.open) return full();
+        NET.conn = conn; NET.last = Date.now(); NET.peerTok = tok;
+        NET.peerName = String(m.name || 'Đối thủ').slice(0, 14); NET.peerFighter = (m.fighter | 0) % 4; openOnline(); return;
+      }
+      if (NET.conn !== conn || netPing(conn, m)) return;
+      if (m.t === 'in' && G) handleInput(1, m.inp);
+    });
+    conn.on('close', () => connLost(conn));
   });
 }
 async function join(code) {
   code = String(code || '').trim().toUpperCase(); if (code.length !== 5) return status('Mã phòng gồm 5 ký tự.');
   const name = myName(); status('Đang kết nối...');
   try { await loadJS(PEERJS); } catch (e) { return status('Không tải được phần kết nối. Kiểm tra mạng.'); }
-  const peer = new Peer(); NET = { role: 'client', code, peer };
+  const peer = new Peer(ICE); NET = { role: 'client', code, peer, name, tok: myTok() };
+  netWatch(peer);
   peer.on('open', () => {
-    const conn = peer.connect(PFX + code, { reliable: true }); NET.conn = conn;
-    conn.on('open', () => { conn.send({ t: 'hi', name, fighter: S.fighter }); openOnline(); });
-    conn.on('data', m => {
-      if (m.t === 'full') { status('Phòng đã đủ người.'); return; }
-      if (m.t === 'start') { S.topics = m.topics; startFight('online', m.pl, { me: 1 }); return; }
-      if (m.t === 'ev' && G) applyEv(m.ev);
-    });
-    conn.on('close', () => { if (!NET) return; toast('Mất kết nối với chủ phòng'); quitFight(); NET = null; openOnline(); });
+    if (!NET || NET.peer !== peer) return;
+    if (NET.lostAt) { clientConnect(); return; }
+    if (NET.conn) return;
+    clientConnect(); NET.beat = setInterval(vdBeat, BEAT);
   });
   peer.on('error', e => { if (e.type === 'peer-unavailable') status('Không tìm thấy phòng ' + code + '.'); else netErr(e); });
 }
-function leaveRoom(silent) { if (NET) try { NET.peer.destroy(); } catch (e) {} NET = null; if (!silent) openOnline(); }
+/* both sides: ping every 2 s, measure delay, treat 7 s of silence as a lost link */
+function vdBeat() {
+  if (!NET || !NET.conn || !NET.conn.open) return;
+  const now = Date.now(), c = NET.conn; NET.beatN = (NET.beatN || 0) + 1;
+  if (NET.last && now - NET.last > DEAD) { connLost(c); return; }
+  try { c.send({ t: 'ping', ts: now }); } catch (e) {}
+  if (NET.beatN % 2 === 1) connKind(c).then(k => { if (NET && k) NET.kind = k; });
+  const q = $('#netQ'); if (q) q.innerHTML = qBadge(NET.rtt, NET.kind) || 'đang đo...';
+}
+function netPing(c, m) {
+  if (!NET) return true; NET.last = Date.now();
+  if (m.t === 'ping') { try { c.send({ t: 'pong', ts: m.ts }); } catch (e) {} return true; }
+  if (m.t === 'pong') { if (+m.ts) NET.rtt = Math.max(1, Math.round(Date.now() - m.ts)); return true; }
+  return false;
+}
+function connLost(c) {
+  if (!NET || !c || c._gone || NET.conn !== c) return; c._gone = true; NET.conn = null; try { c.close(); } catch (e) {}
+  if (NET.role === 'host') {
+    if (G && G.mode === 'online') {
+      NET.awayT = Date.now(); toast('Đối thủ mất kết nối, đang chờ quay lại...');
+      NET.awayTimer = setTimeout(() => { if (NET && NET.awayT) { NET.awayT = 0; NET.peerName = null; NET.peerTok = null; toast('Đối thủ không quay lại kịp'); quitFight(); openOnline(); } }, GRACE);
+      return;
+    }
+    toast('Đối thủ đã rời phòng'); NET.peerName = null; NET.peerTok = null; openOnline(); return;
+  }
+  NET.lostAt = Date.now(); toast('Mất kết nối với chủ phòng. Đang vào lại...'); status('Mất kết nối với chủ phòng. Đang vào lại...'); rejoinTry();
+}
+function rejoinTry() {
+  if (!NET || !NET.lostAt) return;
+  if (Date.now() - NET.lostAt > GRACE) { toast('Không vào lại được phòng'); quitFight(); leaveRoom(); return; }
+  if (NET.peer.disconnected && !NET.peer.destroyed) { try { NET.peer.reconnect(); } catch (e) {} }
+  else if (!NET.peer.destroyed && !(NET.conn && NET.conn.open)) clientConnect();
+  NET.rejoinT = setTimeout(rejoinTry, 3500);
+}
+function clientConnect() {
+  const conn = NET.peer.connect(PFX + NET.code, { reliable: true }); NET.conn = conn;
+  const slow = setTimeout(() => { if (NET && NET.conn === conn && !conn.open && !NET.lostAt) status('Chưa vào được phòng. Nếu hai máy dùng hai mạng khác nhau (ví dụ 4G và Wi-Fi), hãy thử dùng chung một mạng Wi-Fi.'); }, 15000);
+  conn.on('error', () => { if (NET && NET.conn === conn && !NET.lostAt) netErr({ type: 'webrtc' }); });
+  conn.on('open', () => {
+    clearTimeout(slow); if (!NET || NET.conn !== conn) return;
+    NET.last = Date.now(); conn.send({ t: 'hi', name: NET.name, fighter: S.fighter, tok: NET.tok });
+    if (NET.lostAt) { NET.lostAt = 0; clearTimeout(NET.rejoinT); toast('Đã kết nối lại với chủ phòng'); status(''); if (!G) openOnline(); }
+    else openOnline();
+  });
+  conn.on('data', m => {
+    if (!NET || NET.conn !== conn || netPing(conn, m)) return;
+    if (m.t === 'full') { status('Phòng đã đủ người.'); return; }
+    if (m.t === 'start') { S.topics = m.topics; startFight('online', m.pl, { me: 1 }); return; }
+    if (m.t === 'ev' && G) applyEv(m.ev);
+  });
+  conn.on('close', () => connLost(conn));
+}
+function leaveRoom(silent) { if (NET) { clearTimeout(NET.retryT); clearInterval(NET.beat); clearTimeout(NET.rejoinT); clearTimeout(NET.awayTimer); try { NET.peer.destroy(); } catch (e) {} } NET = null; netWake(false); if (!silent) openOnline(); }
 
 window.__item = id => ITEM[id];
 window.__t = { get G() { return G; }, handleInput, startCpu, emit, openCup, makeCup, get CUP() { return CUP; } };
