@@ -933,6 +933,7 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
 </script>
 <link rel="stylesheet" href="assets/footer.css?v=20261110a">
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
+<link rel="stylesheet" href="assets/fx.css?v=20261214a">
 </head>
 <body>
 
@@ -1001,7 +1002,7 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
   <div class="inner hero-grid">
     <div class="hero-copy stagger">
       <span class="stamp" data-vi="1 kèm 1 · Online" data-en="1 on 1 · Online">1 kèm 1 · Online</span>
-      <h1 class="display">Let&rsquo;s Set the Standard</h1>
+      <h1 class="display" data-fx="reveal">Let&rsquo;s Set the Standard</h1>
       <p class="who"><span data-vi="Giảng viên tiếng Anh" data-en="English Instructor">Giảng viên tiếng Anh</span> &middot; <b>L&ecirc; Ho&agrave;ng</b></p>
       <p class="hero-value" data-vi="Học tiếng Anh 1 kèm 1 online cho IELTS, TOEIC, APTIS và Foundation, cùng giảng viên đại học có bằng Thạc sĩ TESOL." data-en="1 on 1 online English coaching for IELTS, TOEIC, APTIS, and Foundation learners, from a TESOL qualified university lecturer.">Học tiếng Anh 1 kèm 1 online cho IELTS, TOEIC, APTIS và Foundation, cùng giảng viên đại học có bằng Thạc sĩ TESOL.</p>
       <ul class="badges" aria-label="Thành tích" data-en-label="Credentials" data-vi-label="Thành tích">
@@ -1032,28 +1033,28 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
       <h2 data-vi="Khóa học" data-en="Courses">Khóa học</h2>
     </div>
     <div class="course-grid">
-      <a class="card reveal c-ielts" href="#apply">
+      <a class="card reveal c-ielts" href="#apply" data-fx="tilt">
         <span class="tab" aria-hidden="true"><span>01</span></span>
         <svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg>
         <h3 data-vi="Luyện thi IELTS" data-en="IELTS Preparation">Luyện thi IELTS</h3>
         <p data-vi="Rèn kỹ năng và chiến lược làm bài cho người học đang hướng tới band điểm mục tiêu, dựa trên kinh nghiệm trực tiếp đạt IELTS 7.5." data-en="Skills coaching and exam strategy for candidates working toward target bands, drawn from first hand experience holding an IELTS 7.5 score.">Rèn kỹ năng và chiến lược làm bài cho người học đang hướng tới band điểm mục tiêu, dựa trên kinh nghiệm trực tiếp đạt IELTS 7.5.</p>
         <span class="go"><span data-vi="Đăng ký" data-en="Apply">Đăng ký</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="card reveal c-toeic" href="#apply">
+      <a class="card reveal c-toeic" href="#apply" data-fx="tilt">
         <span class="tab" aria-hidden="true"><span>02</span></span>
         <svg class="ico" aria-hidden="true"><use href="#i-listening"/></svg>
         <h3 data-vi="Luyện thi TOEIC" data-en="TOEIC Preparation">Luyện thi TOEIC</h3>
         <p data-vi="Luyện thi TOEIC Listening và Reading cho sinh viên và người đi làm, dựa trên kinh nghiệm đạt TOEIC 965." data-en="Listening and Reading test preparation for university students and working professionals, informed by a TOEIC score of 965.">Luyện thi TOEIC Listening và Reading cho sinh viên và người đi làm, dựa trên kinh nghiệm đạt TOEIC 965.</p>
         <span class="go"><span data-vi="Đăng ký" data-en="Apply">Đăng ký</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="card reveal c-aptis" href="#apply">
+      <a class="card reveal c-aptis" href="#apply" data-fx="tilt">
         <span class="tab" aria-hidden="true"><span>03</span></span>
         <svg class="ico" aria-hidden="true"><use href="#i-review"/></svg>
         <h3 data-vi="Luyện thi APTIS" data-en="APTIS Preparation">Luyện thi APTIS</h3>
         <p data-vi="Luyện thi APTIS với mục tiêu B2, phục vụ chuẩn đầu ra đại học, học sau đại học hoặc công việc." data-en="Preparation for the APTIS test with a B2 target, for university exit requirements, postgraduate study, or work.">Luyện thi APTIS với mục tiêu B2, phục vụ chuẩn đầu ra đại học, học sau đại học hoặc công việc.</p>
         <span class="go"><span data-vi="Đăng ký" data-en="Apply">Đăng ký</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="card reveal c-found" href="#apply">
+      <a class="card reveal c-found" href="#apply" data-fx="tilt">
         <span class="tab" aria-hidden="true"><span>04</span></span>
         <svg class="ico" aria-hidden="true"><use href="#i-vocab"/></svg>
         <h3 data-vi="Tiếng Anh nền tảng" data-en="Foundation English">Tiếng Anh nền tảng</h3>
@@ -1105,7 +1106,7 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
         <li class="c-ielts">IELTS</li><li class="c-toeic">TOEIC</li><li class="c-aptis">APTIS</li><li class="c-found">Foundation</li>
       </ul>
       <a class="btn enrol-open" href="https://docs.google.com/forms/d/e/1FAIpQLSfGWEipEsZr5GRUIIRxdKu7-KlHfduLwIL8_TNK8G9FbY0_YA/viewform?usp=pp_url&amp;entry.249182866=__other_option__&amp;entry.249182866.other_option_response=Website" target="_blank" rel="noopener"><span data-vi="Mở form đăng ký" data-en="Open the application form">Mở form đăng ký</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <div class="enrol-embed" id="enrolEmbed">
+      <div class="enrol-embed" id="enrolEmbed" data-fx="skeleton-frame">
         <iframe title="Course application form" src="https://docs.google.com/forms/d/e/1FAIpQLSfGWEipEsZr5GRUIIRxdKu7-KlHfduLwIL8_TNK8G9FbY0_YA/viewform?embedded=true&amp;usp=pp_url&amp;entry.249182866=__other_option__&amp;entry.249182866.other_option_response=Website" loading="lazy"></iframe>
       </div>
       <p class="enrol-alt"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfGWEipEsZr5GRUIIRxdKu7-KlHfduLwIL8_TNK8G9FbY0_YA/viewform?usp=pp_url&amp;entry.249182866=__other_option__&amp;entry.249182866.other_option_response=Website" target="_blank" rel="noopener" data-vi="Form không hiện ra? Mở form trong thẻ mới" data-en="Form not showing? Open it in a new tab">Form không hiện ra? Mở form trong thẻ mới</a></p>
@@ -1130,7 +1131,7 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
         <div class="stat-row stagger">
           <div class="stat" style="--i:0"><span class="n" data-count="7.5">7.5</span><small><span>IELTS</span> &middot; <span data-vi="Chứng chỉ 2026" data-en="Certified 2026">Chứng chỉ 2026</span></small></div>
           <div class="stat" style="--i:1"><span class="n" data-count="965">965</span><small><span>TOEIC</span> &middot; <span data-vi="Chứng chỉ 2025" data-en="Certified 2025">Chứng chỉ 2025</span></small></div>
-          <div class="stat" style="--i:2"><span class="n">MA</span><small><span>TESOL</span> &middot; <span data-vi="Đại học York" data-en="University of York">Đại học York</span></small></div>
+          <div class="stat" style="--i:2"><span class="n" data-fx="pop">MA</span><small><span>TESOL</span> &middot; <span data-vi="Đại học York" data-en="University of York">Đại học York</span></small></div>
         </div>
       </div>
     </div>
@@ -1508,7 +1509,7 @@ function countUp(el){
     if(start === null) start = t;
     var k = Math.min(1, (t - start) / dur), v = target * (1 - Math.pow(1 - k, 3));
     el.textContent = v.toFixed(dec);
-    if(k < 1) requestAnimationFrame(tick); else el.textContent = raw;
+    if(k < 1) requestAnimationFrame(tick); else { el.textContent = raw; if (window.TSFX) TSFX.pop(el); }
   }
   requestAnimationFrame(tick);
 }
@@ -1716,5 +1717,6 @@ cover.addEventListener('pointerdown',function(e){
   });
 })();
 </script>
+<script src="assets/fx.js?v=20261214a" defer></script>
 </body>
 </html>
