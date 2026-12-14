@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Võ Đài Ngữ Pháp · The Standard</title>
+<meta name="description" content="Võ Đài Ngữ Pháp: trò chơi đối kháng ôn ngữ pháp tiếng Anh. Trả lời đúng để ra đòn, gõ nhanh để tung tuyệt chiêu. Đấu với máy, online hoặc giải đấu cả lớp.">
+<link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/vo-dai.html">
 <meta name="claude:search" content="Game đối kháng truyện tranh luyện ngữ pháp tiếng Anh: hai võ sĩ đấm nhau bằng cách trả lời đúng câu hỏi ngữ pháp và gõ nhanh đúng chính tả. Có đấu với máy, đấu online và giải đấu cả lớp trên máy chiếu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -18,7 +20,8 @@ h1,h2,h3{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1
 .comic{font-family:'Baloo 2',sans-serif;font-weight:800;letter-spacing:.5px}
 .wrap{max-width:1180px;margin:0 auto;padding:14px 18px 30px}
 .top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+h1.title{margin:0;font-weight:inherit;line-height:1.1}
 .brand svg{width:42px;height:42px}
 .brand img{display:block;height:28px;width:auto;max-width:100%}
 .brand b{display:block;font-size:19px;line-height:1;color:var(--blue)}
@@ -120,8 +123,8 @@ th{background:var(--blue);color:#fff;padding:8px 12px}td{padding:8px 12px;border
 <div class="toast" id="toast"></div>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><img src="../assets/logo-black.png" alt="The Standard" width="760" height="96"></div>
-    <div class="title comic">VÕ ĐÀI NGỮ PHÁP</div>
+    <a class="brand" href="./" title="Về trang trò chơi"><img src="../assets/logo-black.png" alt="The Standard, về trang trò chơi" width="760" height="96"></a>
+    <h1 class="title comic">VÕ ĐÀI NGỮ PHÁP</h1>
     <button class="ibtn" id="sndBtn" aria-label="Bật hoặc tắt âm thanh"></button>
     <button class="ibtn" id="homeBtn" aria-label="Màn hình đầu">⌂</button>
   </header>
