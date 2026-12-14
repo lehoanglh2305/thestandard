@@ -1,4 +1,4 @@
-/* The Standard: shared student menu in three groups (Roadmaps, Practice, Games).
+/* The Standard: shared student menu: A1 to C2 route, IELTS roadmap, and Self study (grammar, IELTS Writing, Vocab Flashcards, games).
    Fills the page's own menu list (.tsn-links or #navList), the phone panel (#tsnPanel)
    and, on phones, a tab bar fixed to the bottom of the screen.
    Labels follow <html lang>, so it works with each page's own language switch. */
@@ -6,33 +6,34 @@
   "use strict";
 
   var GROUPS = [
-    { id: "route", vi: "Lộ trình", en: "Roadmaps", items: [
-      { href: "route-map.html", vi: "Lộ trình A1 đến C2", en: "A1 to C2 route map",
-        dvi: "Ngữ pháp và kỹ năng theo khung CEFR", den: "Grammar and skills in CEFR order" },
-      { href: "lo-trinh-ielts.html", vi: "Lộ trình IELTS", en: "IELTS roadmap",
-        dvi: "Tính thời gian đạt band mục tiêu", den: "How long to reach your target band" }
-    ] },
-    { id: "practice", vi: "Luyện tập", en: "Practice", items: [
+    { id: "a1c2", vi: "Lộ trình A1 đến C2", en: "A1 to C2 route", tvi: "A1 đến C2", ten: "A1 to C2", icon: "route", href: "route-map.html" },
+    { id: "ielts", vi: "Lộ trình IELTS", en: "IELTS roadmap", tvi: "IELTS", ten: "IELTS", icon: "target", href: "lo-trinh-ielts.html" },
+    { id: "self", vi: "Tự học", en: "Self study", icon: "practice", items: [
       { href: "learning-hub.html", vi: "Tự học ngữ pháp", en: "Grammar self study",
         dvi: "Cấu trúc câu và 12 thì, có bài kiểm tra", den: "Sentence structure and the 12 tenses, with quizzes" },
       { href: "writing.html", vi: "IELTS Writing", en: "IELTS Writing",
         dvi: "Từ vựng, câu và bài mẫu Task 1, Task 2", den: "Vocabulary, sentences, Task 1 and Task 2 models" },
       { href: "vocab-flashcards.html", vi: "Vocab Flashcards", en: "Vocab Flashcards",
-        dvi: "Thẻ từ, chính tả và gõ nhanh", den: "Flashcards, spelling and speed typing" }
-    ] },
-    { id: "games", vi: "Trò chơi", en: "Games", href: "games/index.html" }
+        dvi: "Thẻ từ, chính tả và gõ nhanh", den: "Flashcards, spelling and speed typing" },
+      { href: "games/index.html", vi: "Trò chơi ngữ pháp", en: "Grammar games",
+        dvi: "Đấu Tháp và Võ Đài, đấu với máy hoặc online", den: "Tower Battle and Arena, against the computer or online" }
+    ] }
   ];
   var HOME = { href: "./", vi: "Trang chủ", en: "Home" };
   var ICON = {
     home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
     route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
     practice: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
     games: '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/>',
     down: '<path d="m6 9 6 6 6-6"/>'
   };
 
+  var BASE = "";
+  function u(href) { return BASE + href; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function t(o, lang) { return lang === "en" ? o.en : o.vi; }
+  function tab(o, lang) { return lang === "en" ? (o.ten || o.en) : (o.tvi || o.vi); }
   function svg(name, cls) { return '<svg class="' + (cls || "tn-ico") + '" viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + "</svg>"; }
   function groupOf(page) {
     for (var i = 0; i < GROUPS.length; i++) {
@@ -44,13 +45,13 @@
   }
   function cur(href, page) { return href === page ? ' aria-current="page"' : ""; }
   function item(it, page, lang) {
-    return '<a class="tn-item" href="' + it.href + '"' + cur(it.href, page) + '><span class="tn-name">' + esc(t(it, lang)) +
+    return '<a class="tn-item" href="' + u(it.href) + '"' + cur(it.href, page) + '><span class="tn-name">' + esc(t(it, lang)) +
       '</span><span class="tn-desc">' + esc(lang === "en" ? it.den : it.dvi) + "</span></a>";
   }
 
   /* Desktop list items; on Route map and Self study the same list is also the phone dropdown. */
   function bar(page, lang) {
-    var active = groupOf(page), h = '<li class="tn-home"><a class="tn-top" href="' + HOME.href + '">' + esc(t(HOME, lang)) + "</a></li>";
+    var active = groupOf(page), h = '<li class="tn-home"><a class="tn-top" href="' + u(HOME.href) + '">' + esc(t(HOME, lang)) + "</a></li>";
     GROUPS.forEach(function (g) {
       var on = g.id === active ? " is-active" : "";
       if (g.items) {
@@ -59,37 +60,38 @@
           '<div class="tn-dd" id="tn-dd-' + g.id + '" data-label="' + esc(t(g, lang)) + '">' +
           g.items.map(function (it) { return item(it, page, lang); }).join("") + "</div></li>";
       } else {
-        h += '<li class="tn-g tn-solo' + on + '"><a class="tn-top" href="' + g.href + '"' + cur(g.href, page) + ">" + esc(t(g, lang)) + "</a></li>";
+        h += '<li class="tn-g tn-solo' + on + '"><a class="tn-top" href="' + u(g.href) + '"' + cur(g.href, page) + ">" + esc(t(g, lang)) + "</a></li>";
       }
     });
     return h;
   }
   /* Phone panel on the shared header pages. */
   function panel(page, lang) {
-    var h = '<a class="tn-plink" href="' + HOME.href + '">' + esc(t(HOME, lang)) + "</a>";
+    var h = '<a class="tn-plink" href="' + u(HOME.href) + '">' + esc(t(HOME, lang)) + "</a>";
     GROUPS.forEach(function (g) {
       if (g.items) h += '<div class="tn-psec"><p class="tn-ph">' + esc(t(g, lang)) + "</p>" + g.items.map(function (it) { return item(it, page, lang); }).join("") + "</div>";
-      else h += '<a class="tn-plink" href="' + g.href + '"' + cur(g.href, page) + ">" + esc(t(g, lang)) + "</a>";
+      else h += '<a class="tn-plink" href="' + u(g.href) + '"' + cur(g.href, page) + ">" + esc(t(g, lang)) + "</a>";
     });
     return h;
   }
   function tabs(page, lang) {
-    var active = groupOf(page), h = '<a class="tn-tab" href="' + HOME.href + '">' + svg("home") + "<span>" + esc(t(HOME, lang)) + "</span></a>";
+    var active = groupOf(page), h = '<a class="tn-tab" href="' + u(HOME.href) + '">' + svg("home") + "<span>" + esc(t(HOME, lang)) + "</span></a>";
     GROUPS.forEach(function (g) {
       var on = g.id === active ? " is-active" : "";
-      if (g.items) h += '<button type="button" class="tn-tab' + on + '" data-sheet="' + g.id + '" aria-expanded="false" aria-controls="tn-sheet">' + svg(g.id) + "<span>" + esc(t(g, lang)) + "</span></button>";
-      else h += '<a class="tn-tab' + on + '" href="' + g.href + '"' + cur(g.href, page) + ">" + svg(g.id) + "<span>" + esc(t(g, lang)) + "</span></a>";
+      if (g.items) h += '<button type="button" class="tn-tab' + on + '" data-sheet="' + g.id + '" aria-expanded="false" aria-controls="tn-sheet">' + svg(g.icon) + "<span>" + esc(tab(g, lang)) + "</span></button>";
+      else h += '<a class="tn-tab' + on + '" href="' + u(g.href) + '"' + cur(g.href, page) + ">" + svg(g.icon) + "<span>" + esc(tab(g, lang)) + "</span></a>";
     });
     return h;
   }
 
-  var API = { GROUPS: GROUPS, bar: bar, panel: panel, tabs: tabs, groupOf: groupOf };
+  var API = { GROUPS: GROUPS, bar: bar, panel: panel, tabs: tabs, groupOf: groupOf, setBase: function (b) { BASE = b || ""; } };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
 
   /* ---------- in the browser ---------- */
   var doc = root.document;
-  var page = (location.pathname.split("/").pop() || "index.html");
-  if (page === "index.html") page = "./";
+  var parts = location.pathname.split("/"), page = parts.pop() || "index.html";
+  if (parts[parts.length - 1] === "games") { BASE = "../"; page = "games/" + page; }
+  else if (page === "index.html") page = "./";
   function lang() { return (doc.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
 
   var list = doc.querySelector("ul.tn-bar"), pnl = doc.getElementById("tsnPanel"), tabbar, sheet;
