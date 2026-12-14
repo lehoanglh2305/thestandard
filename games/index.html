@@ -1,28 +1,242 @@
-<!DOCTYPE html>
-<html lang="vi">
+<!doctype html>
+<html lang="vi" data-ts="study">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game ngữ pháp · The Standard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trò chơi ngữ pháp · The Standard</title>
+<meta name="description" content="Trò chơi ngữ pháp tiếng Anh miễn phí của The Standard: Đấu Tháp Ngữ Pháp và Võ Đài Ngữ Pháp. Đấu với máy, đấu online với bạn hoặc tổ chức giải cho cả lớp.">
+<link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/">
+<meta name="theme-color" content="#f4e6cf">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#F3FAFA;color:#1B2433}
-main{max-width:720px;margin:0 auto;padding:32px 20px}
-h1{color:#294C7B;font-size:34px;margin:0 0 6px}
-p{margin:0 0 24px;color:#736068}
-a{display:block;background:#fff;border:2px solid #E2ECEE;border-radius:16px;padding:20px 22px;margin-bottom:16px;text-decoration:none;color:inherit}
-a:hover{border-color:#85CED1}
-b{display:block;font-size:22px;color:#294C7B}
-span{font-size:16px}
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../fonts/barlow-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../fonts/barlow-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{
+  --cocoa:#4b2a22; --cream:#f4e6cf; --cobalt:#1f5bb5; --paper:#fffaf2; --mocha:#7a5648; --sand:#d9c3a3;
+  --grammar:#ffd23a; --grammarInk:#1f47b8; --review:#6e2438; --reviewInk:#f4e6cf;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif; --font-sans:Barlow,Arial,sans-serif;
+  --easeOut:cubic-bezier(.2,0,0,1); --easeSpring:cubic-bezier(.34,1.56,.64,1);
+  --shadow:0 2px 0 rgb(75 42 34 / .10),0 10px 20px -10px rgb(75 42 34 / .24);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--cocoa);font-family:var(--font-sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+.stamp{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:700;font-size:14px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px}
+
+/* shared header */
+.tsn{background:var(--cream);border-bottom:1px solid var(--sand)}
+.tsn-row{max-width:1200px;margin:0 auto;padding:0 16px;min-height:68px;display:flex;align-items:center;gap:12px}
+.tsn-brand{margin-right:auto;display:inline-flex;align-items:center;line-height:0}
+.tsn-brand img{height:26px;width:auto}
+.tsn-main{display:none}
+.tsn-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1.5px solid var(--cocoa);border-radius:12px;background:transparent;color:var(--cocoa);cursor:pointer}
+.tsn-toggle svg{width:22px;height:22px}
+.tsn-panel{max-width:1200px;margin:0 auto;padding:0 16px 16px}
+@media (min-width:640px){.tsn-row,.tsn-panel{padding-inline:32px}}
+@media (min-width:1024px){.tsn-row{min-height:76px;padding-inline:48px}.tsn-brand img{height:30px}}
+
+/* page */
+.wrap{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 64px;display:grid;gap:24px}
+@media (min-width:720px){.wrap{padding-inline:32px;gap:28px}}
+.lid{background:#06378b;color:#f4e6cf;border-radius:22px;padding:30px 24px;display:grid;gap:14px}
+@media (min-width:720px){.lid{padding:44px 48px}}
+.lid .stamp{justify-self:start;color:#f4e6cf}
+.lid h1,.lid p{color:#f4e6cf}
+.lid h1{font-family:var(--font-display);font-weight:800;text-transform:uppercase;line-height:.92;font-size:clamp(44px,8vw,84px)}
+.lid p{max-width:58ch;font-size:19px}
+
+.games{display:grid;gap:22px}
+@media (min-width:820px){.games{grid-template-columns:1fr 1fr;gap:28px}}
+.game{position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--paper);border:1px solid var(--sand);box-shadow:var(--shadow);text-decoration:none;color:var(--cocoa);transition:transform .45s var(--easeSpring),box-shadow .3s var(--easeOut)}
+.game:hover{transform:translateY(-4px);box-shadow:0 2px 0 rgb(75 42 34 / .10),0 22px 34px -16px rgb(75 42 34 / .38)}
+.art{position:relative;height:190px;display:grid;place-items:center;overflow:hidden}
+.art svg{position:relative;width:150px;height:150px;transition:transform .5s var(--easeSpring)}
+.game:hover .art svg{transform:scale(1.06) rotate(-3deg)}
+.art::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgb(255 255 255 / .16) 0 10deg,transparent 10deg 20deg)}
+.tower .art{background:#ffd23a}
+.arena .art{background:#6e2438}
+.body{display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px;flex:1}
+@media (min-width:720px){.body{padding:28px 30px 30px}}
+.body .stamp{align-self:flex-start;color:var(--mocha)}
+.game h2{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,4.4vw,44px);line-height:.98;text-transform:uppercase}
+.tower h2{color:var(--grammarInk)}
+.arena h2{color:var(--review)}
+.game p{font-size:17px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+.modes li{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:var(--cream);border:1px solid var(--sand);font:600 14px/1.2 var(--font-sans);color:var(--cocoa)}
+.play{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:16px;background:var(--cobalt);color:#fffaf2;font:600 17px/1 var(--font-sans)}
+.play svg{width:18px;height:18px;transition:transform .45s var(--easeSpring)}
+.game:hover .play{background:var(--cocoa)}
+.game:hover .play svg{transform:translateX(5px)}
+
+.how{background:var(--paper);border:1px solid var(--sand);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+@media (min-width:720px){.how{padding:30px 36px}}
+.how h2{font-family:var(--font-display);font-weight:800;font-size:30px;line-height:1;text-transform:uppercase;margin-bottom:18px}
+.steps{display:grid;gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr);gap:24px}}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cocoa);color:var(--cream);font:800 22px/1 var(--font-display)}
+.steps b{display:block;font-size:18px;line-height:1.3}
+.steps span{display:block;font-size:16px;color:var(--mocha)}
+
+/* dark theme (navy and rose gold) */
+:root[data-theme="dark"] .lid{background:#16264a;border:1px solid #2b3f6b}
+:root[data-theme="dark"] .lid h1{color:#e8bfae}
+:root[data-theme="dark"] .game,:root[data-theme="dark"] .how{background:#16264a;border-color:#2b3f6b;color:#f4e6cf;box-shadow:none}
+:root[data-theme="dark"] .tower h2,:root[data-theme="dark"] .arena h2,:root[data-theme="dark"] .how h2{color:#e8bfae}
+:root[data-theme="dark"] .modes li{background:#0f1c33;border-color:#2b3f6b;color:#f4e6cf}
+:root[data-theme="dark"] .play{background:#d9a08f;color:#0f1c33}
+:root[data-theme="dark"] .game:hover .play{background:#e8bfae}
+:root[data-theme="dark"] .steps li::before{background:#d9a08f;color:#0f1c33}
+:root[data-theme="dark"] .steps span,:root[data-theme="dark"] .body .stamp{color:#a9b6d0}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .lid{background:#16264a;border:1px solid #2b3f6b}
+  :root:not([data-theme="light"]) .lid h1{color:#e8bfae}
+  :root:not([data-theme="light"]) .game,:root:not([data-theme="light"]) .how{background:#16264a;border-color:#2b3f6b;color:#f4e6cf;box-shadow:none}
+  :root:not([data-theme="light"]) .tower h2,:root:not([data-theme="light"]) .arena h2,:root:not([data-theme="light"]) .how h2{color:#e8bfae}
+  :root:not([data-theme="light"]) .modes li{background:#0f1c33;border-color:#2b3f6b;color:#f4e6cf}
+  :root:not([data-theme="light"]) .play{background:#d9a08f;color:#0f1c33}
+  :root:not([data-theme="light"]) .steps li::before{background:#d9a08f;color:#0f1c33}
+  :root:not([data-theme="light"]) .steps span,:root:not([data-theme="light"]) .body .stamp{color:#a9b6d0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="../assets/footer.css?v=20261110a">
+<script src="../assets/theme.js?v=20261115a"></script>
+<link rel="stylesheet" href="../assets/shell.css?v=20261115a">
+<link rel="stylesheet" href="../assets/fx.css?v=20261214b">
+<link rel="stylesheet" href="../assets/nav.css?v=20261214d">
 </head>
 <body>
-<main>
-<a href="../index.html" aria-label="The Standard, trang chủ" style="display:block;border:0;background:none;padding:0;margin:0 0 20px"><img src="../assets/logo-black.png" alt="The Standard" width="760" height="96" style="display:block;height:30px;width:auto"></a>
-<a href="../index.html" style="display:inline-block;border:0;background:none;padding:0;margin:0 0 18px;font-size:16px;color:#294C7B">← Trang chủ The Standard</a>
-<h1>Game ngữ pháp The Standard</h1>
-<p>Luyện ngữ pháp tiếng Anh bằng trò chơi. Mở trên điện thoại hoặc máy tính.</p>
-<a href="dau-thap.html"><b>Đấu Tháp Ngữ Pháp</b><span>Trả lời đúng để nạp năng lượng, thả quân phá tháp. Đấu với máy, hoặc online 1 vs 1 và 2 vs 2.</span></a>
-<a href="vo-dai.html"><b>Võ Đài Ngữ Pháp</b><span>Đấm bằng ngữ pháp, tung tuyệt chiêu bằng gõ nhanh. Đấu với máy, online 1 vs 1, giải đấu cả lớp.</span></a>
+<header class="tsn">
+    <div class="tsn-row">
+      <a class="tsn-brand" href="../" aria-label="The Standard, trang chủ"><img class="mark-light" alt="The Standard." src="../assets/logo-black.png" width="760" height="96"><img class="mark-dark" alt="" src="../assets/logo-white.png" width="760" height="96"></a>
+      <nav class="tsn-main" aria-label="Học tập"><ul class="tsn-links tn-bar" data-keep="1"><li class="tn-home"><a class="tn-top" href=".././">Trang chủ</a></li><li class="tn-g tn-solo"><a class="tn-top" href="../route-map.html">Lộ trình A1 đến C2</a></li><li class="tn-g tn-solo"><a class="tn-top" href="../lo-trinh-ielts.html">Lộ trình IELTS</a></li><li class="tn-g is-active"><button type="button" class="tn-top" aria-expanded="false" aria-controls="tn-dd-self"><span>Tự học</span><svg class="tn-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tn-dd" id="tn-dd-self" data-label="Tự học"><a class="tn-item" href="../learning-hub.html"><span class="tn-name">Tự học ngữ pháp</span><span class="tn-desc">Cấu trúc câu và 12 thì, có bài kiểm tra</span></a><a class="tn-item" href="../writing.html"><span class="tn-name">IELTS Writing</span><span class="tn-desc">Từ vựng, câu và bài mẫu Task 1, Task 2</span></a><a class="tn-item" href="../vocab-flashcards.html"><span class="tn-name">Vocab Flashcards</span><span class="tn-desc">Thẻ từ, chính tả và gõ nhanh</span></a><a class="tn-item" href="../games/index.html" aria-current="page"><span class="tn-name">Trò chơi ngữ pháp</span><span class="tn-desc">Đấu Tháp và Võ Đài, đấu với máy hoặc online</span></a></div></li></ul></nav>
+      <button type="button" class="themeb" data-theme-btn></button>
+      <button type="button" class="tsn-toggle" aria-expanded="false" aria-controls="tsnPanel" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="tsn-panel" id="tsnPanel" hidden data-keep="1"><a class="tn-plink" href=".././">Trang chủ</a><a class="tn-plink" href="../route-map.html">Lộ trình A1 đến C2</a><a class="tn-plink" href="../lo-trinh-ielts.html">Lộ trình IELTS</a><div class="tn-psec"><p class="tn-ph">Tự học</p><a class="tn-item" href="../learning-hub.html"><span class="tn-name">Tự học ngữ pháp</span><span class="tn-desc">Cấu trúc câu và 12 thì, có bài kiểm tra</span></a><a class="tn-item" href="../writing.html"><span class="tn-name">IELTS Writing</span><span class="tn-desc">Từ vựng, câu và bài mẫu Task 1, Task 2</span></a><a class="tn-item" href="../vocab-flashcards.html"><span class="tn-name">Vocab Flashcards</span><span class="tn-desc">Thẻ từ, chính tả và gõ nhanh</span></a><a class="tn-item" href="../games/index.html" aria-current="page"><span class="tn-name">Trò chơi ngữ pháp</span><span class="tn-desc">Đấu Tháp và Võ Đài, đấu với máy hoặc online</span></a></div></div>
+  </header>
+
+<div class="eng-band eng-cobalt eng-land" role="presentation"></div>
+<main class="wrap">
+  <section class="lid">
+    <span class="stamp">Tự học · Trò chơi</span>
+    <h1 data-fx="reveal">Học ngữ pháp bằng trò chơi</h1>
+    <p>Hai trò chơi đối kháng để ôn ngữ pháp tiếng Anh. Chơi một mình với máy, đấu online với bạn, hoặc cả lớp cùng chơi.</p>
+  </section>
+
+  <div class="games">
+    <a class="game tower" href="dau-thap.html">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><g stroke="#4b2a22" stroke-width="4" stroke-linejoin="round"><path d="M30 108V46h8v-10h10v10h8V36h8v10h8V36h10v10h8v62z" fill="#fffaf2"/><path d="M52 108V86a8 8 0 0 1 16 0v22" fill="#1f47b8"/><rect x="40" y="58" width="10" height="14" rx="5" fill="#1f47b8"/><rect x="70" y="58" width="10" height="14" rx="5" fill="#1f47b8"/><path d="M60 36V12" fill="none"/><path d="M60 12h20l-6 7 6 7H60" fill="#6e2438"/></g><path d="M20 108h80" stroke="#4b2a22" stroke-width="5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="body">
+        <span class="stamp">Chiến thuật</span>
+        <h2>Đấu Tháp Ngữ Pháp</h2>
+        <p>Trả lời đúng để nạp năng lượng, thả quân phá tháp đối thủ.</p>
+        <ul class="modes"><li>Đấu với máy</li><li>Online 1 vs 1</li><li>Online 2 vs 2</li></ul>
+        <span class="play">Chơi Đấu Tháp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </a>
+    <a class="game arena" href="vo-dai.html">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><path d="M60 8l11 22 24-8-8 24 22 11-22 11 8 24-24-8-11 22-11-22-24 8 8-24-22-11 22-11-8-24 24 8z" fill="#ffd23a" stroke="#4b2a22" stroke-width="4" stroke-linejoin="round"/><text x="60" y="73" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="34" fill="#6e2438" stroke="#4b2a22" stroke-width="1.2">VS</text></svg>
+      </div>
+      <div class="body">
+        <span class="stamp">Đối kháng</span>
+        <h2>Võ Đài Ngữ Pháp</h2>
+        <p>Đấm bằng ngữ pháp, tung tuyệt chiêu bằng gõ nhanh.</p>
+        <ul class="modes"><li>Đấu với máy</li><li>Online 1 vs 1</li><li>Giải đấu cả lớp</li></ul>
+        <span class="play">Chơi Võ Đài<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </a>
+  </div>
+
+  <section class="how">
+    <h2>Cách chơi</h2>
+    <ol class="steps">
+      <li><div><b>Chọn trò chơi</b><span>Đấu Tháp hợp với người thích chiến thuật, Võ Đài hợp với người thích phản xạ nhanh.</span></div></li>
+      <li><div><b>Chọn cách chơi</b><span>Đấu với máy để tự luyện, hoặc vào online để đấu với bạn.</span></div></li>
+      <li><div><b>Trả lời đúng để thắng</b><span>Mỗi câu ngữ pháp đúng giúp bạn tấn công. Chơi được trên điện thoại và máy tính.</span></div></li>
+    </ol>
+  </section>
 </main>
+
+<footer class="sf sf-eng sf-ink-cobalt sf-e-field">
+  <div class="sf-ticker" aria-hidden="true"><div class="sf-ticker-track"><div class="sf-ticker-group"><span>IELTS</span><i></i><span>TOEIC</span><i></i><span>APTIS</span><i></i><span>Foundation</span><i></i><span data-fvi="1 kèm 1" data-fen="1 on 1">1 kèm 1</span><i></i><span>Online</span><i></i><span>Lê Hoàng</span><i></i></div><div class="sf-ticker-group"><span>IELTS</span><i></i><span>TOEIC</span><i></i><span>APTIS</span><i></i><span>Foundation</span><i></i><span data-fvi="1 kèm 1" data-fen="1 on 1">1 kèm 1</span><i></i><span>Online</span><i></i><span>Lê Hoàng</span><i></i></div></div></div>
+  <div class="sf-inner">
+    <div class="sf-cta">
+      <div class="sf-cta-text">
+        <p class="sf-kicker" data-fvi="Học 1 kèm 1 cùng Lê Hoàng" data-fen="One to one with Lê Hoàng">Học 1 kèm 1 cùng Lê Hoàng</p>
+        <h2 class="sf-head" data-fvi="Đi từng bước đến đúng đích" data-fen="One step at a time, to the right goal">Đi từng bước đến đúng đích</h2>
+      </div>
+      <div class="sf-actions">
+        <a class="sf-btn sf-btn-main" href="https://zalo.me/0382308059" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-fvi="Nhắn Zalo" data-fen="Message on Zalo">Nhắn Zalo</span></a>
+        <a class="sf-btn sf-btn-ghost" href="mailto:lehoang.lh2305@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Gửi email" data-fen="Send email">Gửi email</span></a>
+      </div>
+    </div>
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <img class="sf-logo" src="../assets/logo-white.png" alt="The Standard" width="760" height="96">
+        <p class="sf-tag" data-fvi="Từng bước, đúng lộ trình, đến đúng đích." data-fen="Step by step, on the right route, to the right goal.">Từng bước, đúng lộ trình, đến đúng đích.</p>
+        <ul class="sf-contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Zalo 0382308059</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>lehoang.lh2305@gmail.com</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Online toàn quốc, offline tại Gò Vấp" data-fen="Online nationwide, offline in Gò Vấp">Online toàn quốc, offline tại Gò Vấp</span></li>
+        </ul>
+      </div>
+      <nav class="sf-col" aria-label="Khoá học" data-fvl="Khoá học" data-fel="Courses">
+        <h3 data-fvi="Khoá học" data-fen="Courses">Khoá học</h3>
+        <a href="../index.html#services">IELTS</a>
+        <a href="../index.html#services">TOEIC</a>
+        <a href="../index.html#services">APTIS</a>
+        <a href="../index.html#services" data-fvi="Tiếng Anh nền tảng" data-fen="Foundation English">Tiếng Anh nền tảng</a>
+      </nav>
+      <nav class="sf-col" aria-label="Học liệu" data-fvl="Học liệu" data-fel="Resources">
+        <h3 data-fvi="Học liệu" data-fen="Resources">Học liệu</h3>
+        <a href="../route-map.html" data-fvi="Lộ trình" data-fen="Route map">Lộ trình</a>
+        <a href="../learning-hub.html" data-fvi="Tự học" data-fen="Self study">Tự học</a>
+              <a href="../games/index.html" data-fvi="Trò chơi ngữ pháp" data-fen="Grammar games">Trò chơi ngữ pháp</a>
+      </nav>
+      <nav class="sf-col" aria-label="Về tôi" data-fvl="Về tôi" data-fel="About">
+        <h3 data-fvi="Về tôi" data-fen="About">Về tôi</h3>
+        <a href="../index.html#about" data-fvi="Giới thiệu" data-fen="About me">Giới thiệu</a>
+        <a href="../index.html#how" data-fvi="Cách học" data-fen="How it works">Cách học</a>
+        <a href="../index.html#apply" data-fvi="Đăng ký học" data-fen="Apply">Đăng ký học</a>
+      </nav>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <p data-fvi="© 2026 The Standard. Bảo lưu mọi quyền." data-fen="© 2026 The Standard. All rights reserved.">© 2026 The Standard. Bảo lưu mọi quyền.</p>
+    <p data-fvi="Lê Hoàng, Thạc sĩ TESOL, Đại học York" data-fen="Lê Hoàng, MA TESOL, University of York">Lê Hoàng, Thạc sĩ TESOL, Đại học York</p>
+  </div>
+</footer>
+<script src="../assets/footer.js?v=20261115a" defer></script>
+
+<script src="../assets/fx.js?v=20261214b" defer></script>
+<script src="../assets/nav.js?v=20261214d" defer></script>
+<script>
+/* phone menu */
+(function(){
+  var t=document.querySelector('.tsn-toggle'),p=document.getElementById('tsnPanel');
+  if(!t||!p)return;
+  function set(o){t.setAttribute('aria-expanded',String(o));p.hidden=!o;}
+  t.addEventListener('click',function(){set(p.hidden);});
+  p.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);t.focus();}});
+})();
+</script>
 </body>
 </html>
