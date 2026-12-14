@@ -773,6 +773,17 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
   .stat .n{font-size:34px}
   .stat small{font-size:13px}
 }
+/* intro clip: plays on every visit or reload of the home page, muted, skippable */
+html.intro-on,html.intro-on body{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .55s ease,visibility .55s}
+.intro video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.intro.out{opacity:0;visibility:hidden;pointer-events:none}
+.intro-ctl{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:10px}
+.intro-ctl button{min-height:44px;min-width:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font:600 16px/1 "Barlow",system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,border-color .2s}
+.intro-ctl button:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.intro-ctl button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.intro-ctl #introSnd{padding:0;width:44px}
+.intro-ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <script type="application/ld+json">
 {
@@ -939,6 +950,51 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
 <link rel="stylesheet" href="assets/fx.css?v=20261214b">
 </head>
 <body>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="The Standard">
+  <video id="introVid" muted playsinline preload="auto" poster="assets/intro-poster.jpg" aria-hidden="true">
+    <source src="assets/intro-720.mp4" type="video/mp4" media="(max-width: 900px)">
+    <source src="assets/intro-1080.mp4" type="video/mp4">
+  </video>
+  <div class="intro-ctl">
+    <button type="button" id="introSnd" aria-pressed="false" aria-label="Bật tiếng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" style="display:none"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg></button>
+    <button type="button" id="introSkip" data-vi="Bỏ qua" data-en="Skip">Bỏ qua</button>
+  </div>
+</div>
+<noscript><style>.intro{display:none!important}</style></noscript>
+<script>
+(function () {
+  var el = document.getElementById('intro'), v = document.getElementById('introVid');
+  var snd = document.getElementById('introSnd'), skip = document.getElementById('introSkip'), root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function done() {
+    if (!el || el.classList.contains('out')) return;
+    el.classList.add('out'); root.classList.remove('intro-on');
+    try { v.pause(); } catch (e) {}
+    document.removeEventListener('keydown', key);
+    setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); el = null; }, 650);
+  }
+  function key(e) { if (e.key === 'Escape') done(); }
+  if (reduce) { el.parentNode.removeChild(el); return; }
+  root.classList.add('intro-on');
+  var started = false;
+  v.addEventListener('playing', function () { started = true; });
+  v.addEventListener('ended', done);
+  v.addEventListener('error', done, true);
+  setTimeout(function () { if (!started) done(); }, 3500);
+  setTimeout(done, 11000);
+  var p = v.play(); if (p && p.catch) p.catch(done);
+  skip.addEventListener('click', done);
+  document.addEventListener('keydown', key);
+  snd.addEventListener('click', function () {
+    v.muted = !v.muted; var en = (root.lang || '').indexOf('en') === 0;
+    snd.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+    snd.setAttribute('aria-label', v.muted ? (en ? 'Turn sound on' : 'Bật tiếng') : (en ? 'Turn sound off' : 'Tắt tiếng'));
+    snd.querySelector('.on').style.display = v.muted ? 'none' : '';
+    snd.querySelector('.off').style.display = v.muted ? '' : 'none';
+    if (!v.muted && v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+  });
+})();
+</script>
 
 <a class="skip-link" href="#about" data-vi="Bỏ qua, đến nội dung chính" data-en="Skip to main content">Bỏ qua, đến nội dung chính</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
