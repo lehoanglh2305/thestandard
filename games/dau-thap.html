@@ -274,6 +274,8 @@ button,canvas,.chip,.opt{touch-action:manipulation}
 @media (max-width:599px){.emobtn{width:44px;height:44px;font-size:22px;right:8px;bottom:8px}.emowheel{bottom:60px;right:8px}.emo{font-size:15px;max-width:86%}.emo .ej{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.emo,.emo .ej,.emo .tx span,.emowheel{animation:none!important}.emo .tx span{opacity:1}.emo{animation:emoFade 2.6s linear forwards!important}}
 @keyframes emoFade{0%,85%{opacity:1}100%{opacity:0}}
+.netq{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font:600 12px/1.6 'Lexend',sans-serif;vertical-align:middle;white-space:nowrap}
+.netq.good{background:#dcfce7;color:#166534}.netq.ok{background:#fef3c7;color:#92400e}.netq.bad{background:#fee2e2;color:#991b1b}
 </style>
 </head>
 <body>
@@ -459,7 +461,7 @@ function drawHome() {
     MAGIC.map(k => `<div class="cardv magic"><span class="c" style="background:var(--purple)">0</span><img class="pt" src="${portrait(k)}" alt="">${esc(CARDS[k].name)}<span class="sub">câu khó</span></div>`).join('');
 }
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); document.body.classList.toggle('inbattle', id === '#sBattle'); window.scrollTo(0, 0); }
-function quitBattle() { if (typeof NET !== 'undefined' && NET) { clearTimeout(NET.retryT); try { NET.peer.destroy(); } catch (e) {} NET = null; REC = null; netWake(false); } if (B) B.over = true; B = null; $('#quitBox').classList.remove('on'); drawHome(); show('#sHome'); }
+function quitBattle() { if (typeof NET !== 'undefined' && NET) { netStop(); try { NET.peer.destroy(); } catch (e) {} NET = null; REC = null; netWake(false); } if (B) B.over = true; B = null; $('#quitBox').classList.remove('on'); drawHome(); show('#sHome'); }
 function askQuit() { if (B && !B.over) { if (!NET && !B.paused) { B.paused = true; B.quitPause = true; } $('#quitBox').classList.add('on'); return; } quitBattle(); }
 $('#homeBtn').onclick = askQuit;
 
@@ -1357,6 +1359,34 @@ function loadJS(src) {
 function roomCode() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from({ length: 5 }, () => a[rnd(a.length)]).join(''); }
 const WEBURL = 'https://lehoanglh2305.github.io/thestandard/games/dau-thap.html';
 /* ---------- online: clearer errors, reconnect, keep the host's screen on ---------- */
+/* ICE: Google and Cloudflare STUN, then the PeerJS relay (TURN) when a direct path fails */
+const ICE = { config: { iceServers: [
+  { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' },
+  { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }
+] } };
+const BEAT = 2000, DEAD = 7000, GRACE = 20000;
+function myTok() {
+  try { let t = sessionStorage.getItem('ts_net_tok'); if (!t) { t = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('ts_net_tok', t); } return t; }
+  catch (e) { return window.__tsTok || (window.__tsTok = Math.random().toString(36).slice(2, 10)); }
+}
+/* direct (peer to peer) or relay (through the TURN server), read from the browser's WebRTC stats */
+async function connKind(conn) {
+  try {
+    const pc = conn && conn.peerConnection; if (!pc) return '';
+    const st = await pc.getStats(); let pair = null;
+    st.forEach(r => { if (r.type === 'transport' && r.selectedCandidatePairId) pair = st.get(r.selectedCandidatePairId); });
+    if (!pair) st.forEach(r => { if (r.type === 'candidate-pair' && r.state === 'succeeded' && (r.selected || r.nominated)) pair = r; });
+    if (!pair) return '';
+    const l = st.get(pair.localCandidateId), r = st.get(pair.remoteCandidateId);
+    return (l && l.candidateType === 'relay') || (r && r.candidateType === 'relay') ? 'relay' : 'direct';
+  } catch (e) { return ''; }
+}
+function qBadge(rtt, kind, away) {
+  if (away) return '<span class="netq bad">mất kết nối</span>';
+  if (rtt == null) return '';
+  const c = rtt < 150 ? 'good' : rtt < 400 ? 'ok' : 'bad';
+  return `<span class="netq ${c}" title="${kind === 'relay' ? 'Kết nối qua máy trung chuyển' : 'Kết nối trực tiếp'}">${rtt} ms${kind === 'relay' ? ' · trung chuyển' : ''}</span>`;
+}
 const NET_WEB = /^https?:$/.test(location.protocol);
 const NET_FRAMED = (() => { try { return window.top !== window; } catch (e) { return true; } })();
 const NET_LOST = ['network', 'server-error', 'socket-error', 'socket-closed', 'disconnected'];
@@ -1400,7 +1430,41 @@ document.addEventListener('visibilitychange', () => {
 function setStatus(t) { const el = $('#netStatus'); if (el) el.textContent = t || ''; }
 function myName() { const v = (($('#netName') || {}).value || S.name || '').trim().slice(0, 16) || 'Người chơi'; S.name = v; save(); return v; }
 function sendAll(m) { if (!NET || NET.role !== 'host') return; Object.values(NET.conns).forEach(c => { try { if (c.open) c.send(m); } catch (e) {} }); }
-function lobbyBroadcast() { Object.values(NET.conns).forEach(c => { try { if (c.open) c.send({ t: 'lobby', mode: NET.mode, players: NET.players, you: c.peer }); } catch (e) {} }); }
+function pubPlayers() { return NET.players.map(p => ({ id: p.id, name: p.name, side: p.side, away: p.away ? 1 : 0 })); }
+function lobbyBroadcast() { const ps = pubPlayers(); Object.values(NET.conns).forEach(c => { try { if (c.open) c.send({ t: 'lobby', mode: NET.mode, players: ps, you: c.peer }); } catch (e) {} }); }
+/* connection quality badges next to each name in the lobby */
+function applyQ() {
+  if (!NET || !NET.q) return;
+  document.querySelectorAll('#onlineBox .pchip[data-id]').forEach(b => {
+    const e = NET.q.find(x => x[0] === b.dataset.id); const old = b.querySelector('.netq'); if (old) old.remove();
+    if (e) b.insertAdjacentHTML('beforeend', qBadge(e[1], e[2], e[3]));
+  });
+}
+function netStop() { if (!NET) return; clearInterval(NET.beat); clearInterval(NET.watch); clearTimeout(NET.retryT); clearTimeout(NET.rejoinT); }
+/* host: every 2 s ping each player, drop the silent ones, share everyone's connection quality */
+function hostBeat() {
+  if (!NET || NET.role !== 'host') return;
+  const now = Date.now(); NET.beatN = (NET.beatN || 0) + 1;
+  NET.players.forEach(p => {
+    if (p.id === 'host') return;
+    if (p.away) { if (now - p.awayT > GRACE) playerLeft(p, ' không quay lại kịp'); return; }
+    const c = NET.conns[p.id]; if (!c) return;
+    if (p.seen && now - p.seen > DEAD) { playerGone(p); return; }
+    try { if (c.open) c.send({ t: 'ping', ts: now }); } catch (e) {}
+    if (NET.beatN % 2 === 1) connKind(c).then(k => { if (k) p.kind = k; });
+  });
+  NET.q = NET.players.filter(p => p.id !== 'host').map(p => [p.id, p.rtt == null ? null : p.rtt, p.kind || '', p.away ? 1 : 0]);
+  sendAll({ t: 'q', q: NET.q }); if (!B) applyQ();
+}
+/* a player's connection closed: during a match keep their place for 20 s so they can come back */
+function playerGone(p) {
+  const c = NET.conns[p.id]; delete NET.conns[p.id]; try { if (c) c.close(); } catch (e) {}
+  if (B && !B.over) { if (p.away) return; p.away = true; p.awayT = Date.now(); toast(p.name + ' mất kết nối, đang chờ quay lại...'); lobbyBroadcast(); return; }
+  playerLeft(p, ' đã rời phòng');
+}
+function playerLeft(p, why) {
+  NET.players = NET.players.filter(x => x !== p); delete NET.conns[p.id]; toast(p.name + why); lobbyBroadcast(); if (!B) renderLobby();
+}
 const perTeam = () => (NET && NET.mode === '2v2' ? 2 : 1);
 
 function openOnline() { show('#sOnline'); renderLobby(); }
@@ -1437,6 +1501,7 @@ function renderLobby() {
     ${host ? `<p class="hint">Chạm vào tên một người chơi để đổi đội.</p><div class="row" style="justify-content:flex-start"><button class="btn2" id="startNet">${IC.play} Bắt đầu trận</button><button class="btn2 gray" id="leaveNet">Đóng phòng</button></div>`
       : `<p class="hint">Chờ chủ phòng bắt đầu trận. Bạn ở ${TEAMNAME[NET.side]}.</p><div class="row" style="justify-content:flex-start"><button class="btn2 gray" id="leaveNet">Rời phòng</button></div>`}`;
   $('#leaveNet').onclick = () => leaveRoom();
+  applyQ();
   if (host) {
     $('#startNet').onclick = hostStart;
     box.querySelectorAll('.pchip[data-id]').forEach(b => b.onclick = () => {
@@ -1451,10 +1516,10 @@ function renderLobby() {
 async function hostRoom(mode) {
   const name = myName(); setStatus('Đang tạo phòng...');
   try { await loadJS(PEERJS); } catch (e) { return setStatus('Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.'); }
-  const code = roomCode(), peer = new Peer(ROOMPFX + code);
+  const code = roomCode(), peer = new Peer(ROOMPFX + code, ICE);
   NET = { role: 'host', mode, code, peer, side: 0, id: 'host', players: [{ id: 'host', name, side: 0 }], conns: {} };
   netWatch(peer);
-  peer.on('open', () => { if (NET && NET.tries) return; setStatus('Phòng đã sẵn sàng. Gửi mã cho bạn bè.'); renderLobby(); netWake(true); });
+  peer.on('open', () => { if (!NET || NET.peer !== peer) return; if (!NET.beat) NET.beat = setInterval(hostBeat, BEAT); if (NET.tries) return; setStatus('Phòng đã sẵn sàng. Gửi mã cho bạn bè.'); renderLobby(); netWake(true); });
   peer.on('error', err => {
     if (err.type === 'unavailable-id' && NET && NET.tries) { NET.tries = 99; setStatus('Mã phòng cũ đã hết hạn trên máy chủ. Người đã vào phòng vẫn chơi được. Nếu còn người chưa vào, hãy đóng phòng rồi tạo phòng mới.'); return; }
     if (err.type === 'unavailable-id') { try { peer.destroy(); } catch (e) {} NET = null; hostRoom(mode); } else netErr(err);
@@ -1462,21 +1527,34 @@ async function hostRoom(mode) {
   peer.on('connection', conn => {
     conn.on('data', m => hostMsg(conn, m));
     conn.on('close', () => {
-      if (!NET) return; const p = NET.players.find(x => x.id === conn.peer); delete NET.conns[conn.peer];
-      if (!p) return; NET.players = NET.players.filter(x => x !== p); toast(p.name + ' đã rời phòng'); lobbyBroadcast(); if (!B) renderLobby();
+      if (!NET || NET.conns[conn.peer] !== conn) return;
+      const p = NET.players.find(x => x.id === conn.peer); if (!p) { delete NET.conns[conn.peer]; return; }
+      playerGone(p);
     });
   });
   renderLobby();
 }
 function hostMsg(conn, m) {
   if (!NET || !m) return;
+  const now = Date.now(), who = NET.players.find(x => x.id === conn.peer && NET.conns[x.id] === conn);
+  if (who) who.seen = now;
+  if (m.t === 'pong') { if (who && +m.ts) who.rtt = Math.max(1, Math.round(now - m.ts)); return; }
   if (m.t === 'hi') {
-    const per = perTeam();
+    const per = perTeam(), tok = String(m.tok || '').slice(0, 16);
+    const back = tok && NET.players.find(p => p.tok === tok && p.id !== 'host');
+    if (back) {
+      const old = NET.conns[back.id]; if (old && old !== conn) { delete NET.conns[back.id]; try { old.close(); } catch (e) {} }
+      back.id = conn.peer; NET.conns[conn.peer] = conn; back.away = false; back.seen = now; back.rtt = null;
+      lobbyBroadcast(); if (!B) renderLobby();
+      if (B && !B.over) { try { conn.send({ t: 'start', side: back.side, ai: B.ai, resume: 1 }); } catch (e) {} toast(back.name + ' đã quay lại'); }
+      return;
+    }
     if (NET.players.length >= per * 2 || B) { try { conn.send({ t: 'full' }); } catch (e) {} setTimeout(() => conn.close(), 400); return; }
     const side = NET.players.filter(p => p.side === 1).length < per ? 1 : 0;
-    NET.conns[conn.peer] = conn; NET.players.push({ id: conn.peer, name: String(m.name || 'Người chơi').slice(0, 16), side });
+    NET.conns[conn.peer] = conn; NET.players.push({ id: conn.peer, tok, name: String(m.name || 'Người chơi').slice(0, 16), side, seen: now });
     lobbyBroadcast(); renderLobby(); SFX.ok(); return;
   }
+  if (!who) return;
   if (m.t === 'em' && B && !B.over) { emoFromPeer(conn, m); return; }
   if (m.t === 'd' && B && !B.over && B.phase === 'fight') {
     const p = NET.players.find(x => x.id === conn.peer); if (!p || !CARDS[m.k]) return;
@@ -1495,26 +1573,60 @@ async function joinRoom(code) {
   if (code.length !== 5) return setStatus('Mã phòng gồm 5 ký tự.');
   const name = myName(); setStatus('Đang kết nối với phòng ' + code + '...');
   try { await loadJS(PEERJS); } catch (e) { return setStatus('Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.'); }
-  const peer = new Peer();
-  NET = { role: 'client', code, peer, side: 1, players: [], mode: '1v1' };
+  const peer = new Peer(ICE);
+  NET = { role: 'client', code, peer, side: 1, players: [], mode: '1v1', name, tok: myTok() };
   netWatch(peer);
   peer.on('open', id => {
-    if (!NET || NET.peer !== peer || NET.conn) return;
+    if (!NET || NET.peer !== peer) return;
     NET.id = id;
-    const conn = peer.connect(ROOMPFX + code, { reliable: true }); NET.conn = conn;
-    const slow = setTimeout(() => { if (NET && NET.conn === conn && !conn.open) setStatus('Chưa vào được phòng. Nếu hai máy dùng hai mạng khác nhau (ví dụ 4G và Wi-Fi), hãy thử dùng chung một mạng Wi-Fi.'); }, 15000);
-    conn.on('error', () => netErr({ type: 'webrtc' }));
-    conn.on('open', () => { clearTimeout(slow); conn.send({ t: 'hi', name }); setStatus('Đã vào phòng.'); });
-    conn.on('data', clientMsg);
-    conn.on('close', () => { if (!NET) return; toast('Mất kết nối với chủ phòng'); B = null; leaveRoom(); });
+    if (NET.lostAt) { clientConnect(); return; }
+    if (NET.conn) return;
+    clientConnect();
+    NET.watch = setInterval(clientWatch, 1000);
   });
   peer.on('error', err => { if (err.type === 'peer-unavailable') setStatus('Không tìm thấy phòng ' + code + '. Kiểm tra lại mã.'); else netErr(err); if (NET && !NET.players.length) { try { peer.destroy(); } catch (e) {} NET = null; renderLobby(); } });
 }
+function clientConnect() {
+  const conn = NET.peer.connect(ROOMPFX + NET.code, { reliable: true }); NET.conn = conn;
+  const slow = setTimeout(() => { if (NET && NET.conn === conn && !conn.open && !NET.lostAt) setStatus('Chưa vào được phòng. Nếu hai máy dùng hai mạng khác nhau (ví dụ 4G và Wi-Fi), hãy thử dùng chung một mạng Wi-Fi.'); }, 15000);
+  conn.on('error', () => { if (NET && NET.conn === conn && !NET.lostAt) netErr({ type: 'webrtc' }); });
+  conn.on('open', () => {
+    clearTimeout(slow); if (!NET || NET.conn !== conn) return;
+    NET.last = Date.now(); conn.send({ t: 'hi', name: NET.name, tok: NET.tok });
+    if (NET.lostAt) { NET.lostAt = 0; clearTimeout(NET.rejoinT); toast('Đã kết nối lại với chủ phòng'); setStatus('Đã vào lại phòng.'); }
+    else setStatus('Đã vào phòng.');
+    connKind(conn).then(k => { if (NET) NET.kind = k; });
+  });
+  conn.on('data', m => { if (NET && NET.conn === conn) { NET.last = Date.now(); clientMsg(m); } });
+  conn.on('close', () => { if (NET && NET.conn === conn) clientLost(); });
+}
+/* no word from the host for 7 s: the link is dead even if the browser has not noticed */
+function clientWatch() {
+  if (!NET || NET.role !== 'client' || NET.lostAt || !NET.conn || !NET.conn.open || !NET.last) return;
+  if (Date.now() - NET.last > DEAD) { const c = NET.conn; NET.conn = null; try { c.close(); } catch (e) {} clientLost(); }
+}
+/* try to get back into the room for 20 s, keeping the match on screen */
+function clientLost() {
+  if (!NET || NET.lostAt) return;
+  if (!NET.players.length) { toast('Mất kết nối với chủ phòng'); B = null; leaveRoom(); return; }
+  NET.lostAt = Date.now(); NET.conn = null;
+  toast('Mất kết nối với chủ phòng. Đang vào lại...'); setStatus('Mất kết nối với chủ phòng. Đang vào lại...');
+  rejoinTry();
+}
+function rejoinTry() {
+  if (!NET || !NET.lostAt) return;
+  if (Date.now() - NET.lostAt > GRACE) { toast('Không vào lại được phòng'); B = null; leaveRoom(); return; }
+  if (NET.peer.disconnected && !NET.peer.destroyed) { try { NET.peer.reconnect(); } catch (e) {} }
+  else if (!NET.peer.destroyed && !(NET.conn && NET.conn.open)) { try { if (NET.conn) NET.conn.close(); } catch (e) {} clientConnect(); }
+  NET.rejoinT = setTimeout(rejoinTry, 3500);
+}
 function clientMsg(m) {
   if (!NET || !m) return;
+  if (m.t === 'ping') { try { NET.conn.send({ t: 'pong', ts: m.ts }); } catch (e) {} return; }
+  if (m.t === 'q') { NET.q = m.q; if (!B) applyQ(); return; }
   if (m.t === 'full') { setStatus('Phòng đã đủ người hoặc trận đã bắt đầu.'); return; }
   if (m.t === 'lobby') { NET.mode = m.mode; NET.players = m.players; const me = m.players.find(p => p.id === m.you); if (me) NET.side = me.side; if (!B) renderLobby(); return; }
-  if (m.t === 'start') { NET.side = m.side; startBattle({ ai: m.ai }); return; }
+  if (m.t === 'start') { NET.side = m.side; if (m.resume && B && !B.over) return; startBattle({ ai: m.ai }); return; }
   if (m.t === 's' && B && !B.over) { applySnap(m); return; }
   if (m.t === 'em') { emoFromHost(m); return; }
   if (m.t === 'e' && B) { if (m.s) applySnap(m.s); B.final = m.c; end(); }
@@ -1618,7 +1730,7 @@ $('#emoWheel').onchange = e => { if (e.target.id === 'emoMute') { S.emoOff = e.t
 document.addEventListener('click', e => { const w = $('#emoWheel'); if (w && !w.hidden && !w.contains(e.target)) emoClose(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const w = $('#emoWheel'); if (w && !w.hidden) { emoClose(); $('#emoBtn').focus(); } } });
 
-function leaveRoom() { if (NET) { clearTimeout(NET.retryT); try { NET.peer.destroy(); } catch (e) {} } NET = null; netWake(false); REC = null; setStatus(''); if (B) { B = null; } openOnline(); }
+function leaveRoom() { if (NET) { netStop(); try { NET.peer.destroy(); } catch (e) {} } NET = null; netWake(false); REC = null; setStatus(''); if (B) { B = null; } openOnline(); }
 
 /* host: compact picture of the match, about 15 times a second */
 function snapshot() {
