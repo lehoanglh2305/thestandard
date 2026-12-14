@@ -382,7 +382,7 @@ dialog.closing::backdrop{opacity:0; transition:opacity 170ms ease-in}
   .sitenav a.navapply{margin:6px 0 0; text-align:center}
   .navtoggle{display:inline-grid; place-items:center}
 }
-@media (min-width:1180px){ .sitebar{gap:12px} .sitenav ul{gap:2px} .sitenav a{padding:8px 9px} .themeb{font-size:0; gap:0; padding:8px 10px} .themeb svg{width:16px; height:16px} }
+@media (min-width:1180px){ .sitebar{gap:12px} }
 @media (max-width:420px){ .themeb{padding:8px 10px; font-size:0; gap:0} .themeb svg{width:16px; height:16px} }
 @media (max-width:360px){ .sitebar{gap:8px} .navtoggle{width:36px; height:36px} .themeb{padding:8px} .lang button{padding:6px 9px} }
 
@@ -880,20 +880,14 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
 <link rel="stylesheet" href="assets/footer.css?v=20261110a">
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
 <link rel="stylesheet" href="assets/fx.css?v=20261214b">
+<link rel="stylesheet" href="assets/nav.css?v=20261214c">
 </head>
 <body>
 <div class="wrap">
   <div class="top sitebar">
     <a class="mark" href="./" aria-label="The Standard, home"><img class="mark-logo mark-light" src="assets/logo-black.png" alt="" width="760" height="96"><img class="mark-logo mark-dark" src="assets/logo-white.png" alt="" width="760" height="96"></a>
     <nav class="sitenav" aria-label="Site">
-      <ul id="navList">
-        <li><a href="./" data-i="navHome">Trang chủ</a></li>
-        <li><a href="route-map.html" data-i="pgRoute">Lộ trình A1 đến C2</a></li>
-        <li><a href="learning-hub.html" aria-current="page" data-i="pgHub">Tự học</a></li>
-        <li><a href="writing.html" data-i="pgWriting">IELTS Writing</a></li>
-        <li><a href="lo-trinh-ielts.html" data-i="pgIelts">Lộ trình IELTS</a></li>
-        <li><a href="vocab-flashcards.html" data-i="pgVocab">Vocab Flashcards</a></li>
-      </ul>
+      <ul id="navList" class="tn-bar" data-keep="1"><li class="tn-home"><a class="tn-top" href="./">Trang chủ</a></li><li class="tn-g"><button type="button" class="tn-top" aria-expanded="false" aria-controls="tn-dd-route"><span>Lộ trình</span><svg class="tn-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tn-dd" id="tn-dd-route" data-label="Lộ trình"><a class="tn-item" href="route-map.html"><span class="tn-name">Lộ trình A1 đến C2</span><span class="tn-desc">Ngữ pháp và kỹ năng theo khung CEFR</span></a><a class="tn-item" href="lo-trinh-ielts.html"><span class="tn-name">Lộ trình IELTS</span><span class="tn-desc">Tính thời gian đạt band mục tiêu</span></a></div></li><li class="tn-g is-active"><button type="button" class="tn-top" aria-expanded="false" aria-controls="tn-dd-practice"><span>Luyện tập</span><svg class="tn-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tn-dd" id="tn-dd-practice" data-label="Luyện tập"><a class="tn-item" href="learning-hub.html" aria-current="page"><span class="tn-name">Tự học ngữ pháp</span><span class="tn-desc">Cấu trúc câu và 12 thì, có bài kiểm tra</span></a><a class="tn-item" href="writing.html"><span class="tn-name">IELTS Writing</span><span class="tn-desc">Từ vựng, câu và bài mẫu Task 1, Task 2</span></a><a class="tn-item" href="vocab-flashcards.html"><span class="tn-name">Vocab Flashcards</span><span class="tn-desc">Thẻ từ, chính tả và gõ nhanh</span></a></div></li><li class="tn-g tn-solo"><a class="tn-top" href="games/index.html">Trò chơi</a></li></ul>
     </nav>
     <div style="display:flex;gap:6px;align-items:center;flex:none">
     <button type="button" class="themeb" id="themeBtn"></button>
@@ -2401,5 +2395,6 @@ openFromHash();
 })();
 </script>
 <script src="assets/fx.js?v=20261214b" defer></script>
+<script src="assets/nav.js?v=20261214c" defer></script>
 </body>
 </html>
