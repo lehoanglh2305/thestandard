@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="vi" data-ts="study">
 <head>
+<script>/* If an old offline copy of this page opened at a /games/ address, clear the old service worker and load the real game page. */
+if (/\/games\//.test(location.pathname) && "serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })
+    .then(function () { try { if (sessionStorage.getItem("ts-games-fix")) return; sessionStorage.setItem("ts-games-fix", "1"); } catch (e) {} location.reload(); });
+}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- share tags -->
