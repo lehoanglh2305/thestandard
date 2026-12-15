@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vocab Flashcards · The Standard</title>
-<meta name="description" content="Vocab Flashcards của The Standard: 1334 từ và cụm từ IELTS với thẻ lật, luyện viết chính tả và thử thách gõ nhanh. Từ vựng lấy từ Kho từ vựng của trang IELTS Writing.">
+<meta name="description" content="Vocab Flashcards của The Standard: 4664 từ và cụm từ IELTS với thẻ lật, luyện viết chính tả và thử thách gõ nhanh. Từ vựng lấy từ Kho từ vựng của trang IELTS Writing và danh sách từ của English Vocabulary in Use Advanced.">
 <link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/vocab-flashcards.html">
 <meta property="og:site_name" content="The Standard">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/vocab-flashcards.html">
 <meta property="og:title" content="Vocab Flashcards · The Standard">
-<meta property="og:description" content="1334 từ và cụm từ IELTS: thẻ lật, luyện viết chính tả và thử thách gõ nhanh.">
+<meta property="og:description" content="4664 từ và cụm từ IELTS: thẻ lật, luyện viết chính tả và thử thách gõ nhanh.">
 <meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og-home.jpg">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
@@ -216,10 +216,10 @@ td.formal{font-weight:600;color:var(--cocoa)}
 <header class="ftop">
   <span class="eyebrow">IELTS vocabulary</span>
   <h1 data-fx="reveal">Vocab Flashcards</h1>
-  <p>Tap a card to flip it. <span id="total" class="num" data-fx="pop">1334</span> cards in 8 sets. Parts 1 to 7 come from the Kho từ vựng on the <a href="writing.html">IELTS Writing</a> page.</p>
+  <p>Tap a card to flip it. <span id="total" class="num" data-fx="pop">4664</span> cards in 9 sets. Parts 1 to 7 come from the Kho từ vựng on the <a href="writing.html">IELTS Writing</a> page. Part 8 lists the words of English Vocabulary in Use Advanced by unit, with our own short meanings.</p>
 </header>
 <section aria-label="Deck settings" style="display:flex;flex-direction:column;gap:14px">
-  <div class="progress"><span id="progressText" class="num">Known 0 of 1334</span><div class="bar"><i id="progressBar"></i></div></div>
+  <div class="progress"><span id="progressText" class="num">Known 0 of 4664</span><div class="bar"><i id="progressBar"></i></div></div>
   <div class="pills" id="pills" role="group" aria-label="Choose a set"></div>
   <div class="filters">
     <label for="subSel">Group</label><select id="subSel"></select>
@@ -233,7 +233,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
   <button class="mode" role="tab" id="m-speed" aria-selected="false" type="button">Speed challenge</button>
 </div>
 <section aria-label="Flashcard" id="sec-cards">
-  <div class="counter"><span id="groupName">All words</span><span id="counter" class="num">1 / 1334</span></div>
+  <div class="counter"><span id="groupName">All words</span><span id="counter" class="num">1 / 4664</span></div>
   <div id="stage"></div>
   <div class="actions">
     <button class="fbtn secondary" id="learnBtn" type="button">Still learning</button>
@@ -378,7 +378,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
 </footer>
 <script src="assets/footer.js?v=20261115a" defer></script>
 <script src="assets/fx.js?v=20261214b" defer></script>
-<script src="assets/vocab-flashcards-deck.js?v=20261213a"></script>
+<script src="assets/vocab-flashcards-deck.js?v=20261216a"></script>
 <script>
 var DECKALL = window.DECK || [];
 var PARTS = [
@@ -390,6 +390,7 @@ var PARTS = [
  {id:"5", label:"Part 5 Phrases", name:"Part 5. Phrase bank"},
  {id:"6", label:"Part 6 Traps", name:"Part 6. Traps and confusing pairs"},
  {id:"7", label:"Part 7 Teacher list", name:"Part 7. Teacher word list"},
+ {id:"8", label:"Part 8 Vocabulary in Use", name:"Part 8. English Vocabulary in Use Advanced"},
  {id:"L", label:"Still learning", name:"Words still learning"},
  {id:"S", label:"Saved", name:"Saved words"}
 ];
@@ -409,11 +410,13 @@ var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function shuffled(a){ var b=a.slice(); for (var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
 function inPart(c){ return state.part === "L" ? marks[kid(c)] === "learning" : state.part === "S" ? !!favs[kid(c)] : c.p === state.part; }
-function subsOf(){ var seen = [], out = []; DECKALL.forEach(function(c){ if (inPart(c) && seen.indexOf(c.s) < 0) { seen.push(c.s); out.push(c.s); } }); return out; }
+function groupsOf(c){ return c.ss || [c.s]; }
+function inSub(c, s){ return groupsOf(c).indexOf(s) >= 0; }
+function subsOf(){ var seen = {}, out = []; DECKALL.forEach(function(c){ if (inPart(c)) groupsOf(c).forEach(function(s){ if (!seen[s]) { seen[s] = 1; out.push(s); } }); }); var num = function(s){ var m = /^Unit (\d+)\./.exec(s); return m ? +m[1] : 0; }; if (out.length && num(out[0])) out.sort(function(a,b){ return num(a) - num(b); }); return out; }
 function renderSubs(){
   var sel = $("subSel"), subs = subsOf();
   sel.innerHTML = '<option value="">All groups (' + subs.length + ')</option>' + subs.map(function(s){
-    var n = DECKALL.filter(function(c){ return inPart(c) && c.s === s; }).length;
+    var n = DECKALL.filter(function(c){ return inPart(c) && inSub(c, s); }).length;
     return '<option value="' + esc(s) + '"' + (s === state.sub ? " selected" : "") + '>' + esc(s) + ' (' + n + ')</option>';
   }).join("");
   sel.disabled = subs.length < 2;
@@ -422,7 +425,7 @@ function build(){
   var q = state.q.trim().toLowerCase();
   var list = DECKALL.filter(function(c){
     if (q) return (c.w + " " + c.pl).toLowerCase().indexOf(q) >= 0;
-    return inPart(c) && (!state.sub || c.s === state.sub);
+    return inPart(c) && (!state.sub || inSub(c, state.sub));
   });
   if (state.shuffle) list = shuffled(list);
   state.deck = list; state.i = 0; state.flipped = false;
