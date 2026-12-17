@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Võ Đài Ngữ Pháp · The Standard</title>
-<meta name="description" content="Võ Đài Ngữ Pháp: trò chơi đối kháng ôn ngữ pháp tiếng Anh. Trả lời đúng để ra đòn, gõ nhanh để tung tuyệt chiêu. Đấu với máy, online hoặc giải đấu cả lớp.">
+<meta name="description" content="Võ Đài Ngữ Pháp: trò chơi gõ chữ đối kháng ôn ngữ pháp tiếng Anh. Gõ đúng đáp án để ra đòn, gõ càng nhanh đòn càng mạnh. Đấu với máy, online hoặc giải đấu cả lớp.">
 <link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/vo-dai.html">
 <meta name="claude:search" content="Game đối kháng truyện tranh luyện ngữ pháp tiếng Anh: hai võ sĩ đấm nhau bằng cách trả lời đúng câu hỏi ngữ pháp và gõ nhanh đúng chính tả. Có đấu với máy, đấu online và giải đấu cả lớp trên máy chiếu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,6 +117,45 @@ th{background:var(--blue);color:#fff;padding:8px 12px}td{padding:8px 12px;border
 .top{position:relative}.top .brand{margin-right:auto}
 @media (min-width:761px){.top .title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;white-space:nowrap;pointer-events:none}}
 @media (max-width:760px){.brand img{height:20px}.top{flex-wrap:wrap;row-gap:6px}.top .title{order:10;flex:1 0 100%;text-align:center;font-size:24px;line-height:1.05}}
+.qwait{padding:40px 0}
+/* fight: everything on one screen, no scrolling */
+#cv{width:auto;max-width:100%;margin:0 auto}
+body.fight .wrap{padding-top:8px;padding-bottom:8px}
+body.fight .top{margin-bottom:8px}
+body.fight .qbox{margin-top:10px;min-height:0;padding:14px 18px}
+body.fight .qwait{padding:18px 0}
+body.fight .qtext{font-size:34px;line-height:1.35;margin:6px 0 10px;color:var(--blue);background:var(--mist);border:3px solid var(--aqua);border-radius:14px;padding:8px 14px}
+body.fight .qtext input{background:#FFF6CC;color:var(--ink)}
+body.fight .qins{color:#3f3a45;font-weight:600}
+body.fight .qins{margin-top:4px;font-size:15px}
+body.fight .qtext input{width:10em}
+body.fight .fb{min-height:26px;margin-top:6px;font-size:18px}
+body.fight .tbar{margin-top:6px}
+body.fight.tight .top,body.fight.tight .qins,body.fight.tight .qhead .tag{display:none}
+body.fight.tight .wrap{padding:6px 8px}
+body.fight.tight .qbox{margin-top:6px;padding:8px 12px}
+body.fight.tight .qtext{font-size:22px;margin:0 0 6px;padding:4px 8px}
+body.fight.tight .qhead .who{font-size:15px}
+body.fight.tight .btn{min-height:38px;font-size:16px}
+body.fight.tight .fb{min-height:18px;margin-top:4px}
+@media (max-width:760px){
+  body.fight .top .title{display:none}
+  body.fight .wrap{padding:6px 8px}
+  body.fight .top{margin-bottom:6px}
+  body.fight .ibtn{width:38px;height:38px;font-size:17px;box-shadow:2px 2px 0 var(--ink)}
+  body.fight #cv{border-width:3px;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+  body.fight .qbox{margin-top:8px;padding:10px 12px;border-width:3px;box-shadow:3px 3px 0 var(--ink);border-radius:14px}
+  body.fight .qhead .who{font-size:16px}
+  body.fight .qins{font-size:13px;line-height:1.3}
+  body.fight .qtext{font-size:24px;line-height:1.4;margin:4px 0 8px;padding:6px 10px;border-width:2px}
+  body.fight .qtext input{font-size:22px;height:44px;width:8em}
+  body.fight .btn{min-height:42px;font-size:17px;padding:0 14px}
+  body.fight .fb{font-size:15px;min-height:20px}
+  body.fight .typing{font-size:18px;padding:6px 10px;margin:4px 0 8px}
+  body.fight .tin.wide{font-size:18px;height:44px}
+  body.fight .opt{min-height:44px;font-size:17px;padding:4px 10px}
+  body.fight .opts{gap:6px}
+}
 .netq{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font:600 12px/1.6 'Lexend',sans-serif;vertical-align:middle;white-space:nowrap}
 .netq.good{background:#dcfce7;color:#166534}.netq.ok{background:#fef3c7;color:#92400e}.netq.bad{background:#fee2e2;color:#991b1b}
 </style>
@@ -134,7 +173,7 @@ th{background:var(--blue);color:#fff;padding:8px 12px}td{padding:8px 12px;border
   <section class="screen on" id="sHome">
     <div class="home">
       <div class="panel">
-        <div class="hero"><h2 class="comic">ĐẤM BẰNG NGỮ PHÁP!</h2><p>Trả lời đúng để ra đòn. Gõ nhanh, đúng chính tả để tung tuyệt chiêu.</p><canvas id="heroCv" width="440" height="300"></canvas></div>
+        <div class="hero"><h2 class="comic">ĐẤM BẰNG NGỮ PHÁP!</h2><p>Gõ đúng đáp án để ra đòn. Gõ càng nhanh, đòn càng mạnh.</p><canvas id="heroCv" width="440" height="300"></canvas></div>
         <div class="modes">
           <button class="mode" data-go="cpu"><span class="ic" style="background:var(--blue)">VS</span><span><b>Đấu với máy</b><span>Một mình trên laptop hoặc điện thoại. Chọn độ khó bên dưới.</span></span></button>
           <button class="mode" data-go="online"><span class="ic" style="background:var(--pink)">1v1</span><span><b>Đấu online</b><span>Mỗi người một máy, vào chung phòng bằng mã hoặc QR.</span></span></button>
@@ -148,9 +187,9 @@ th{background:var(--blue);color:#fff;padding:8px 12px}td{padding:8px 12px;border
         <details class="sec"><summary><h3 style="display:inline">Chủ điểm ngữ pháp</h3> <span class="hint" id="topicSum"></span></summary><div id="topics" style="margin-top:8px"></div></details>
         <div class="sec"><h3>Cách chơi</h3>
           <ul class="rules">
-            <li><b>Đấm:</b> trả lời đúng câu trắc nghiệm hoặc đúng sai. Trả lời càng nhanh, đòn càng mạnh.</li>
-            <li><b>Đá:</b> gõ đúng đáp án câu điền từ. Đòn đá mạnh hơn đấm.</li>
-            <li><b>Sai một câu:</b> bị choáng, phải chờ câu tiếp theo.</li>
+            <li><b>Gõ đáp án:</b> mỗi câu có một chỗ trống. Gõ từ đúng rồi bấm Enter để ra đòn.</li>
+            <li><b>Gõ càng nhanh, đòn càng mạnh:</b> dưới 3 giây là cú đá cực mạnh. Đúng liên tiếp nhiều câu được cộng thêm combo.</li>
+            <li><b>Gõ sai:</b> bị choáng một lúc và mất lượt câu đó, đối thủ có cơ hội ra đòn trước.</li>
             <li><b>Thanh nộ đầy:</b> bấm Tuyệt chiêu (phím mũi tên lên), rồi gõ thật nhanh câu hiện ra. Mỗi từ gõ đúng là một đòn trong combo, gõ đúng cả câu được thêm đòn kết.</li>
             <li><b>Đỡ đòn:</b> khi đối thủ tung tuyệt chiêu, trả lời đúng câu hỏi nhanh để giảm 60% sát thương.</li>
             <li>Mỗi hiệp 75 giây, thắng 2 hiệp là thắng trận.</li>
@@ -191,7 +230,7 @@ const KEY = 'thestandard_vodai_v1';
 function load() { try { return Object.assign({ name: '', fighter: 0, level: 1, topics: [], roster: '', sound: true }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { name: '', fighter: 0, level: 1, topics: [], roster: '', sound: true }; } }
 let S = load();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-const LEVELS = [{ n: 'Dễ', t: [5, 10], acc: .6, wpm: 18, blk: .45 }, { n: 'Vừa', t: [3.5, 8], acc: .75, wpm: 28, blk: .6 }, { n: 'Khó', t: [2.2, 5.5], acc: .9, wpm: 42, blk: .8 }];
+const LEVELS = [{ n: 'Dễ', t: [4, 8], acc: .6, wpm: 18, blk: .45 }, { n: 'Vừa', t: [3, 6], acc: .75, wpm: 28, blk: .6 }, { n: 'Khó', t: [1.8, 4], acc: .9, wpm: 42, blk: .8 }];
 const selTopics = () => { const s = (S.topics || []).filter(t => POOLS[t]); return s.length ? s : LESSONS.map(t => t.n); };
 
 /* ===== sound ===== */
@@ -304,7 +343,24 @@ function star(c, x, y, r, fill) { c.beginPath(); for (let i = 0; i < 10; i++) { 
 function burstShape(c, x, y, r, n, fill, rot = 0) { c.beginPath(); for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, rr = i % 2 ? r * .62 : r * (.9 + ((i * 7) % 5) / 25); c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fillStyle = fill; c.fill(); c.lineWidth = 5; c.strokeStyle = OUT; c.stroke(); }
 
 /* ===== home ===== */
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); scrollTo(0, 0); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); document.body.classList.toggle('fight', id === '#sFight'); scrollTo(0, 0); fitFight(); }
+/* the fight fits one screen: the arena shrinks to whatever height the question box and the keyboard leave */
+let QH = 0;
+function fitFight() {
+  const cvEl = document.getElementById('cv');
+  if (!cvEl || !document.body.classList.contains('fight')) { if (cvEl) cvEl.style.maxHeight = ''; QH = 0; return; }
+  const vv = window.visualViewport, vh = vv ? vv.height : innerHeight;
+  // with the phone keyboard up there is little room: drop the header and the hints, keep the arena and the answer box
+  const tight = vh < 500; if (document.body.classList.contains('tight') !== tight) { document.body.classList.toggle('tight', tight); QH = 0; }
+  const top = document.querySelector('.top').getBoundingClientRect().height;
+  QH = Math.max(QH, document.getElementById('qbox').offsetHeight);
+  const avail = Math.floor(vh - (tight ? 0 : top) - QH - (tight ? 20 : innerWidth <= 760 ? 34 : 48));
+  cvEl.style.maxHeight = Math.max(110, avail) + 'px';
+  if (scrollY) scrollTo(0, 0);
+}
+addEventListener('resize', () => { QH = 0; fitFight(); });
+new MutationObserver(() => fitFight()).observe(document.getElementById('qbox'), { childList: true });
+if (window.visualViewport) visualViewport.addEventListener('resize', fitFight);
 function portraitCanvas(i, w = 160, h = 150, pose = 'idle') { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); drawFighter(c, FIGHTERS[i], w / 2 - 6, h - 10, 1, pose, 0, 0, h / 280); return cv; }
 function drawHome() {
   const fs = $('#fsel'); fs.innerHTML = '';
@@ -326,7 +382,7 @@ const cv = $('#cv'), ctx = cv.getContext('2d');
 let G = null, BG = null, last = 0, TIME = 0;
 const AUTH = () => !G || G.mode !== 'online' || (NET && NET.role === 'host');
 const LOCAL = i => G.mode === 'turn' || i === G.me;     // players controlled on this device
-function newBag() { return shuffle(selTopics().flatMap(L => POOLS[L].map(x => x.id))); }
+function newBag() { return shuffle(selTopics().flatMap(L => POOLS[L].filter(x => x.t === 'gap').map(x => x.id))); }
 function pickQ(quick) {
   if (quick) { const ids = selTopics().flatMap(L => POOLS[L].filter(x => x.t !== 'gap').map(x => x.id)); return ids[rnd(ids.length)]; }
   if (!G.bag.length) G.bag = newBag(); return G.bag.pop();
@@ -352,7 +408,7 @@ function nextQ(delay = .9) {
   later(delay, () => {
     if (G.phase !== 'fight') return;
     const forWho = G.mode === 'turn' ? [G.turn] : [0, 1];
-    emit({ e: 'q', id: pickQ(), for: forWho, tl: G.mode === 'turn' ? 14 : 16 });
+    emit({ e: 'q', id: pickQ(), for: forWho, tl: G.mode === 'turn' ? 16 : 18 });
   });
 }
 function handleInput(i, inp) {
@@ -364,9 +420,12 @@ function handleInput(i, inp) {
     const q = ITEM[inp.id];
     if (inp.ok) {
       G.qWon = true;
-      const kick = q.t === 'gap', fast = inp.ms < 3000 ? 3 : inp.ms < 6000 ? 1 : 0;
-      const dmg = (kick ? 11 : 7) + fast + (q.tier === 3 ? 3 : 0);
-      emit({ e: 'hit', a: i, kind: kick ? 'kick' : 'punch', dmg, fast });
+      // typing speed: allow ~0.12 s per letter of the answer, then the quicker the stronger
+      const len = q.a ? String(q.a[0]).length : 8, eff = inp.ms - 120 * len;
+      const fast = eff < 2500 ? 3 : eff < 5000 ? 2 : eff < 8000 ? 1 : 0;
+      P.combo = (P.combo || 0) + 1;
+      const dmg = 6 + fast * 2 + (q.tier === 3 ? 3 : 0) + Math.min(4, P.combo - 1);
+      emit({ e: 'hit', a: i, kind: fast >= 2 ? 'kick' : 'punch', dmg, fast, combo: P.combo, sec: Math.round(inp.ms / 100) / 10 });
       if (G.mode === 'turn') G.turn = 1 - G.turn;
       checkKo() || nextQ(.9);
     } else {
@@ -434,12 +493,14 @@ function applyEv(v) {
     case 'hit': {
       const A = G.p[v.a], D = G.p[1 - v.a];
       D.hp = Math.max(0, D.hp - v.dmg); A.meter = Math.min(100, A.meter + 20); D.meter = Math.min(100, D.meter + 8);
-      if (LOCAL(v.a)) { A.right++; A.asked++; }
+      if (LOCAL(v.a)) { A.right++; A.asked++; if (v.sec) (A.times = A.times || []).push(v.sec); G.lastHit = v; }
+      if (v.combo) A.combo = v.combo;
       if (G.mode !== 'turn' && v.a !== G.me && G.q && !G.done[G.me]) { document.querySelectorAll('.opt,#ans,#chk').forEach(x => x.disabled = true); const fb = $('#fb'); if (fb) { fb.className = 'fb no'; fb.textContent = 'Đối thủ nhanh hơn! Đáp án: ' + rightText(ITEM[G.q]); } }
       A.pose = v.kind; A.poseT = 0; A.x = A.bx + A.dir * 120;
       later(.18, () => { if (D.pose !== 'ko') { D.pose = 'hurt'; D.poseT = 0; } D.flash = 1; D.x = D.bx + A.dir * 30; impact(D, v.dmg, v.kind === 'kick' ? ['BAM!', 'WHAM!'][rnd(2)] : ['POW!', 'BOP!', 'SMACK!'][rnd(3)]); });
       later(.6, () => { A.x = A.bx; D.x = D.bx; if (A.pose === v.kind) A.pose = 'idle'; if (D.pose === 'hurt') D.pose = 'idle'; });
-      if (v.fast === 3) pop('NHANH!', A.bx, 120, 34, '#85CED1', .9);
+      if (v.fast === 3) pop('SIÊU TỐC!', A.bx, 120, 38, '#85CED1', .9); else if (v.fast === 2) pop('NHANH!', A.bx, 120, 34, '#85CED1', .9);
+      if (v.combo >= 3) pop('COMBO x' + v.combo, A.bx, 168, 30, '#FFD23F', 1);
       onAnswered(v.a, true); break; }
     case 'miss': {
       const A = G.p[v.a]; A.stun = G.mode === 'turn' ? 0 : 1.6; A.pose = 'dizzy'; A.poseT = 0; A.combo = 0;
@@ -490,7 +551,7 @@ function pop(text, x, y, size, col, dur, burst) { if (G) G.pops.push({ text, x, 
 /* ===== CPU ===== */
 function cpuAnswer() {
   if (!G.qFor.includes(1)) return;
-  const L = G.level, q = ITEM[G.q], d = L.t[0] + Math.random() * (L.t[1] - L.t[0]) + (q.t === 'gap' ? 1.5 : 0), id = G.q;
+  const L = G.level, q = ITEM[G.q], chars = q.a ? String(q.a[0]).length : 10, d = L.t[0] + Math.random() * (L.t[1] - L.t[0]) + chars / (L.wpm * 5 / 60) * .5, id = G.q;
   later(d, () => { if (G.q !== id || G.phase !== 'fight' || G.p[1].stun > 0) return; handleInput(1, { t: 'ans', id, ok: Math.random() < L.acc, ms: d * 1000 }); });
 }
 function cpuWatch() {
@@ -514,26 +575,26 @@ function panel(kind, extra) {
   const box = $('#qbox'); if (!G) return;
   const sup = (G.mode === 'turn' ? G.p[G.turn] : G.p[G.me]).meter >= 100 && G.phase === 'fight';
   const supBtn = (G.mode !== 'turn' || true) && sup ? `<button class="btn superbtn" id="supBtn">TUYỆT CHIÊU (↑)</button>` : '';
-  if (kind === 'wait') { box.innerHTML = `<div class="center big" style="padding:40px 0">${esc(extra || 'Chuẩn bị...')}</div>`; return; }
+  if (kind === 'wait') { box.innerHTML = `<div class="center big qwait">${esc(extra || 'Chuẩn bị...')}</div>`; fitFight(); return; }
   if (kind === 'q') {
     const q = ITEM[G.q]; const i = actor();
-    if (!G.qFor.includes(i)) { box.innerHTML = `<div class="center big" style="padding:40px 0">Lượt của ${esc(G.p[G.turn].name)}</div>`; return; }
-    if (G.p[i].stun > 0) { box.innerHTML = `<div class="center big" style="padding:40px 0">Choáng! Chờ câu tiếp theo...</div>`; return; }
-    const head = `<div class="qhead"><span class="who">${G.mode === 'turn' ? 'Lượt của ' + esc(G.p[i].name) : 'Câu hỏi'} <span class="tag ${q.t === 'gap' ? 'kick' : ''}">${q.t === 'gap' ? 'Đá: gõ đáp án' : 'Đấm: chọn nhanh'}</span> ${q.tier === 3 ? '<span class="tag hard">Câu khó +3</span>' : ''}</span>${supBtn}</div>`;
+    if (!G.qFor.includes(i)) { box.innerHTML = `<div class="center big qwait">Lượt của ${esc(G.p[G.turn].name)}</div>`; return; }
+    if (G.p[i].stun > 0) { box.innerHTML = `<div class="center big qwait">Choáng! Chờ câu tiếp theo...</div>`; return; }
+    const head = `<div class="qhead"><span class="who">${G.mode === 'turn' ? 'Lượt của ' + esc(G.p[i].name) : 'Gõ đáp án'} <span class="tag kick">${G.p[i].combo >= 2 ? 'Combo x' + G.p[i].combo : 'Gõ nhanh, đòn mạnh'}</span> ${q.tier === 3 ? '<span class="tag hard">Câu khó +3</span>' : ''}</span>${supBtn}</div>`;
     let body;
-    if (q.t === 'gap') { const parts = esc(q.q).split('___'); body = `<div class="qtext">${parts[0]}<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">${parts[1] || ''}</div><button class="btn blue" id="chk">Ra đòn (Enter)</button>`; }
+    if (q.t === 'gap') { const parts = esc(q.q).split('___'); body = `<div class="qtext">${parts[0]}<input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Gõ đáp án">${parts[1] || ''}</div><button class="btn blue" id="chk">Ra đòn (Enter)</button>`; }
     else { const opts = q.t === 'tf' ? ['Đúng', 'Sai'] : shuffle([q.c, ...q.w]); G.opts = opts;
       body = `<div class="qtext">${esc(q.q)}</div><div class="opts ${opts.length === 2 ? 'two' : ''}">${opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${k + 1}</span>${esc(o)}</button>`).join('')}</div>`; }
     box.innerHTML = head + `<div class="qins">${esc(q.ins)}</div>` + body + `<div class="tbar"><i id="qbar"></i></div><div class="fb" id="fb"></div>`;
     const go = () => { const v = $('#ans').value; if (!v.trim()) return; G.lastGiven = v; answerQ(i, isRight(v, q.a)); };
-    if (q.t === 'gap') { $('#chk').onclick = go; $('#ans').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => $('#ans') && $('#ans').focus(), 30); }
+    if (q.t === 'gap') { $('#chk').onclick = go; $('#ans').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => { const a = $('#ans'); if (a) { a.focus({ preventScroll: true }); fitFight(); } }, 30); }
     else document.querySelectorAll('.opt').forEach(b => b.onclick = () => chooseOpt(i, +b.dataset.k));
     bindSup(i); return;
   }
   if (kind === 'ans') {
     const fb = $('#fb'); if (!fb) return;
     document.querySelectorAll('.opt,#ans,#chk').forEach(x => x.disabled = true);
-    fb.className = 'fb ' + (extra.ok ? 'ok' : 'no'); fb.textContent = extra.ok ? 'Chính xác! Ra đòn!' : 'Sai rồi. Đáp án: ' + rightText(extra.q);
+    fb.className = 'fb ' + (extra.ok ? 'ok' : 'no'); const lh = G.lastHit; fb.textContent = extra.ok ? 'Chính xác!' + (lh && lh.sec ? ' ' + String(lh.sec).replace('.', ',') + ' giây, −' + lh.dmg + ' máu đối thủ' : ' Ra đòn!') : 'Sai rồi. Đáp án: ' + rightText(extra.q);
     if (G.opts) document.querySelectorAll('.opt').forEach(b => { const o = G.opts[+b.dataset.k]; const q = extra.q; const right = q.t === 'tf' ? (o === 'Đúng') === !!q.ok : o === q.c; if (right) b.classList.add('right'); });
     return;
   }
@@ -568,7 +629,7 @@ function superType(a, s, after) {
     <div class="typing" id="tgt"></div><input class="tin wide" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><div class="tbar"><i id="sbar"></i></div><div class="hint" style="margin-top:6px">Mỗi từ gõ đúng là một đòn. Gõ đúng cả câu được thêm đòn kết.</div>`;
   const tgt = $('#tgt'), inp = $('#tin');
   const paint = () => { const v = inp.value; let h = ''; for (let i = 0; i < s.length; i++) { const ch = esc(s[i]); h += i < v.length ? `<span class="${v[i] === s[i] ? 'g' : 'r'}">${ch}</span>` : i === v.length ? `<span class="c">${ch}</span>` : ch; } tgt.innerHTML = h; };
-  paint(); setTimeout(() => inp.focus(), 30);
+  paint(); setTimeout(() => inp.focus({ preventScroll: true }), 30);
   let sent = false;
   const finish = () => {
     if (sent) return; sent = true; inp.disabled = true;
@@ -684,7 +745,7 @@ function showResult(w) {
   const players = g.mode === 'turn' ? g.p : [g.p[me]];
   const rows = players.flatMap(p => p.wrong.map(x => `<tr>${g.mode === 'turn' ? `<td>${esc(p.name)}</td>` : ''}<td>${esc(x.q)}</td><td>${esc(x.given)}</td><td><b>${esc(x.right)}</b></td></tr>`)).join('');
   $('#endBox').innerHTML = `<h2 class="comic">${esc(title)}</h2>
-    <div class="stats">${players.map(p => `<div class="stat"><b>${p.right}/${p.asked}</b>${esc(p.name)}: câu đúng</div>`).join('')}<div class="stat"><b>${g.wins[0]} : ${g.wins[1]}</b>hiệp thắng</div></div>
+    <div class="stats">${players.map(p => `<div class="stat"><b>${p.right}/${p.asked}</b>${esc(p.name)}: câu đúng</div>` + (p.times && p.times.length ? `<div class="stat"><b>${(p.times.reduce((a, b) => a + b, 0) / p.times.length).toFixed(1).replace('.', ',')}s</b>${esc(p.name)}: thời gian gõ trung bình</div>` : '')).join('')}<div class="stat"><b>${g.wins[0]} : ${g.wins[1]}</b>hiệp thắng</div></div>
     <h3 style="text-align:left">Các câu cần ôn lại</h3>${rows ? `<table><tr>${g.mode === 'turn' ? '<th>Người chơi</th>' : ''}<th>Câu hỏi</th><th>Đã trả lời</th><th>Đáp án đúng</th></tr>${rows}</table>` : '<p class="hint" style="text-align:left">Không sai câu nào. Tuyệt vời!</p>'}
     <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="again">Đấu lại</button><button class="btn white" id="toHome">Màn hình đầu</button></div>`;
   const cup = g.cup, mode = g.mode; quitFight(); show('#sEnd');
