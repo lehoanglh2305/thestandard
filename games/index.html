@@ -58,6 +58,7 @@ p{margin:0}
 
 .games{display:grid;gap:22px}
 @media (min-width:820px){.games{grid-template-columns:1fr 1fr;gap:28px}}
+@media (min-width:1100px){.games{grid-template-columns:repeat(3,1fr)}}
 .game{position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--paper);border:1px solid var(--sand);box-shadow:var(--shadow);text-decoration:none;color:var(--cocoa);transition:transform .45s var(--easeSpring),box-shadow .3s var(--easeOut)}
 .game:hover{transform:translateY(-4px);box-shadow:0 2px 0 rgb(75 42 34 / .10),0 22px 34px -16px rgb(75 42 34 / .38)}
 .art{position:relative;height:190px;display:grid;place-items:center;overflow:hidden}
@@ -66,12 +67,14 @@ p{margin:0}
 .art::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgb(255 255 255 / .16) 0 10deg,transparent 10deg 20deg)}
 .tower .art{background:#ffd23a}
 .arena .art{background:#6e2438}
+.rain .art{background:#13284d}
 .body{display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px;flex:1}
 @media (min-width:720px){.body{padding:28px 30px 30px}}
 .body .stamp{align-self:flex-start;color:var(--mocha)}
 .game h2{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,4.4vw,44px);line-height:.98;text-transform:uppercase}
 .tower h2{color:var(--grammarInk)}
 .arena h2{color:var(--review)}
+.rain h2{color:#13284d}
 .game p{font-size:17px}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
 .modes li{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:var(--cream);border:1px solid var(--sand);font:600 14px/1.2 var(--font-sans);color:var(--cocoa)}
@@ -94,7 +97,7 @@ p{margin:0}
 :root[data-theme="dark"] .lid{background:#16264a;border:1px solid #2b3f6b}
 :root[data-theme="dark"] .lid h1{color:#e8bfae}
 :root[data-theme="dark"] .game,:root[data-theme="dark"] .how{background:#16264a;border-color:#2b3f6b;color:#f4e6cf;box-shadow:none}
-:root[data-theme="dark"] .tower h2,:root[data-theme="dark"] .arena h2,:root[data-theme="dark"] .how h2{color:#e8bfae}
+:root[data-theme="dark"] .tower h2,:root[data-theme="dark"] .arena h2,:root[data-theme="dark"] .rain h2,:root[data-theme="dark"] .how h2{color:#e8bfae}
 :root[data-theme="dark"] .modes li{background:#0f1c33;border-color:#2b3f6b;color:#f4e6cf}
 :root[data-theme="dark"] .play{background:#d9a08f;color:#0f1c33}
 :root[data-theme="dark"] .game:hover .play{background:#e8bfae}
@@ -104,7 +107,7 @@ p{margin:0}
   :root:not([data-theme="light"]) .lid{background:#16264a;border:1px solid #2b3f6b}
   :root:not([data-theme="light"]) .lid h1{color:#e8bfae}
   :root:not([data-theme="light"]) .game,:root:not([data-theme="light"]) .how{background:#16264a;border-color:#2b3f6b;color:#f4e6cf;box-shadow:none}
-  :root:not([data-theme="light"]) .tower h2,:root:not([data-theme="light"]) .arena h2,:root:not([data-theme="light"]) .how h2{color:#e8bfae}
+  :root:not([data-theme="light"]) .tower h2,:root:not([data-theme="light"]) .arena h2,:root:not([data-theme="light"]) .rain h2,:root:not([data-theme="light"]) .how h2{color:#e8bfae}
   :root:not([data-theme="light"]) .modes li{background:#0f1c33;border-color:#2b3f6b;color:#f4e6cf}
   :root:not([data-theme="light"]) .play{background:#d9a08f;color:#0f1c33}
   :root:not([data-theme="light"]) .steps li::before{background:#d9a08f;color:#0f1c33}
@@ -134,7 +137,7 @@ p{margin:0}
   <section class="lid">
     <span class="stamp">Tự học · Trò chơi</span>
     <h1 data-fx="reveal">Học ngữ pháp bằng trò chơi</h1>
-    <p>Hai trò chơi đối kháng để ôn ngữ pháp tiếng Anh. Chơi một mình với máy, đấu online với bạn, hoặc cả lớp cùng chơi.</p>
+    <p>Hai trò chơi đối kháng để ôn ngữ pháp tiếng Anh và một trò luyện gõ phím. Chơi một mình với máy, đấu online với bạn, hoặc cả lớp cùng chơi.</p>
   </section>
 
   <div class="games">
@@ -160,6 +163,18 @@ p{margin:0}
         <p>Đấm bằng ngữ pháp, tung tuyệt chiêu bằng gõ nhanh.</p>
         <ul class="modes"><li>Đấu với máy</li><li>Online 1 vs 1</li><li>Giải đấu cả lớp</li></ul>
         <span class="play">Chơi Võ Đài<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </a>
+    <a class="game rain" href="mua-chu.html">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><g font-family="Barlow,Arial,sans-serif" font-weight="600" font-size="15"><rect x="14" y="14" width="52" height="24" rx="12" fill="#fff"/><text x="40" y="31" text-anchor="middle" fill="#13284d">focus</text><rect x="52" y="48" width="58" height="24" rx="12" fill="#ffd23a" stroke="#fff" stroke-width="3"/><text x="81" y="65" text-anchor="middle" fill="#13284d"><tspan fill="#1f7a4d">ach</tspan>ieve</text><rect x="10" y="82" width="46" height="24" rx="12" fill="#fff"/><text x="33" y="99" text-anchor="middle" fill="#13284d">study</text></g><path d="M94 18v16M98 88v14M70 92v8" stroke="#85CED1" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="body">
+        <span class="stamp">Luyện gõ phím</span>
+        <h2>Mưa Chữ</h2>
+        <p>Từ vựng tiếng Anh rơi xuống, gõ đúng để phá trước khi chạm đất. Đo tốc độ gõ và chỉ ra phím hay gõ sai.</p>
+        <ul class="modes"><li>Chơi một mình</li><li>Đo WPM</li><li>Phím hay sai</li></ul>
+        <span class="play">Chơi Mưa Chữ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
     </a>
   </div>
