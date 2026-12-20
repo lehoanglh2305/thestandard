@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Words Fall · Luyện gõ phím · The Standard</title>
-<meta name="description" content="Words Fall: trò chơi luyện gõ phím tiếng Anh. Từ vựng và câu theo 12 thì tiếng Anh rơi xuống, gõ đúng để phá trước khi chạm đáy. Đo tốc độ gõ (WPM), độ chính xác và chỉ ra phím hay gõ sai.">
+<meta name="description" content="Words Fall: trò chơi luyện gõ phím tiếng Anh. Từ vựng, câu theo 12 thì và câu luyện giới từ rơi xuống, gõ đúng để phá trước khi chạm đáy. Đo tốc độ gõ (WPM), độ chính xác và chỉ ra phím hay gõ sai.">
 <link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/mua-chu.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -146,6 +146,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
           <h3 style="margin-top:14px">Loại câu <span class="hint" id="typeSum"></span></h3>
           <div class="chips" id="typeC"></div>
         </div>
+        <div class="sec" id="prepSec">
+          <h3>Nhóm giới từ <span class="hint" id="prepSum"></span></h3>
+          <div class="chips" id="prepC"></div>
+          <h3 style="margin-top:14px">Trình độ <span class="hint" id="plvSum"></span></h3>
+          <div class="chips" id="plvC"></div>
+        </div>
         <div class="sec">
           <h3>Bắt đầu từ</h3>
           <div class="chips" id="startLv" role="radiogroup" aria-label="Bắt đầu từ cấp"></div>
@@ -164,11 +170,11 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
         <div class="sec">
           <h3>Cách chơi</h3>
           <ul class="rules">
-            <li><b>Chế độ 12 thì:</b> câu rơi xuống kèm tên thì và loại câu. Chọn thì và loại câu muốn luyện ở cột bên trái.</li>
+            <li><b>Chế độ 12 thì và Giới từ:</b> câu rơi xuống kèm nhãn cho biết thì, loại câu hoặc nhóm giới từ. Chọn nội dung muốn luyện ở cột bên trái.</li>
             <li>Gõ chữ cái đầu để chọn một từ, từ đó sáng màu vàng. Gõ hết từ là phá được nó.</li>
             <li>Gõ sai một phím sẽ không được nhận, ô gõ rung đỏ. Độ chính xác giảm.</li>
             <li>Mỗi từ chạm đáy mất một tim. Hết 5 tim là hết lượt.</li>
-            <li>Phá 12 từ (hoặc 6 câu ở chế độ 12 thì) thì lên cấp. Ở chế độ từ vựng, từ cấp 6 có thêm câu ngắn.</li>
+            <li>Phá 12 từ (hoặc 6 câu ở chế độ 12 thì và Giới từ) thì lên cấp. Ở chế độ từ vựng, từ cấp 6 có thêm câu ngắn.</li>
             <li>Không phân biệt chữ hoa, chữ thường.</li>
           </ul>
         </div>
@@ -198,13 +204,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 <script src="mua-chu-data.js?v=20261220a"></script>
 <script src="mua-chu-tenses.js?v=20261220a"></script>
+<script src="mua-chu-preps.js?v=20261220b"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DATA = window.MUA_CHU || { w: ['cat', 'dog', 'sun', 'book', 'tree'], s: ['I like to read books.'] };
 const KEY = 'thestandard_muachu_v1';
-const load = () => { try { return Object.assign({ best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {}, mode: 'w', tenses: [], types: [], bestT: 0, bestWpmT: 0 }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {} }; } };
+const load = () => { try { return Object.assign({ best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {}, mode: 'w', tenses: [], types: [], bestT: 0, bestWpmT: 0, preps: [], plvs: [], bestP: 0, bestWpmP: 0 }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {} }; } };
 const S = load();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -219,6 +226,13 @@ const norm = s => s.toLowerCase().replace(/[’‘]/g, "'");
 const TENSES = window.MUA_CHU_TENSES || [];
 const TYPES = [['k', 'Khẳng định'], ['p', 'Phủ định'], ['n', 'Nghi vấn'], ['w', 'Câu hỏi Wh-'], ['g', 'Câu ghép, phức'], ['b', 'Bị động']];
 const TYPE_VI = Object.fromEntries(TYPES);
+const PREPS = window.MUA_CHU_PREPS || { groups: [], s: [] };
+const PLV = [[1, 'A1–A2'], [2, 'B1'], [3, 'B2']], PLV_VI = Object.fromEntries(PLV), PGRP = Object.fromEntries(PREPS.groups.map(g => [g.id, g.vi]));
+function prepPool() {
+  const gs = S.preps.filter(g => PGRP[g]), ls = S.plvs.filter(l => PLV_VI[l]);
+  return PREPS.s.filter(([g, l]) => (!gs.length || gs.includes(g)) && (!ls.length || ls.includes(l))).map(([g, l, t]) => ({ t, lb: PGRP[g] + ' · ' + PLV_VI[l] }));
+}
+const curMode = () => S.mode === 't' && TENSES.length ? 't' : S.mode === 'p' && PREPS.s.length ? 'p' : 'w';
 function tensePool() {
   const ts = S.tenses.filter(id => TENSES.some(t => t.id === id)), ty = S.types.filter(k => TYPE_VI[k]);
   const out = [];
@@ -243,8 +257,17 @@ function weakList(keys, n = 8, minT = 4) {
 }
 function keysHtml(list) { return list.length ? list.map(x => `<span class="key bad" title="Sai ${x.m} trên ${x.t} lần">${esc(x.k === ' ' ? '␣' : x.k)}<small>${Math.round(x.r * 100)}%</small></span>`).join('') : '<p class="hint">Chưa có dữ liệu. Chơi vài lượt để xem phím nào bạn hay gõ sai.</p>'; }
 function drawHome() {
-  const tm = S.mode === 't' && TENSES.length;
-  $('#modeC').innerHTML = [['w', 'Từ vựng', 'từ rơi'], ['t', '12 thì', 'câu theo thì']].map(([k, n, d]) => `<button class="chip ${(tm ? 't' : 'w') === k ? 'sel' : ''}" role="radio" aria-checked="${(tm ? 't' : 'w') === k}" data-m="${k}">${n}<small>${d}</small></button>`).join('');
+  const md = curMode(), tm = md === 't', pm = md === 'p';
+  $('#modeC').innerHTML = [['w', 'Từ vựng', 'từ rơi'], ['t', '12 thì', 'câu theo thì'], ['p', 'Giới từ', 'câu có giới từ']].map(([k, n, d]) => `<button class="chip ${md === k ? 'sel' : ''}" role="radio" aria-checked="${md === k}" data-m="${k}">${n}<small>${d}</small></button>`).join('');
+  $('#prepSec').hidden = !pm;
+  const pg = new Set(S.preps), pl = new Set(S.plvs);
+  $('#prepC').innerHTML = `<button class="chip all ${pg.size ? '' : 'sel'}" data-all="1">Cả 4 nhóm</button>` + PREPS.groups.map(g => `<button class="chip ${pg.has(g.id) ? 'sel' : ''}" data-g="${g.id}">${esc(g.vi)}</button>`).join('');
+  document.querySelectorAll('#prepC .chip').forEach(b => b.onclick = () => { if (b.dataset.all) S.preps = []; else { const v = b.dataset.g; S.preps = pg.has(v) ? [...pg].filter(x => x !== v) : [...pg, v]; if (S.preps.length === PREPS.groups.length) S.preps = []; } save(); drawHome(); });
+  $('#plvC').innerHTML = `<button class="chip all ${pl.size ? '' : 'sel'}" data-all="1">Mọi trình độ</button>` + PLV.map(([k, n]) => `<button class="chip ${pl.has(k) ? 'sel' : ''}" data-l="${k}">${n}</button>`).join('');
+  document.querySelectorAll('#plvC .chip').forEach(b => b.onclick = () => { if (b.dataset.all) S.plvs = []; else { const v = +b.dataset.l; S.plvs = pl.has(v) ? [...pl].filter(x => x !== v) : [...pl, v]; if (S.plvs.length === PLV.length) S.plvs = []; } save(); drawHome(); });
+  const np = prepPool().length;
+  $('#prepSum').textContent = pg.size ? '(' + pg.size + ' nhóm đã chọn)' : '';
+  $('#plvSum').textContent = '(' + np + ' câu)';
   document.querySelectorAll('#modeC .chip').forEach(b => b.onclick = () => { S.mode = b.dataset.m; save(); drawHome(); });
   $('#tenseSec').hidden = !tm;
   const ts = new Set(S.tenses), ty = new Set(S.types);
@@ -255,11 +278,12 @@ function drawHome() {
   const n = tensePool().length;
   $('#tenseSum').textContent = ts.size ? '(' + ts.size + ' thì đã chọn)' : '';
   $('#typeSum').textContent = '(' + n + ' câu)';
-  $('#goBtn').disabled = tm && !n; $('#goBtn').textContent = tm && !n ? 'Không có câu nào phù hợp' : 'Bắt đầu chơi';
+  const empty = (tm && !n) || (pm && !np);
+  $('#goBtn').disabled = empty; $('#goBtn').textContent = empty ? 'Không có câu nào phù hợp' : 'Bắt đầu chơi';
   $('#startLv').innerHTML = STARTS.map(x => `<button class="chip ${S.start === x.lv ? 'sel' : ''}" role="radio" aria-checked="${S.start === x.lv}" data-lv="${x.lv}">${x.n}<small>${x.d}</small></button>`).join('');
   document.querySelectorAll('#startLv .chip').forEach(b => b.onclick = () => { S.start = +b.dataset.lv; save(); drawHome(); });
   $('#weakT').checked = !!S.weak; $('#weakT').onchange = e => { S.weak = e.target.checked; save(); };
-  $('#bestBox').innerHTML = tm ? `<div class="stat"><b>${S.bestT}</b><span>điểm cao nhất, 12 thì</span></div><div class="stat"><b>${S.bestWpmT}</b><span>WPM cao nhất, 12 thì</span></div><div class="stat"><b>${S.bestLv}</b><span>cấp cao nhất</span></div>` : `<div class="stat"><b>${S.best}</b><span>điểm cao nhất</span></div><div class="stat"><b>${S.bestWpm}</b><span>WPM cao nhất</span></div><div class="stat"><b>${S.bestLv}</b><span>cấp cao nhất</span></div>`;
+  $('#bestBox').innerHTML = tm || pm ? `<div class="stat"><b>${tm ? S.bestT : S.bestP}</b><span>điểm cao nhất, ${tm ? '12 thì' : 'giới từ'}</span></div><div class="stat"><b>${tm ? S.bestWpmT : S.bestWpmP}</b><span>WPM cao nhất, ${tm ? '12 thì' : 'giới từ'}</span></div><div class="stat"><b>${S.bestLv}</b><span>cấp cao nhất</span></div>` : `<div class="stat"><b>${S.best}</b><span>điểm cao nhất</span></div><div class="stat"><b>${S.bestWpm}</b><span>WPM cao nhất</span></div><div class="stat"><b>${S.bestLv}</b><span>cấp cao nhất</span></div>`;
   $('#weakBox').innerHTML = keysHtml(weakList(S.keys));
   const hero = $('#hero'); hero.querySelectorAll('.drop').forEach(d => d.remove());
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ['hello', 'grammar', 'reliable', 'study', 'achieve', 'focus'].forEach((t, i) => { const d = document.createElement('span'); d.className = 'drop'; d.textContent = t; d.style.left = (60 + (i % 3) * 13) + '%'; d.style.animationDelay = (-i * 1.2) + 's'; d.setAttribute('aria-hidden', 'true'); hero.appendChild(d); });
@@ -283,14 +307,14 @@ if (window.ResizeObserver) { const ro = new ResizeObserver(() => fit()); ro.obse
 /* ----- game ----- */
 let G = null;
 function levelCfg(lv) {
-  if (G && G.mode === 't') return { fallS: Math.max(9, 22 - (lv - 1) * 1.4), gap: Math.max(2.6, 6.5 - (lv - 1) * .4), sentP: 1 };
+  if (G && G.mode !== 'w') return { fallS: Math.max(9, 22 - (lv - 1) * 1.4), gap: Math.max(2.6, 6.5 - (lv - 1) * .4), sentP: 1 };
   const fallS = Math.max(4.2, 11 - (lv - 1) * .75);          // seconds for a word to cross the field
   const gap = Math.max(.75, 2.3 - (lv - 1) * .17);            // seconds between new words
   return { fallS, gap, sentP: lv >= 6 ? Math.min(.4, .15 + (lv - 6) * .05) : 0 };
 }
 function pickText() {
   const lv = G.lv, cfg = levelCfg(lv);
-  if (G.mode === 't') {
+  if (G.mode !== 'w') {
     if (!G.bag.length) G.bag = G.pool.slice().sort(() => Math.random() - .5);
     let i = G.bag.findIndex(x => !G.words.some(w => w.n[0] === norm(x.t)[0])); if (i < 0) i = 0;
     const x = G.bag.splice(i, 1)[0]; return { t: x.t, s: true, lb: x.lb };
@@ -313,8 +337,8 @@ function spawn() {
 }
 function start(lv) {
   stop();
-  const mode = S.mode === 't' && TENSES.length ? 't' : 'w';
-  G = { mode, pool: mode === 't' ? tensePool() : [], bag: [], dropped: [], lv: lv || S.start, startLv: lv || S.start, score: 0, lives: 5, killed: 0, lvKills: 0, combo: 0, bestCombo: 0, words: [], tgt: null, t: 0, next: .4, active: 0, typeT: 0, lastKey: 0, ok: 0, bad: 0, chars: 0, keys: {}, weak: S.weak, weakKeys: weakList(S.keys, 5).map(x => x.k), paused: false, over: false, last: performance.now() };
+  const mode = curMode();
+  G = { mode, pool: mode === 't' ? tensePool() : mode === 'p' ? prepPool() : [], bag: [], dropped: [], lv: lv || S.start, startLv: lv || S.start, score: 0, lives: 5, killed: 0, lvKills: 0, combo: 0, bestCombo: 0, words: [], tgt: null, t: 0, next: .4, active: 0, typeT: 0, lastKey: 0, ok: 0, bad: 0, chars: 0, keys: {}, weak: S.weak, weakKeys: weakList(S.keys, 5).map(x => x.k), paused: false, over: false, last: performance.now() };
   $('#field').querySelectorAll('.w,.boom,.spark,.banner').forEach(e => e.remove());
   $('#inp').value = ''; show('#sPlay'); hud(); fit(); banner('CẤP ' + G.lv);
   setTimeout(() => $('#inp').focus({ preventScroll: true }), 30);
@@ -361,7 +385,7 @@ function kill(w) {
   const b = document.createElement('div'); b.className = 'boom'; b.textContent = '+' + pts + (G.combo >= 5 ? ' · x' + G.combo : ''); b.style.left = cx + 'px'; b.style.top = (cy - 10) + 'px'; f.appendChild(b); setTimeout(() => b.remove(), 750);
   for (let i = 0; i < 10; i++) { const s = document.createElement('i'); s.className = 'spark'; const a = Math.random() * 6.28, r = 30 + Math.random() * 40; s.style.cssText = `left:${cx}px;top:${cy}px;background:${['#ffd23a', '#85CED1', '#fff', '#e8bfae'][i % 4]};--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px`; f.appendChild(s); setTimeout(() => s.remove(), 600); }
   w.el.remove();
-  if (G.lvKills >= (G.mode === 't' ? 6 : 12)) { G.lv++; G.lvKills = 0; SFX.up(); banner('CẤP ' + G.lv + '!'); }
+  if (G.lvKills >= (G.mode !== 'w' ? 6 : 12)) { G.lv++; G.lvKills = 0; SFX.up(); banner('CẤP ' + G.lv + '!'); }
 }
 function banner(t) { const f = $('#field'); f.querySelectorAll('.banner').forEach(b => b.remove()); const b = document.createElement('div'); b.className = 'banner'; b.textContent = t; f.appendChild(b); setTimeout(() => b.remove(), 1450); }
 function miss(w) {
@@ -395,7 +419,7 @@ function end() {
   const g = G; g.over = true;
   const W = wpm(), A = acc();
   Object.entries(g.keys).forEach(([k, v]) => { const a = S.keys[k] || (S.keys[k] = { t: 0, m: 0 }); a.t += v.t; a.m += v.m; if (a.t > 400) { a.t = Math.round(a.t / 2); a.m = Math.round(a.m / 2); } });
-  const tm = g.mode === 't', bS = tm ? 'bestT' : 'best', bW = tm ? 'bestWpmT' : 'bestWpm';
+  const tm = g.mode !== 'w', bS = { w: 'best', t: 'bestT', p: 'bestP' }[g.mode], bW = { w: 'bestWpm', t: 'bestWpmT', p: 'bestWpmP' }[g.mode];
   const rec = { score: g.score > S[bS], wpm: W > S[bW] && g.chars >= 25 };
   if (rec.score) S[bS] = g.score; if (rec.wpm) S[bW] = W; S.bestLv = Math.max(S.bestLv, g.lv); save();
   const weakNow = weakList(g.keys, 6, 1);
