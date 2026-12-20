@@ -79,7 +79,7 @@ button{cursor:pointer}
 /* hero */
 .hero{padding:40px 0 28px}
 .crumb{font-size:13px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted)}
-.crumb a{color:inherit}
+.crumb a{color:inherit; display:inline-block; padding:6px 2px; margin:-6px 0}
 .hero h1{font-size:clamp(40px,7vw,64px); margin-top:10px; line-height:1.05}
 .hero h1 small{display:block; font-family:var(--sans); text-transform:none; font-size:.42em; font-weight:600; color:var(--coral-text); letter-spacing:0; margin-top:6px}
 .lede{font-size:19px; color:var(--body-strong); margin-top:14px; max-width:62ch}
@@ -241,6 +241,8 @@ footer{border-top:1px solid var(--hairline-soft); margin-top:48px; padding-top:1
 .ftab.cmp td:first-child{font-weight:400; white-space:normal; color:var(--body-strong)}
 .ftab.cmp td{width:50%}
 .lessonnav{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:24px}
+/* bigger tap area for the logo on phones */
+.mark{min-height:32px}
 </style>
 </head>
 <body>
