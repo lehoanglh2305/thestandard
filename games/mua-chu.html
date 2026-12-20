@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mưa Chữ · Luyện gõ phím · The Standard</title>
+<meta name="description" content="Mưa Chữ: trò chơi luyện gõ phím tiếng Anh. Từ vựng và câu tiếng Anh rơi xuống, gõ đúng để phá trước khi chạm đáy. Đo tốc độ gõ (WPM), độ chính xác và chỉ ra phím hay gõ sai.">
+<link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/mua-chu.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --cocoa:#4b2a22;--cream:#f4e6cf;--paper:#fffaf2;--sand:#d9c3a3;--mocha:#6b4a3e;
+  --navy:#13284d;--navy2:#1f3d70;--cobalt:#1f5bb5;--aqua:#85CED1;--gold:#ffd23a;--rose:#e8bfae;--red:#C6174D;--green:#1f7a4d;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;--sans:Barlow,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--cream);color:var(--cocoa);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;line-height:1.05;letter-spacing:.01em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 16px 16px}
+.top{display:flex;align-items:center;gap:12px;min-height:52px}
+.brand{margin-right:auto;line-height:0}.brand img{height:26px;width:auto}
+.top h1{font-size:30px;color:var(--navy);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+.top{position:relative}
+.ibtn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--sand);background:var(--paper);display:grid;place-items:center;font-size:18px;font-weight:600}
+.ibtn:hover{border-color:var(--mocha)}
+.screen{display:none}.screen.on{display:block}
+.card{background:var(--paper);border:1px solid var(--sand);border-radius:22px;box-shadow:0 2px 0 rgb(75 42 34/.08),0 12px 24px -14px rgb(75 42 34/.3);padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.03em}
+.btn:hover{background:var(--cobalt)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.ghost:hover{background:#fff}
+.hint{color:var(--mocha);font-size:16px}
+/* home */
+.home{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:8px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:22px 22px 26px;min-height:230px}
+.hero h2,.hero p{position:relative;z-index:1}
+.hero h2{font-size:52px;color:var(--gold)}
+.hero p{margin-top:8px;max-width:30em;color:#e9eef8}
+.hero .drop{position:absolute;font-weight:600;font-size:17px;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.25);border-radius:999px;padding:2px 12px;color:#fff;opacity:.45;z-index:0;animation:fall 7s linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(260px)}}
+.sec{margin-top:18px}.sec h3{font-size:22px;color:var(--navy);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--sand);background:#fff;border-radius:999px;padding:6px 16px;font-weight:600;font-size:16px}
+.chip small{color:var(--mocha);font-weight:400;margin-left:4px}
+.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}.chip.sel small{color:#cfd8ea}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px}
+.toggle input{width:20px;height:20px;accent-color:var(--navy)}
+.best{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:32px;color:var(--navy);line-height:1.1}
+.stat span{font-size:14px;color:var(--mocha)}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.key{min-width:44px;height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--sand);background:#fff;display:inline-grid;place-items:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:20px;position:relative}
+.key small{position:absolute;right:4px;bottom:1px;font:600 10px var(--sans);color:var(--red)}
+.key.bad{border-color:var(--red);background:#fdecef}
+.rules{margin:0;padding-left:20px;font-size:16px}.rules li{margin:4px 0}
+.go{width:100%;margin-top:18px;min-height:58px;font-size:26px}
+/* play */
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pill{display:inline-flex;align-items:baseline;gap:6px;background:var(--paper);border:1px solid var(--sand);border-radius:999px;padding:4px 14px;font-size:15px;color:var(--mocha)}
+.pill b{font-family:var(--display);font-size:22px;color:var(--navy)}
+.lives{margin-left:auto;font-size:20px;letter-spacing:2px;color:var(--red)}
+.lives .off{color:#d8c9bd}
+.lab2{display:none}
+#field{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#0d1d3a 0%,var(--navy) 45%,var(--navy2) 100%);height:420px;box-shadow:inset 0 -3px 0 rgb(255 255 255/.06)}
+#field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red);opacity:.85}
+.w{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--sans);font-weight:600;font-size:22px;line-height:1;padding:7px 14px;border-radius:999px;background:#fff;color:var(--navy);box-shadow:0 4px 0 rgb(0 0 0/.25);will-change:transform}
+.w.s{font-size:19px;background:#fff7e0;border-radius:12px;white-space:normal;max-width:calc(100% - 8px);line-height:1.25}
+.w.tgt{background:var(--gold);box-shadow:0 0 0 3px #fff,0 6px 18px rgb(255 210 58/.55)}
+.w .d{color:var(--green);text-decoration:underline;text-decoration-thickness:3px}
+.w.low{animation:warn .5s ease-in-out infinite alternate}
+@keyframes warn{to{box-shadow:0 0 0 3px var(--red),0 4px 0 rgb(0 0 0/.25)}}
+.boom{position:absolute;pointer-events:none;font-family:var(--display);font-weight:800;font-size:24px;color:var(--gold);text-shadow:0 2px 0 rgb(0 0 0/.35);animation:boom .7s ease-out forwards}
+@keyframes boom{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-40px) scale(1.25)}}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:spark .55s ease-out forwards}
+@keyframes spark{to{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:800;font-size:56px;color:var(--gold);text-shadow:0 3px 0 rgb(0 0 0/.4);pointer-events:none;white-space:nowrap;animation:ban 1.4s ease-out forwards}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+.typebar{display:flex;gap:10px;margin-top:10px;align-items:center}
+#inp{flex:1;min-width:0;height:56px;border-radius:14px;border:2px solid var(--navy);background:#fff;font:600 26px var(--sans);padding:0 16px;color:var(--navy)}
+#inp.err{border-color:var(--red);background:#fdecef;animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pausebox{position:absolute;inset:0;background:rgb(13 29 58/.78);display:grid;place-items:center;text-align:center;color:#fff;z-index:5}
+.pausebox h2{font-size:48px;color:var(--gold)}
+/* result */
+.res{max-width:760px;margin:8px auto 0;text-align:center}
+.res h2{font-size:54px;color:var(--navy)}
+.res .best{grid-template-columns:repeat(4,1fr);margin:16px 0}
+.res .keys{justify-content:center}
+.newrec{display:inline-block;margin-top:6px;background:var(--gold);color:var(--navy);border-radius:999px;padding:2px 14px;font-weight:600}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+@media (max-width:860px){.home{grid-template-columns:1fr}.top h1{position:static;transform:none;font-size:26px}.res .best{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .wrap{padding:6px 10px 10px}.brand img{height:20px}.top{min-height:44px;gap:8px}.top h1{font-size:22px}.ibtn{width:38px;height:38px}
+  .hero h2{font-size:40px}.best{grid-template-columns:repeat(3,1fr)}.stat b{font-size:26px}
+  body.play .top h1{display:none}
+  .hud{flex-wrap:nowrap;gap:4px;margin-bottom:6px}.pill{padding:2px 8px;font-size:12px;gap:4px;white-space:nowrap}.pill b{font-size:17px}.lives{font-size:14px;letter-spacing:0;white-space:nowrap}.lab{display:none}.lab2{display:inline}
+  .w{font-size:18px;padding:6px 11px}.w.s{font-size:16px}
+  #inp{height:48px;font-size:22px}.typebar{margin-top:8px}.typebar .btn{min-height:48px;padding:0 14px;font-size:18px}
+  .banner{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){.hero .drop,.w.low,.boom,.spark,.banner{animation:none!important}.boom,.spark{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" title="Về trang trò chơi"><img src="../assets/logo-black.png" alt="The Standard, về trang trò chơi" width="760" height="96"></a>
+    <h1>MƯA CHỮ</h1>
+    <button class="ibtn" id="sndBtn" aria-label="Bật hoặc tắt âm thanh"></button>
+    <button class="ibtn" id="homeBtn" aria-label="Màn hình đầu">⌂</button>
+  </header>
+
+  <section class="screen on" id="sHome">
+    <div class="home">
+      <div class="card">
+        <div class="hero" id="hero">
+          <h2>Gõ trước khi chữ chạm đất!</h2>
+          <p>Từ vựng và câu tiếng Anh rơi xuống. Gõ đúng từng chữ để phá chúng. Càng lên cấp, chữ rơi càng nhanh và càng dài.</p>
+        </div>
+        <div class="sec">
+          <h3>Bắt đầu từ</h3>
+          <div class="chips" id="startLv" role="radiogroup" aria-label="Bắt đầu từ cấp"></div>
+          <label class="toggle"><input type="checkbox" id="weakT"> Ưu tiên từ có phím tôi hay gõ sai</label>
+        </div>
+        <button class="btn go" id="goBtn">Bắt đầu chơi</button>
+        <p class="hint" style="margin-top:8px;text-align:center">Trên máy tính, chỉ cần bắt đầu gõ. Bấm Esc để tạm dừng.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:24px;color:var(--navy);margin-bottom:10px">Kỷ lục của bạn</h3>
+        <div class="best" id="bestBox"></div>
+        <div class="sec">
+          <h3>Phím hay gõ sai</h3>
+          <div class="keys" id="weakBox"></div>
+        </div>
+        <div class="sec">
+          <h3>Cách chơi</h3>
+          <ul class="rules">
+            <li>Gõ chữ cái đầu để chọn một từ, từ đó sáng màu vàng. Gõ hết từ là phá được nó.</li>
+            <li>Gõ sai một phím sẽ không được nhận, ô gõ rung đỏ. Độ chính xác giảm.</li>
+            <li>Mỗi từ chạm đáy mất một tim. Hết 5 tim là hết lượt.</li>
+            <li>Phá 12 từ thì lên cấp. Từ cấp 6 có thêm câu ngắn.</li>
+            <li>Không phân biệt chữ hoa, chữ thường.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="sPlay">
+    <div class="hud">
+      <span class="pill">Điểm <b id="hScore">0</b></span>
+      <span class="pill">Cấp <b id="hLv">1</b></span>
+      <span class="pill">WPM <b id="hWpm">0</b></span>
+      <span class="pill"><span class="lab">Chính xác</span><span class="lab2">Đúng</span> <b id="hAcc">100%</b></span>
+      <span class="lives" id="hLives" aria-label="Số tim còn lại"></span>
+    </div>
+    <div id="field" aria-live="off">
+      <div class="pausebox" id="pauseBox" hidden><div><h2>TẠM DỪNG</h2><p style="margin:6px 0 16px">Bấm Tiếp tục hoặc phím Esc.</p><button class="btn" id="resumeBtn" style="background:var(--gold);color:var(--navy)">Tiếp tục</button></div></div>
+    </div>
+    <div class="typebar">
+      <input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Gõ từ đang rơi">
+      <button class="btn ghost" id="pauseBtn" aria-label="Tạm dừng">II</button>
+    </div>
+  </section>
+
+  <section class="screen" id="sEnd"><div class="card res" id="endBox"></div></section>
+</div>
+
+<script src="mua-chu-data.js?v=20261220a"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DATA = window.MUA_CHU || { w: ['cat', 'dog', 'sun', 'book', 'tree'], s: ['I like to read books.'] };
+const KEY = 'thestandard_muachu_v1';
+const load = () => { try { return Object.assign({ best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {} }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {} }; } };
+const S = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ----- word pools by level ----- */
+const single = DATA.w.filter(x => !x.includes(' ')), phrases = DATA.w.filter(x => x.includes(' '));
+const byLen = (a, z) => single.filter(x => x.length >= a && x.length <= z);
+const POOL = [null, byLen(2, 4), byLen(2, 5), byLen(4, 6), byLen(5, 8), byLen(6, 10).concat(phrases.filter(x => x.length <= 12))];
+const SENT = DATA.s.filter(x => x.length <= 34), SENT2 = DATA.s.filter(x => x.length <= 48);
+const STARTS = [{ lv: 1, n: 'Cấp 1', d: 'từ ngắn' }, { lv: 3, n: 'Cấp 3', d: 'từ vừa' }, { lv: 5, n: 'Cấp 5', d: 'từ dài, cụm từ' }, { lv: 7, n: 'Cấp 7', d: 'có câu' }];
+const norm = s => s.toLowerCase().replace(/[’‘]/g, "'");
+
+/* ----- sound ----- */
+let AC = null;
+function tone(f, d, type = 'sine', vol = .07, when = 0) {
+  if (!S.sound) return;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {}
+}
+const SFX = { key() { tone(1400 + Math.random() * 300, .03, 'square', .015); }, pop(n) { tone(660 + n * 40, .09, 'triangle', .08); tone(990 + n * 40, .12, 'triangle', .06, .05); }, err() { tone(150, .14, 'sawtooth', .05); }, lose() { tone(220, .25, 'sawtooth', .06); }, up() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .16, 'triangle', .07, i * .08)); } };
+function setSnd() { $('#sndBtn').textContent = S.sound ? '♪' : '×'; $('#sndBtn').setAttribute('aria-pressed', S.sound); }
+$('#sndBtn').onclick = () => { S.sound = !S.sound; save(); setSnd(); };
+setSnd();
+
+/* ----- home ----- */
+function weakList(keys, n = 8, minT = 4) {
+  return Object.entries(keys).filter(([k, v]) => v.t >= minT && v.m > 0 && /^[a-z']$/.test(k)).map(([k, v]) => ({ k, m: v.m, t: v.t, r: v.m / v.t })).sort((a, b) => b.r - a.r || b.m - a.m).slice(0, n);
+}
+function keysHtml(list) { return list.length ? list.map(x => `<span class="key bad" title="Sai ${x.m} trên ${x.t} lần">${esc(x.k === ' ' ? '␣' : x.k)}<small>${Math.round(x.r * 100)}%</small></span>`).join('') : '<p class="hint">Chưa có dữ liệu. Chơi vài lượt để xem phím nào bạn hay gõ sai.</p>'; }
+function drawHome() {
+  $('#startLv').innerHTML = STARTS.map(x => `<button class="chip ${S.start === x.lv ? 'sel' : ''}" role="radio" aria-checked="${S.start === x.lv}" data-lv="${x.lv}">${x.n}<small>${x.d}</small></button>`).join('');
+  document.querySelectorAll('#startLv .chip').forEach(b => b.onclick = () => { S.start = +b.dataset.lv; save(); drawHome(); });
+  $('#weakT').checked = !!S.weak; $('#weakT').onchange = e => { S.weak = e.target.checked; save(); };
+  $('#bestBox').innerHTML = `<div class="stat"><b>${S.best}</b><span>điểm cao nhất</span></div><div class="stat"><b>${S.bestWpm}</b><span>WPM cao nhất</span></div><div class="stat"><b>${S.bestLv}</b><span>cấp cao nhất</span></div>`;
+  $('#weakBox').innerHTML = keysHtml(weakList(S.keys));
+  const hero = $('#hero'); hero.querySelectorAll('.drop').forEach(d => d.remove());
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ['hello', 'grammar', 'reliable', 'study', 'achieve', 'focus'].forEach((t, i) => { const d = document.createElement('span'); d.className = 'drop'; d.textContent = t; d.style.left = (60 + (i % 3) * 13) + '%'; d.style.animationDelay = (-i * 1.2) + 's'; d.setAttribute('aria-hidden', 'true'); hero.appendChild(d); });
+}
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); document.body.classList.toggle('play', id === '#sPlay'); scrollTo(0, 0); fit(); }
+$('#goBtn').onclick = () => start();
+$('#homeBtn').onclick = () => { stop(); drawHome(); show('#sHome'); };
+
+/* ----- the field fits the visible screen, keyboard included ----- */
+function fit() {
+  const f = $('#field'); if (!document.body.classList.contains('play')) return;
+  const vv = window.visualViewport, vh = vv ? vv.height : innerHeight;
+  const used = $('.wrap').offsetHeight - f.offsetHeight;
+  f.style.height = Math.max(160, Math.floor(vh - used - 2)) + 'px';
+  if (scrollY) scrollTo(0, 0);
+}
+addEventListener('resize', fit);
+if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => fit()); ro.observe($('.hud')); ro.observe($('.top')); }
+
+/* ----- game ----- */
+let G = null;
+function levelCfg(lv) {
+  const fallS = Math.max(4.2, 11 - (lv - 1) * .75);          // seconds for a word to cross the field
+  const gap = Math.max(.75, 2.3 - (lv - 1) * .17);            // seconds between new words
+  return { fallS, gap, sentP: lv >= 6 ? Math.min(.4, .15 + (lv - 6) * .05) : 0 };
+}
+function pickText() {
+  const lv = G.lv, cfg = levelCfg(lv);
+  if (Math.random() < cfg.sentP) { const pool = lv >= 9 ? SENT2 : SENT; return { t: pool[Math.random() * pool.length | 0], s: true }; }
+  let pool = POOL[Math.min(5, lv)];
+  if (G.weak && G.weakKeys.length && Math.random() < .5) { const ks = G.weakKeys; const w = pool.filter(x => ks.some(k => x.includes(k))); if (w.length > 10) pool = w; }
+  for (let i = 0; i < 8; i++) { const t = pool[Math.random() * pool.length | 0]; const c = norm(t)[0]; if (!G.words.some(w => w.n[0] === c)) return { t, s: false }; }
+  return { t: pool[Math.random() * pool.length | 0], s: false };
+}
+function spawn() {
+  const f = $('#field'), { t, s } = pickText(), el = document.createElement('div');
+  el.className = 'w' + (s ? ' s' : ''); el.textContent = t; f.appendChild(el);
+  const fw = f.clientWidth, ew = Math.min(el.offsetWidth, fw - 8);
+  const x = 4 + Math.random() * Math.max(0, fw - ew - 8);
+  const cfg = levelCfg(G.lv), H = f.clientHeight;
+  const w = { t, n: norm(t), s, el, x, y: -el.offsetHeight, h: el.offsetHeight, v: (H + el.offsetHeight) / (cfg.fallS * (s ? 2.4 : 1) * (t.length > 10 && !s ? 1.25 : 1)), done: 0 };
+  el.style.transform = `translate(${x}px,${w.y}px)`;
+  G.words.push(w);
+}
+function start(lv) {
+  stop();
+  G = { lv: lv || S.start, startLv: lv || S.start, score: 0, lives: 5, killed: 0, lvKills: 0, combo: 0, bestCombo: 0, words: [], tgt: null, t: 0, next: .4, active: 0, typeT: 0, lastKey: 0, ok: 0, bad: 0, chars: 0, keys: {}, weak: S.weak, weakKeys: weakList(S.keys, 5).map(x => x.k), paused: false, over: false, last: performance.now() };
+  $('#field').querySelectorAll('.w,.boom,.spark,.banner').forEach(e => e.remove());
+  $('#inp').value = ''; show('#sPlay'); hud(); fit(); banner('CẤP ' + G.lv);
+  setTimeout(() => $('#inp').focus({ preventScroll: true }), 30);
+  requestAnimationFrame(loop);
+}
+function stop() { if (G) G.over = true; G = null; $('#pauseBox').hidden = true; }
+function setPause(p) { if (!G || G.over) return; G.paused = p; $('#pauseBox').hidden = !p; if (!p) { G.last = performance.now(); $('#inp').focus({ preventScroll: true }); requestAnimationFrame(loop); } }
+$('#pauseBtn').onclick = () => setPause(!G.paused);
+$('#resumeBtn').onclick = () => setPause(false);
+document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.paused) setPause(true); });
+document.addEventListener('keydown', e => {
+  if (!$('#sPlay').classList.contains('on') || !G) return;
+  if (e.key === 'Escape') { e.preventDefault(); setPause(!G.paused); return; }
+  if (!G.paused && document.activeElement !== $('#inp') && e.key.length === 1) $('#inp').focus({ preventScroll: true });
+});
+$('#field').addEventListener('pointerdown', () => { if (G && !G.paused) setTimeout(() => $('#inp').focus({ preventScroll: true }), 0); });
+
+function stat(k, miss) { if (!k) return; const a = G.keys[k] || (G.keys[k] = { t: 0, m: 0 }); a.t++; if (miss) a.m++; }
+let good = '';
+$('#inp').addEventListener('input', () => {
+  const inp = $('#inp'); if (!G || G.paused || G.over) { inp.value = good; return; }
+  const v = norm(inp.value);
+  if (v.length < good.length) { good = v; if (!v) setTgt(null); paintTgt(); return; } // backspace
+  // check each newly typed character against the target (or a word to start)
+  for (let i = good.length; i < v.length; i++) {
+    const want = good + v[i];
+    if (!G.tgt) { const c = G.words.filter(w => w.n.startsWith(want)).sort((a, b) => b.y - a.y)[0]; if (c) setTgt(c); }
+    if (G.tgt && G.tgt.n.startsWith(want)) { stat(G.tgt.n[good.length], false); good = want; G.ok++; G.chars++; const now = performance.now(); G.typeT += G.lastKey && now - G.lastKey < 2000 ? (now - G.lastKey) / 1000 : .3; G.lastKey = now; SFX.key(); }
+    else { const exp = G.tgt ? G.tgt.n[good.length] : (G.words.slice().sort((a, b) => b.y - a.y)[0] || { n: '' }).n[0]; stat(exp, true); G.bad++; G.combo = 0; SFX.err(); flashErr(); break; }
+  }
+  inp.value = good;
+  if (G.tgt && good === G.tgt.n) kill(G.tgt);
+  paintTgt(); hud();
+});
+function flashErr() { const i = $('#inp'); i.classList.remove('err'); void i.offsetWidth; i.classList.add('err'); clearTimeout(i._t); i._t = setTimeout(() => i.classList.remove('err'), 300); }
+function setTgt(w) { if (G.tgt && G.tgt.el) { G.tgt.el.classList.remove('tgt'); G.tgt.el.textContent = G.tgt.t; } G.tgt = w; if (w) w.el.classList.add('tgt'); }
+function paintTgt() { const w = G && G.tgt; if (!w) return; const n = good.length; w.el.innerHTML = `<span class="d">${esc(w.t.slice(0, n))}</span>${esc(w.t.slice(n))}`; }
+function kill(w) {
+  G.words = G.words.filter(x => x !== w); G.tgt = null; good = ''; $('#inp').value = '';
+  G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo); G.killed++; G.lvKills++;
+  const pts = Math.round(w.t.length * 10 * G.lv * (1 + Math.min(G.combo, 20) * .05));
+  G.score += pts; SFX.pop(Math.min(G.combo, 12));
+  const f = $('#field'), cx = w.x + w.el.offsetWidth / 2, cy = w.y + w.h / 2;
+  const b = document.createElement('div'); b.className = 'boom'; b.textContent = '+' + pts + (G.combo >= 5 ? ' · x' + G.combo : ''); b.style.left = cx + 'px'; b.style.top = (cy - 10) + 'px'; f.appendChild(b); setTimeout(() => b.remove(), 750);
+  for (let i = 0; i < 10; i++) { const s = document.createElement('i'); s.className = 'spark'; const a = Math.random() * 6.28, r = 30 + Math.random() * 40; s.style.cssText = `left:${cx}px;top:${cy}px;background:${['#ffd23a', '#85CED1', '#fff', '#e8bfae'][i % 4]};--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px`; f.appendChild(s); setTimeout(() => s.remove(), 600); }
+  w.el.remove();
+  if (G.lvKills >= 12) { G.lv++; G.lvKills = 0; SFX.up(); banner('CẤP ' + G.lv + '!'); }
+}
+function banner(t) { const f = $('#field'); f.querySelectorAll('.banner').forEach(b => b.remove()); const b = document.createElement('div'); b.className = 'banner'; b.textContent = t; f.appendChild(b); setTimeout(() => b.remove(), 1450); }
+function miss(w) {
+  G.words = G.words.filter(x => x !== w); if (G.tgt === w) { G.tgt = null; good = ''; $('#inp').value = ''; }
+  w.el.remove(); G.lives--; G.combo = 0; SFX.lose();
+  const f = $('#field'); f.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], { duration: 220 });
+  hud(); if (G.lives <= 0) end();
+}
+const wpm = () => G.typeT > 1 && G.chars >= 5 ? Math.round(G.chars / 5 / (G.typeT / 60)) : 0;
+const acc = () => G.ok + G.bad ? Math.round(G.ok / (G.ok + G.bad) * 100) : 100;
+function hud() {
+  if (!G) return;
+  $('#hScore').textContent = G.score; $('#hLv').textContent = G.lv; $('#hWpm').textContent = wpm(); $('#hAcc').textContent = acc() + '%';
+  $('#hLives').innerHTML = [0, 1, 2, 3, 4].map(i => `<span class="${i < G.lives ? '' : 'off'}">♥</span>`).join('');
+}
+function loop(now) {
+  if (!G || G.over || G.paused) return;
+  const dt = Math.min(.05, (now - G.last) / 1000); G.last = now; G.t += dt; G.active += dt;
+  G.next -= dt; if (G.next <= 0) { spawn(); G.next = levelCfg(G.lv).gap * (.8 + Math.random() * .4); }
+  const H = $('#field').clientHeight;
+  for (const w of G.words.slice()) {
+    w.y += w.v * dt; w.el.style.transform = `translate(${w.x}px,${w.y}px)`;
+    if (w.y > H * .72) w.el.classList.add('low');
+    if (w.y + w.h >= H) miss(w);
+    if (!G || G.over) return;
+  }
+  if ((G.t * 4 | 0) !== ((G.t - dt) * 4 | 0)) hud();
+  requestAnimationFrame(loop);
+}
+function end() {
+  const g = G; g.over = true;
+  const W = wpm(), A = acc();
+  Object.entries(g.keys).forEach(([k, v]) => { const a = S.keys[k] || (S.keys[k] = { t: 0, m: 0 }); a.t += v.t; a.m += v.m; if (a.t > 400) { a.t = Math.round(a.t / 2); a.m = Math.round(a.m / 2); } });
+  const rec = { score: g.score > S.best, wpm: W > S.bestWpm && g.chars >= 25 };
+  if (rec.score) S.best = g.score; if (rec.wpm) S.bestWpm = W; S.bestLv = Math.max(S.bestLv, g.lv); save();
+  const weakNow = weakList(g.keys, 6, 1);
+  $('#endBox').innerHTML = `<h2>HẾT LƯỢT!</h2>${rec.score ? '<span class="newrec">Kỷ lục điểm mới!</span> ' : ''}${rec.wpm ? '<span class="newrec">Kỷ lục WPM mới!</span>' : ''}
+    <div class="best"><div class="stat"><b>${g.score}</b><span>điểm</span></div><div class="stat"><b>${W}</b><span>từ mỗi phút (WPM)</span></div><div class="stat"><b>${A}%</b><span>chính xác</span></div><div class="stat"><b>${g.lv}</b><span>cấp đạt được</span></div></div>
+    <p class="hint">Phá ${g.killed} từ · combo dài nhất ${g.bestCombo} · chơi ${Math.round(g.active)} giây</p>
+    <h3 style="font-size:24px;color:var(--navy);margin:18px 0 8px">Phím hay gõ sai lượt này</h3>
+    <div class="keys">${keysHtml(weakNow.filter(x => x.m > 0))}</div>
+    ${weakNow.some(x => x.m > 0) ? '<p class="hint" style="margin-top:8px">Bật “Ưu tiên từ có phím tôi hay gõ sai” để luyện thêm các phím này.</p>' : ''}
+    <div class="row"><button class="btn" id="againBtn">Chơi lại</button>${weakNow.some(x => x.m > 0) ? '<button class="btn ghost" id="weakBtn">Luyện phím yếu</button>' : ''}<button class="btn ghost" id="homeBtn2">Màn hình đầu</button></div>`;
+  G = null; good = '';
+  show('#sEnd');
+  $('#againBtn').onclick = () => start(g.startLv);
+  if ($('#weakBtn')) $('#weakBtn').onclick = () => { S.weak = true; save(); start(g.startLv); };
+  $('#homeBtn2').onclick = () => { drawHome(); show('#sHome'); };
+}
+drawHome();
+})();
+</script>
+</body>
+</html>
