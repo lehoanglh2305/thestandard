@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="vi" data-ts="study">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kệ 12 thì · The Standard</title>
+<meta name="description" content="Kệ 12 thì của The Standard: lướt 12 thì tiếng Anh như một kệ băng video, xem công thức, câu ví dụ và mở bài học ngữ pháp cho từng thì.">
+<link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/ke-12-thi.html">
+<meta property="og:site_name" content="The Standard">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/ke-12-thi.html">
+<meta property="og:title" content="Kệ 12 thì · The Standard">
+<meta property="og:description" content="Lướt 12 thì tiếng Anh như một kệ băng video và mở bài học cho từng thì.">
+<meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og-home.jpg">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4e6cf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Layout: the shared student header, a full-height tape shelf of the 12 tenses, a plain list of the lessons, then the shared footer.
+   Colours use the site tokens, so the navy and rose gold dark theme from shell.css applies without extra rules. */
+:root{
+  --cocoa:#4b2a22; --cream:#f4e6cf; --cobalt:#1f5bb5; --paper:#fffaf2; --mocha:#7a5648; --sand:#d9c3a3;
+  --ok:#1f4d14; --okBg:#9fd63c; --bad:#9b1c3c;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-sans:Barlow,Arial,sans-serif;
+  --radiusSm:6px; --radiusMd:16px; --radiusLg:28px; --radiusPill:999px;
+  --easeOut:cubic-bezier(.2,0,0,1); --easeSpring:cubic-bezier(.34,1.56,.64,1);
+  --shadow:0 2px 0 rgb(75 42 34 / .10),0 10px 20px -10px rgb(75 42 34 / .24);
+  color-scheme:light;
+}
+:root[data-ts="study"][data-theme="dark"]{--bad:#e8a0a8;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]){--bad:#e8a0a8;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--cocoa);font-family:var(--font-sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--cobalt);text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* shared site menu (same links and order as the other study pages) */
+.tsn{background:var(--cream);border-bottom:1px solid var(--sand)}
+.tsn-row{max-width:1200px;margin:0 auto;padding:0 16px;min-height:68px;display:flex;align-items:center;gap:12px}
+.tsn-brand{margin-right:auto;display:inline-flex;align-items:center;line-height:0}
+.tsn-brand img{height:26px;width:auto}
+.tsn-main{display:none}
+.tsn-links{display:flex;list-style:none;margin:0;padding:0;gap:4px}
+.tsn-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--cocoa);font:600 16px/1 var(--font-sans);text-decoration:none}
+.tsn-links a:hover{background:var(--paper)}
+.tsn-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1.5px solid var(--cocoa);border-radius:12px;background:transparent;color:var(--cocoa);cursor:pointer}
+.tsn-toggle svg{width:22px;height:22px}
+.tsn-panel{max-width:1200px;margin:0 auto;padding:0 16px 16px}
+.tsn-panel[hidden]{display:none}
+.tsn-panel a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--sand);color:var(--cocoa);font:700 22px/1.1 var(--font-display);text-decoration:none}
+.tsn a:focus-visible,.tsn button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+@media (min-width:640px){.tsn-row,.tsn-panel{padding-inline:32px}}
+@media (min-width:1024px){
+  .tsn-row{min-height:76px;padding-inline:48px}
+  .tsn-brand img{height:30px}
+  .tsn-main{display:block}
+  .tsn-toggle,.tsn-panel{display:none!important}
+}
+
+
+/* page: a full-height shelf of twelve tapes, one per tense, under the shared header; a plain list of the twelve lessons below it; then the shared footer.
+   The tape colours (wine past, navy present, slate future) stay fixed in both themes; the paper, ink and lines follow the theme. */
+:root{--kInk:#0b2a6b;--kWine:#6e2233;--kSlate:#22303f;--kNavy:#0b2a6b;--kDot:rgba(11,42,107,.55);--kDot2:rgba(70,90,150,.22);--kFloor:rgba(40,32,20,.30);--kFloor2:rgba(40,32,20,.10);--kBg:#ece6d9;--kSheet:#f6f1e7}
+:root[data-ts="study"][data-theme="dark"]{--kInk:#e8bfae;--kDot:rgba(232,191,174,.5);--kDot2:rgba(232,191,174,.12);--kFloor:rgba(0,0,0,.45);--kFloor2:rgba(0,0,0,.18);--kBg:#0f1c33;--kSheet:#16264a}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]){--kInk:#e8bfae;--kDot:rgba(232,191,174,.5);--kDot2:rgba(232,191,174,.12);--kFloor:rgba(0,0,0,.45);--kFloor2:rgba(0,0,0,.18);--kBg:#0f1c33;--kSheet:#16264a}}
+.kwrap{position:relative;height:calc(100svh - 68px);min-height:600px;max-height:980px;overflow:hidden;background:var(--kBg);color:var(--kInk);user-select:none;-webkit-user-select:none;
+  --H:min(40vh,30vw);--cy:37%;--ease:cubic-bezier(.2,.8,.2,1);--serif:"Playfair Display",Georgia,serif;--cond:"Barlow Condensed","Barlow",sans-serif}
+@media (min-width:1024px){.kwrap{height:calc(100svh - 76px)}}
+@media (pointer:fine){.kwrap,.kwrap button{cursor:none}}
+.kwrap button{font:inherit;color:inherit;background:none;border:0}
+.kwrap .lbl,.kdetail .lbl{font:600 12px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase}
+.k-h1{position:absolute;left:0;right:0;top:22px;text-align:center;z-index:20;font:600 13px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--kInk)}
+.big{position:absolute;top:9%;z-index:1;pointer-events:none;writing-mode:vertical-rl;text-orientation:upright;
+  font:800 min(17vh,12vw)/.92 var(--cond);letter-spacing:-.04em;
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:radial-gradient(circle at 50% 50%,var(--kDot) 0 36%,transparent 40%),linear-gradient(var(--kDot2),var(--kDot2));
+  background-size:3px 3px,100% 100%}
+.big.l{left:2.4vw}.big.r{right:2.4vw;top:6%;line-height:.84}
+.shelf{position:absolute;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;z-index:10;touch-action:pan-y}
+.floor{position:absolute;left:50%;top:calc(var(--cy) + var(--H)*.47);width:min(96vw,calc(var(--H)*3.6));height:calc(var(--H)*.26);transform:translateX(-50%);z-index:9;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 40%,var(--kFloor),var(--kFloor2) 55%,transparent 72%)}
+.stage{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.tape{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;top:calc(var(--H)/-2);height:var(--H);backface-visibility:hidden;border-radius:2px;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;background:#0d0b08;opacity:var(--shade,0);pointer-events:none}
+.face.sp{width:var(--ws);left:calc(var(--ws)/-2);transform:translateZ(calc(var(--d)/2))}
+.face.cv{width:var(--d);left:calc(var(--d)/-2);transform:rotateY(90deg) translateZ(calc(var(--ws)/2));box-shadow:0 34px 60px -30px rgba(20,16,10,.6)}
+.sp{background:var(--c);color:#f5efe2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--H)*.03) 0}
+.sp::before{content:"";position:absolute;left:12%;right:12%;top:18%;bottom:18%;border-left:1px solid rgba(245,239,226,.35);border-right:1px solid rgba(245,239,226,.35);pointer-events:none}
+.sp b{font:700 calc(var(--H)*.05)/1 var(--cond);letter-spacing:.02em}
+.sp span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 calc(var(--H)*.052)/1 var(--serif);white-space:nowrap;overflow:hidden;max-height:62%}
+.sp em{font:600 calc(var(--H)*.024)/1 var(--font-sans);font-style:normal;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.8}
+.cv{background:var(--c)}
+.cv .img{position:absolute;inset:0;background:var(--img) var(--pos,50%) 50%/cover;filter:var(--flt,none)}
+.i-bd{--img:url(assets/eng-burg-dome.webp)}.i-bk{--img:url(assets/eng-burg-lake.webp)}.i-bl{--img:url(assets/eng-burg-land.webp)}
+.i-cd{--img:url(assets/eng-cobalt-dome.webp)}.i-ck{--img:url(assets/eng-cobalt-lake.webp)}.i-cl{--img:url(assets/eng-cobalt-land.webp)}.i-cf{--img:url(assets/eng-cobalt-field.webp)}
+.cv .sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--H)*.04) calc(var(--H)*.035)}
+.cv .hd{display:flex;justify-content:space-between;align-items:center;background:var(--c);color:#f5efe2;margin:calc(var(--H)*-.04) calc(var(--H)*-.035) 0;padding:calc(var(--H)*.028) calc(var(--H)*.035);font:600 calc(var(--H)*.022)/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase}
+.cv .tt{background:#f5f1e8;color:var(--c);padding:calc(var(--H)*.03) calc(var(--H)*.032);box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.cv .tt strong{display:block;font:400 calc(var(--H)*.072)/1.02 var(--serif);letter-spacing:-.01em}
+.cv .tt small{display:block;margin-top:calc(var(--H)*.016);font:700 calc(var(--H)*.026)/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:#15161b}
+.cv .ft{align-self:flex-start;background:var(--c);color:#f5efe2;padding:calc(var(--H)*.014) calc(var(--H)*.02);font:600 calc(var(--H)*.024)/1.2 var(--font-sans)}
+.kplay{position:absolute;z-index:12;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px solid var(--kInk)!important;color:var(--kInk);display:grid;place-items:center;background:var(--kBg)!important;transform:scale(0)}
+.kplay svg{width:12px;height:12px;margin-left:2px}
+.cap{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--H)/2 + 4.2vh);display:grid;justify-items:center;gap:10px;z-index:20;pointer-events:none}
+.ln{display:block;overflow:hidden;position:relative}
+.ln>span{display:block}
+.ln>span+span{position:absolute;left:0;right:0;top:0}
+.cap .ln{width:min(80vw,680px);text-align:center}
+.cap .t{font:400 clamp(28px,3.4vw,46px)/1.15 var(--serif);color:var(--kInk);padding-bottom:.08em}
+.cap .s{color:var(--kInk);letter-spacing:.24em}
+.cap .rule{width:18px;height:1px;background:var(--kInk);margin:4px 0}
+.cap .y{font:600 13px/1.2 var(--font-sans);letter-spacing:.08em;color:var(--mocha)}
+.karrow{position:absolute;top:calc(var(--cy) + var(--H)/2 + 4.2vh + clamp(14px,1.7vw,23px) - 22px);width:44px;height:44px;display:grid;place-items:center;z-index:21;color:var(--kInk)}
+.karrow svg{width:24px;height:12px}
+.karrow.l{left:calc(50% - min(21vw,280px) - 44px)}.karrow.r{left:calc(50% + min(21vw,280px))}
+.ktime{position:absolute;left:36px;right:36px;bottom:50px;height:40px;z-index:20;color:var(--kInk)}
+.ktime .line{position:absolute;left:0;right:0;top:12px;height:1px;background:currentColor;opacity:.75}
+.ktime .tk{position:absolute;top:6px;width:1px;height:13px;background:currentColor;opacity:.75}
+.ktime .tk.mn{top:9px;height:7px;opacity:.4}
+.ktime .yr{position:absolute;top:27px;transform:translateX(-50%);font:600 12px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ktime .now{position:absolute;top:0;width:1px;height:25px;background:currentColor;opacity:.35}
+.ktime .dot{position:absolute;top:12px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--kWine)}
+:root[data-ts="study"][data-theme="dark"] .ktime .dot{background:#e8bfae}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]) .ktime .dot{background:#e8bfae}}
+.ktime .hit{position:absolute;inset:-6px 0 0;cursor:pointer}
+.khint{position:absolute;left:36px;right:36px;bottom:14px;display:flex;justify-content:center;z-index:20;color:var(--mocha)}
+.kcur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:58px;height:58px;margin:-29px 0 0 -29px;display:none;color:var(--kInk)}
+@media (pointer:fine){.kcur.on{display:block}}
+.kcur .ring{position:absolute;inset:0;border:1.5px solid currentColor;border-radius:50%;transition:transform .5s var(--ease),background-color .4s var(--ease)}
+.kcur .dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:currentColor;transition:transform .4s var(--ease)}
+.kcur .txt{position:absolute;inset:0;display:grid;place-items:center;color:var(--kBg);font:600 10px/1.25 var(--font-sans);letter-spacing:.1em;text-align:center;transform:scale(0);transition:transform .45s var(--ease)}
+.kcur.open .ring{transform:scale(1.75);background:currentColor}
+.kcur.open .dot{transform:scale(0)}
+.kcur.open .txt{transform:scale(1)}
+.kcur.spine .ring{transform:scale(.72)}
+.kcur.btn .ring{transform:scale(.55)}
+.kcur.btn .dot{transform:scale(0)}
+.kdetail{position:fixed;inset:0;z-index:200;background:var(--kSheet);color:var(--cocoa);visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:100px 6vw 56px 7vw;overflow:hidden;--serif:"Playfair Display",Georgia,serif;--cond:"Barlow Condensed","Barlow",sans-serif}
+.kdetail.show{visibility:visible}
+.kdetail .close{position:absolute;left:36px;top:28px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;background:none;color:var(--kInk);cursor:pointer}
+.kdetail .txtcol{align-self:center;display:grid;gap:18px;max-width:560px}
+.kdetail h2{font:400 clamp(40px,4.8vw,74px)/1.08 var(--serif);letter-spacing:-.02em;color:var(--kInk)}
+.kdetail h2 .ln{padding-bottom:.1em}
+.kdetail .s{color:var(--kWine)}
+:root[data-ts="study"][data-theme="dark"] .kdetail .s{color:#e8bfae}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]) .kdetail .s{color:#e8bfae}}
+.kdetail .meta{color:var(--mocha)}
+.kdetail .fx{font:700 clamp(21px,1.8vw,26px)/1.25 var(--cond);letter-spacing:.03em}
+.kdetail p.syn{font:italic 400 20px/1.5 var(--serif);max-width:42ch}
+.kdetail .credit{font:400 17px/1.5 var(--font-sans);color:var(--mocha);max-width:44ch}
+.kdetail .watch{justify-self:start;margin-top:10px;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--kInk);color:var(--kSheet);text-decoration:none;transition:transform .3s}
+.kdetail .watch:hover{transform:translateY(-2px)}
+.kdetail .poster{align-self:center;justify-self:center;height:min(100%,76vh);aspect-ratio:474/900;max-width:100%}
+.kdetail .poster svg{width:100%;height:100%;display:block;overflow:visible}
+.kdetail .ln>span{transform:translateY(110%)}
+.klist{max-width:1200px;margin:0 auto;padding:56px 16px 72px}
+.klist h2{font:800 clamp(30px,4vw,44px)/1 var(--font-display);color:var(--cocoa);margin-bottom:8px}
+.klist>p{color:var(--mocha);margin-bottom:24px}
+.kcols{display:grid;gap:20px}
+@media (min-width:760px){.kcols{grid-template-columns:repeat(3,1fr)}}
+.kcol{background:var(--paper);border:1px solid var(--sand);border-radius:16px;padding:20px 22px;border-top:6px solid var(--c)}
+.kcol h3{font:700 15px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mocha);margin-bottom:12px}
+.kcol ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.kcol a{display:flex;flex-direction:column;justify-content:center;min-height:52px;color:var(--cocoa);text-decoration:none;border-bottom:1px solid var(--sand);padding:6px 0}
+.kcol li:last-child a{border-bottom:0}
+.kcol a:hover b{color:var(--cobalt)}
+.kcol b{font-weight:600}
+.kcol small{color:var(--mocha);font-size:15px}
+@media (max-width:767px){
+  .kwrap{--H:min(64vw,38svh);--cy:44%}
+  .big{font-size:22vw;top:9%;opacity:.8}.big.r{top:7%}
+  .cap .t{font-size:27px}
+  .karrow{top:auto;bottom:86px}
+  .karrow.l{left:12px}.karrow.r{left:auto;right:12px}
+  .ktime{left:16px;right:16px;bottom:22px}
+  .khint{display:none}
+  .kdetail{grid-template-columns:1fr;grid-template-rows:auto auto;padding:84px 22px 40px;overflow-y:auto;gap:24px;align-content:start}
+  .kdetail .close{left:16px;top:18px}
+  .kdetail .poster{order:-1;height:40svh}
+  .kdetail h2{font-size:38px}
+  .kdetail p.syn{font-size:18px}
+}
+html.tn-has-tabbar .kwrap{height:calc(100svh - 68px - 68px - env(safe-area-inset-bottom));min-height:560px}
+@media (prefers-reduced-motion:reduce){.kcur .ring,.kcur .dot,.kcur .txt{transition:none}}
+
+</style>
+<link rel="stylesheet" href="assets/footer.css?v=20261110a">
+<link rel="stylesheet" href="assets/fx.css?v=20261214b">
+<script src="assets/theme.js?v=20261115a"></script>
+<link rel="stylesheet" href="assets/shell.css?v=20261115a">
+<link rel="stylesheet" href="assets/nav.css?v=20261214d">
+</head>
+<body>
+<header class="tsn">
+    <div class="tsn-row">
+      <a class="tsn-brand" href="./" aria-label="The Standard, trang chủ"><img class="mark-light" alt="The Standard." src="assets/logo-black.png" width="760" height="96"><img class="mark-dark" alt="" src="assets/logo-white.png" width="760" height="96"></a>
+      <nav class="tsn-main" aria-label="Học tập"><ul class="tsn-links tn-bar" data-keep="1"><li class="tn-home"><a class="tn-top" href="./">Trang chủ</a></li><li class="tn-g tn-solo"><a class="tn-top" href="route-map.html">Lộ trình A1 đến C2</a></li><li class="tn-g tn-solo"><a class="tn-top" href="lo-trinh-ielts.html">Lộ trình IELTS</a></li><li class="tn-g is-active"><button type="button" class="tn-top" aria-expanded="false" aria-controls="tn-dd-self"><span>Tự học</span><svg class="tn-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tn-dd" id="tn-dd-self" data-label="Tự học"><a class="tn-item" href="learning-hub.html"><span class="tn-name">Tự học ngữ pháp</span><span class="tn-desc">Cấu trúc câu và 12 thì, có bài kiểm tra</span></a><a class="tn-item" href="writing.html"><span class="tn-name">IELTS Writing</span><span class="tn-desc">Từ vựng, câu và bài mẫu Task 1, Task 2</span></a><a class="tn-item" href="vocab-flashcards.html"><span class="tn-name">Vocab Flashcards</span><span class="tn-desc">Thẻ từ, chính tả và gõ nhanh</span></a><a class="tn-item" href="ke-12-thi.html" aria-current="page"><span class="tn-name">Kệ 12 thì</span><span class="tn-desc">Lướt 12 thì như kệ băng, mở từng bài học</span></a><a class="tn-item" href="games/index.html"><span class="tn-name">Trò chơi ngữ pháp</span><span class="tn-desc">Đấu Tháp và Võ Đài, đấu với máy hoặc online</span></a></div></li></ul></nav>
+      <button type="button" class="themeb" data-theme-btn></button>
+      
+      <button type="button" class="tsn-toggle" aria-expanded="false" aria-controls="tsnPanel" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="tsn-panel" id="tsnPanel" hidden data-keep="1"><a class="tn-plink" href="./">Trang chủ</a><a class="tn-plink" href="route-map.html">Lộ trình A1 đến C2</a><a class="tn-plink" href="lo-trinh-ielts.html">Lộ trình IELTS</a><div class="tn-psec"><p class="tn-ph">Tự học</p><a class="tn-item" href="learning-hub.html"><span class="tn-name">Tự học ngữ pháp</span><span class="tn-desc">Cấu trúc câu và 12 thì, có bài kiểm tra</span></a><a class="tn-item" href="writing.html"><span class="tn-name">IELTS Writing</span><span class="tn-desc">Từ vựng, câu và bài mẫu Task 1, Task 2</span></a><a class="tn-item" href="vocab-flashcards.html"><span class="tn-name">Vocab Flashcards</span><span class="tn-desc">Thẻ từ, chính tả và gõ nhanh</span></a><a class="tn-item" href="ke-12-thi.html" aria-current="page"><span class="tn-name">Kệ 12 thì</span><span class="tn-desc">Lướt 12 thì như kệ băng, mở từng bài học</span></a><a class="tn-item" href="games/index.html"><span class="tn-name">Trò chơi ngữ pháp</span><span class="tn-desc">Đấu Tháp và Võ Đài, đấu với máy hoặc online</span></a></div></div>
+  </header>
+
+<main id="main">
+<section class="kwrap" id="kwrap" aria-label="Kệ 12 thì">
+<h1 class="k-h1">Kệ 12 thì</h1>
+<div class="big l" aria-hidden="true">12</div>
+<div class="big r" aria-hidden="true">THÌ</div>
+<div class="floor" aria-hidden="true"></div>
+<section class="shelf" id="shelf" aria-label="Kệ 12 thì"><div class="stage" id="stage"></div></section>
+<button class="kplay" id="play" aria-label="Mở bài học"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z" fill="currentColor"/></svg></button>
+<div class="cap" aria-live="polite">
+  <span class="ln t" id="capT"></span>
+  <span class="ln s lbl" id="capS"></span>
+  <span class="rule"></span>
+  <span class="ln y" id="capY"></span>
+</div>
+<button class="karrow l" id="prev" aria-label="Thì trước"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+<button class="karrow r" id="next" aria-label="Thì sau"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+<div class="ktime" id="time" aria-label="Trục thời gian"><span class="line"></span><span class="dot" id="tdot"></span><span class="hit" id="thit"></span></div>
+<div class="khint lbl">Kéo, vuốt hoặc dùng phím mũi tên. Bấm bìa băng để xem bài.</div>
+</section>
+<section class="klist" aria-labelledby="klistH">
+<h2 id="klistH">Danh sách 12 thì</h2>
+<p>Mỗi bài có trục thời gian, công thức, ví dụ, câu bị động và bài tập tự chấm.</p>
+<div class="kcols" id="kcols"></div>
+</section>
+</main>
+<div class="kdetail" id="detail" role="dialog" aria-modal="true" aria-label="Chi tiết bài học">
+  <button class="close box lbl" id="close">Đóng</button>
+  <div class="txtcol">
+    <span class="ln s lbl"><span id="dS"></span></span>
+    <h2><span class="ln"><span id="dT"></span></span></h2>
+    <span class="ln meta lbl"><span id="dM"></span></span>
+    <span class="ln fx"><span id="dF"></span></span>
+    <p class="syn"><span class="ln"><span id="dP"></span></span></p>
+    <span class="ln credit"><span>Bài học có trục thời gian, hình minh họa, câu bị động và bài tập tự chấm.</span></span>
+    <span class="ln"><span><a class="watch lbl" id="watch" href="#">Mở bài học</a></span></span>
+  </div>
+  <div class="poster">
+    <svg id="psvg" viewBox="0 0 474 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <filter id="inkf" x="-30%" y="-30%" width="160%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <mask id="inkm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300"><g filter="url(#inkf)" id="blobs"></g></mask>
+        <clipPath id="pclip"><rect width="474" height="900"/></clipPath>
+      </defs>
+      <g clip-path="url(#pclip)" mask="url(#inkm)">
+        <rect id="pbg" width="474" height="900" fill="#0b2a6b"/>
+        <image id="pimg" href="" x="0" y="0" width="474" height="900" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="0" y="0" width="474" height="64" id="pbar" fill="#0b2a6b"/>
+        <text x="28" y="40" fill="#f5efe2" font-family="Barlow" font-weight="600" font-size="17" letter-spacing="3">THE STANDARD</text>
+        <text x="446" y="40" fill="#f5efe2" font-family="Barlow" font-weight="600" font-size="17" letter-spacing="3" text-anchor="end" id="pnum">01 / 12</text>
+        <rect x="28" y="640" width="418" height="200" fill="#f5f1e8"/>
+        <text x="52" y="730" id="ptitle" font-family="Playfair Display" font-size="44" fill="#0b2a6b"></text>
+        <text x="52" y="790" id="pen" font-family="Barlow Condensed" font-weight="700" font-size="22" letter-spacing="3" fill="#15161b"></text>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="kcur" id="cur"><span class="ring"></span><span class="dot"></span><span class="txt">MỞ<br>BÀI</span></div>
+<footer class="sf sf-eng sf-ink-cobalt sf-e-field">
+  <div class="sf-ticker" aria-hidden="true"><div class="sf-ticker-track"><div class="sf-ticker-group"><span>IELTS</span><i></i><span>TOEIC</span><i></i><span>APTIS</span><i></i><span>Foundation</span><i></i><span data-fvi="1 kèm 1" data-fen="1 on 1">1 kèm 1</span><i></i><span>Online</span><i></i><span>Lê Hoàng</span><i></i></div><div class="sf-ticker-group"><span>IELTS</span><i></i><span>TOEIC</span><i></i><span>APTIS</span><i></i><span>Foundation</span><i></i><span data-fvi="1 kèm 1" data-fen="1 on 1">1 kèm 1</span><i></i><span>Online</span><i></i><span>Lê Hoàng</span><i></i></div></div></div>
+  <div class="sf-inner">
+    <div class="sf-cta">
+      <div class="sf-cta-text">
+        <p class="sf-kicker" data-fvi="Học 1 kèm 1 cùng Lê Hoàng" data-fen="One to one with Lê Hoàng">Học 1 kèm 1 cùng Lê Hoàng</p>
+        <h2 class="sf-head" data-fvi="Đi từng bước đến đúng đích" data-fen="One step at a time, to the right goal">Đi từng bước đến đúng đích</h2>
+      </div>
+      <div class="sf-actions">
+        <a class="sf-btn sf-btn-main" href="https://zalo.me/0382308059" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-fvi="Nhắn Zalo" data-fen="Message on Zalo">Nhắn Zalo</span></a>
+        <a class="sf-btn sf-btn-ghost" href="mailto:lehoang.lh2305@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Gửi email" data-fen="Send email">Gửi email</span></a>
+      </div>
+    </div>
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <img class="sf-logo" src="assets/logo-white.png" alt="The Standard" width="760" height="96">
+        <p class="sf-tag" data-fvi="Từng bước, đúng lộ trình, đến đúng đích." data-fen="Step by step, on the right route, to the right goal.">Từng bước, đúng lộ trình, đến đúng đích.</p>
+        <ul class="sf-contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Zalo 0382308059</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>lehoang.lh2305@gmail.com</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Online toàn quốc, offline tại Gò Vấp" data-fen="Online nationwide, offline in Gò Vấp">Online toàn quốc, offline tại Gò Vấp</span></li>
+        </ul>
+      </div>
+      <nav class="sf-col" aria-label="Khoá học" data-fvl="Khoá học" data-fel="Courses">
+        <h3 data-fvi="Khoá học" data-fen="Courses">Khoá học</h3>
+        <a href="index.html#services">IELTS</a>
+        <a href="index.html#services">TOEIC</a>
+        <a href="index.html#services">APTIS</a>
+        <a href="index.html#services" data-fvi="Tiếng Anh nền tảng" data-fen="Foundation English">Tiếng Anh nền tảng</a>
+      </nav>
+      <nav class="sf-col" aria-label="Học liệu" data-fvl="Học liệu" data-fel="Resources">
+        <h3 data-fvi="Học liệu" data-fen="Resources">Học liệu</h3>
+        <a href="route-map.html" data-fvi="Lộ trình" data-fen="Route map">Lộ trình</a>
+        <a href="learning-hub.html" data-fvi="Tự học" data-fen="Self study">Tự học</a>
+              <a href="games/index.html" data-fvi="Trò chơi ngữ pháp" data-fen="Grammar games">Trò chơi ngữ pháp</a>
+      </nav>
+      <nav class="sf-col" aria-label="Về tôi" data-fvl="Về tôi" data-fel="About">
+        <h3 data-fvi="Về tôi" data-fen="About">Về tôi</h3>
+        <a href="index.html#about" data-fvi="Giới thiệu" data-fen="About me">Giới thiệu</a>
+        <a href="index.html#how" data-fvi="Cách học" data-fen="How it works">Cách học</a>
+        <a href="index.html#apply" data-fvi="Đăng ký học" data-fen="Apply">Đăng ký học</a>
+      </nav>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <p data-fvi="© 2026 The Standard. Bảo lưu mọi quyền." data-fen="© 2026 The Standard. All rights reserved.">© 2026 The Standard. Bảo lưu mọi quyền.</p>
+    <p data-fvi="Lê Hoàng, Thạc sĩ TESOL, Đại học York" data-fen="Lê Hoàng, MA TESOL, University of York">Lê Hoàng, Thạc sĩ TESOL, Đại học York</p>
+  </div>
+</footer>
+<script src="assets/footer.js?v=20261115a" defer></script>
+<script src="assets/fx.js?v=20261214b" defer></script>
+<script>
+
+(() => {
+const BASE='ngu-phap/';
+const G={qk:{vi:'Quá khứ',c:'var(--kWine)',hex:'#6e2233'},ht:{vi:'Hiện tại',c:'var(--kNavy)',hex:'#0b2a6b'},tl:{vi:'Tương lai',c:'var(--kSlate)',hex:'#22303f'}};
+const IMG={bd:'assets/eng-burg-dome.webp',bk:'assets/eng-burg-lake.webp',bl:'assets/eng-burg-land.webp',cd:'assets/eng-cobalt-dome.webp',ck:'assets/eng-cobalt-lake.webp',cl:'assets/eng-cobalt-land.webp',cf:'assets/eng-cobalt-field.webp'};
+const FILMS = [
+ {id:'qua-khu-don',g:'qk',t:'Quá khứ đơn',en:'Past Simple',f:'S + V2/V-ed',p:'She visited Hue last summer.',im:'bd',pos:'38%'},
+ {id:'qua-khu-tiep-dien',g:'qk',t:'Quá khứ tiếp diễn',en:'Past Continuous',f:'S + was/were + V-ing',p:'I was cooking when you called.',im:'bk',pos:'60%'},
+ {id:'qua-khu-hoan-thanh',g:'qk',t:'Quá khứ hoàn thành',en:'Past Perfect',f:'S + had + V3/V-ed',p:'The train had left before we arrived.',im:'bl',pos:'20%'},
+ {id:'qua-khu-hoan-thanh-tiep-dien',g:'qk',t:'Quá khứ hoàn thành tiếp diễn',en:'Past Perfect Continuous',f:'S + had been + V-ing',p:'They had been waiting for an hour when the bus came.',im:'bd',pos:'80%'},
+ {id:'hien-tai-don',g:'ht',t:'Hiện tại đơn',en:'Present Simple',f:'S + V(s/es)',p:'Water boils at 100 degrees Celsius.',im:'cd',pos:'38%'},
+ {id:'hien-tai-tiep-dien',g:'ht',t:'Hiện tại tiếp diễn',en:'Present Continuous',f:'S + am/is/are + V-ing',p:'She is studying for her IELTS test now.',im:'ck',pos:'60%'},
+ {id:'hien-tai-hoan-thanh',g:'ht',t:'Hiện tại hoàn thành',en:'Present Perfect',f:'S + have/has + V3/V-ed',p:'I have lived here since 2020.',im:'cl',pos:'25%'},
+ {id:'hien-tai-hoan-thanh-tiep-dien',g:'ht',t:'Hiện tại hoàn thành tiếp diễn',en:'Present Perfect Continuous',f:'S + have/has been + V-ing',p:'He has been learning English for three years.',im:'cf',pos:'55%'},
+ {id:'tuong-lai-don',g:'tl',t:'Tương lai đơn và be going to',en:'Future Simple · Be going to',f:'S + will + V / am/is/are going to + V',p:'I will call you tonight. Look at those clouds: it is going to rain.',im:'cf',pos:'20%',flt:'grayscale(1) contrast(1.05)'},
+ {id:'tuong-lai-tiep-dien',g:'tl',t:'Tương lai tiếp diễn',en:'Future Continuous',f:'S + will be + V-ing',p:'This time tomorrow, I will be flying to Da Nang.',im:'ck',pos:'30%',flt:'grayscale(1) contrast(1.05)'},
+ {id:'tuong-lai-hoan-thanh',g:'tl',t:'Tương lai hoàn thành',en:'Future Perfect',f:'S + will have + V3/V-ed',p:'By 2027, she will have finished her degree.',im:'cd',pos:'75%',flt:'grayscale(1) contrast(1.05)'},
+ {id:'tuong-lai-hoan-thanh-tiep-dien',g:'tl',t:'Tương lai hoàn thành tiếp diễn',en:'Future Perfect Continuous',f:'S + will have been + V-ing',p:'By June, we will have been working on this project for a year.',im:'cl',pos:'70%',flt:'grayscale(1) contrast(1.05)'},
+];
+const N = FILMS.length, COPIES = 3, START = 4;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const wrap = $('kwrap'), stage = $('stage'), shelf = $('shelf'), play = $('play'), cur = $('cur');
+const pad = i => String(i + 1).padStart(2, '0');
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+const tapes = [];
+for (let c = 0; c < COPIES; c++) FILMS.forEach((f, i) => {
+  const el = document.createElement('div'); el.className = 'tape';
+  const g = G[f.g];
+  el.style.setProperty('--c', g.c);
+  el.innerHTML = `<div class="face sp"><b>${pad(i)}</b><span>${esc(f.t)}</span><em>${g.vi.toUpperCase()}</em></div>
+    <div class="face cv"><div class="img i-${f.im}" style="--pos:${f.pos};${f.flt ? '--flt:' + f.flt : ''}"></div>
+      <div class="sl"><div class="hd"><span>The Standard</span><span>${pad(i)} / 12</span></div>
+      <div class="ft">${esc(f.f)}</div>
+      <div class="tt"><strong>${esc(f.t)}</strong><small>${esc(f.en)}</small></div></div></div>`;
+  const v = c * N + i;
+  el.addEventListener('pointerenter', () => { hover = v; });
+  el.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
+  el.addEventListener('click', () => { if (dragMoved) return; const r = rel(v, s); if (Math.abs(r) < .5) openDetail(); else go(Math.round(T + r)); });
+  stage.appendChild(el);
+  tapes.push({el, sp: el.children[0], cv: el.children[1], v, lift: 0});
+});
+
+let H, ws, d, gap, W, cy, U; const XS = [], P = 1400;
+const scl = u => 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
+const xsc = u => { const i = Math.min(XS.length - 1, Math.abs(u) / 2 | 0); return Math.sign(u) * XS[i]; };
+function measure() {
+  const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;height:var(--H)'; wrap.appendChild(probe);
+  H = probe.getBoundingClientRect().height; probe.remove();
+  ws = H * 142 / 840; d = H * 474 / 900; gap = H * .035; const wr = wrap.getBoundingClientRect(); W = wr.width;
+  U = H * (W < 768 ? 1.05 : 1.3);
+  XS.length = 0; let acc = 0; for (let u = 0; u <= U * 3; u += 2) { XS.push(acc); acc += 2 / (1 + Math.pow(u / U, 1.6)); }
+  stage.style.setProperty('--ws', ws + 'px'); stage.style.setProperty('--d', d + 'px');
+  const r = shelf.getBoundingClientRect(); cy = r.top - wr.top + r.height / 2;
+  buildTimeline();
+}
+const TOT = N * COPIES;
+const rel = (v, s) => { let r = ((v - s) % TOT + TOT) % TOT; if (r >= TOT / 2) r -= TOT; return r; };
+const B = r => Math.abs(r) >= 1 ? Math.sign(r) * .5 : (r + Math.sin(Math.PI * r) / Math.PI) / 2;
+const F = r => r * (ws + gap) + (d - ws + gap * 1.4) * B(r);
+const ss = x => x * x * (3 - 2 * x);
+
+/* timeline: 12 ticks, three eras, a "now" marker between past and present */
+const time = $('time'), tdot = $('tdot');
+const pct = i => (i + .5) / N * 100;
+function buildTimeline() {
+  time.querySelectorAll('.tk,.yr,.now').forEach(e => e.remove());
+  FILMS.forEach((f, i) => { const t = document.createElement('span'); t.className = 'tk' + (i % 4 === 0 || i % 4 === 3 ? '' : ' mn'); t.style.left = pct(i) + '%'; time.appendChild(t); });
+  [['Quá khứ', 1.5], ['Hiện tại', 5.5], ['Tương lai', 9.5]].forEach(([n, c]) => { const l = document.createElement('span'); l.className = 'yr'; l.textContent = n; l.style.left = pct(c) + '%'; time.appendChild(l); });
+  [4, 8].forEach(i => { const m = document.createElement('span'); m.className = 'now'; m.style.left = (i / N * 100) + '%'; m.style.opacity = '.35'; time.appendChild(m); });
+}
+$('thit').addEventListener('click', e => {
+  const b = time.getBoundingClientRect(); const i = Math.max(0, Math.min(N - 1, Math.floor((e.clientX - b.left) / b.width * N)));
+  jumpTo(i);
+});
+function jumpTo(i) { const base = Math.round(T); let r = ((i - base) % N + N) % N; if (r > N / 2) r -= N; go(base + r); }
+
+let s = START + N, T = s, hover = -1, active = -1, dotPos = START;
+let mx = -9999, my = -9999, px = innerWidth / 2, py = innerHeight / 2, cx = px, cyy = py, running = true, tiltX = 0, tiltY = 0, onCover = false, isOpen = false;
+const go = t => { T = t; };
+measure(); addEventListener('resize', measure);
+
+function swap(el, html, dir) {
+  const olds = [...el.children], nu = document.createElement('span'); nu.innerHTML = html; el.appendChild(nu);
+  if (!olds.length || reduce) { olds.forEach(o => o.remove()); return; }
+  const k = {duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'};
+  nu.animate([{transform: `translateY(${dir * 105}%)`}, {transform: 'translateY(0)'}], k);
+  olds.forEach(old => {
+    if (old.dataset.out) return; old.dataset.out = 1;
+    const from = getComputedStyle(old).transform; old.getAnimations().forEach(a => a.cancel());
+    old.animate([{transform: from === 'none' ? 'translateY(0)' : from}, {transform: `translateY(${-dir * 105}%)`}], k).onfinish = () => old.remove();
+  });
+}
+function setActive(i, dir) {
+  if (i === active) return; active = i; const f = FILMS[i];
+  swap($('capT'), esc(f.t), dir); swap($('capS'), esc(f.en), dir); swap($('capY'), `${pad(i)} / 12 · ${G[f.g].vi.toUpperCase()} · ${esc(f.f)}`, dir);
+}
+$('prev').onclick = () => go(Math.round(T) - 1);
+$('next').onclick = () => go(Math.round(T) + 1);
+play.onclick = () => openDetail();
+
+let dragging = false, dragMoved = false, dx0 = 0, T0 = 0, wheelTimer;
+shelf.addEventListener('pointerdown', e => { dragging = true; dragMoved = false; dx0 = e.clientX; T0 = T; });
+addEventListener('pointerup', () => { if (dragging) { dragging = false; T = Math.round(T); setTimeout(() => dragMoved = false); } });
+addEventListener('pointercancel', () => { dragging = false; T = Math.round(T); });
+let inside = false, visible = true;
+wrap.addEventListener('pointerenter', () => { inside = true; });
+wrap.addEventListener('pointerleave', () => { inside = false; hover = -1; });
+new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }).observe(wrap);
+/* the wheel turns the shelf only for a sideways scroll or shift plus wheel, so the page still scrolls */
+wrap.addEventListener('wheel', e => { if (isOpen) return; const h = Math.abs(e.deltaX) > Math.abs(e.deltaY); if (!h && !e.shiftKey) return;
+  e.preventDefault(); T += (h ? e.deltaX : e.deltaY) / (ws + gap) * .5;
+  clearTimeout(wheelTimer); wheelTimer = setTimeout(() => T = Math.round(T), 160); }, {passive: false});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && isOpen) { closeDetail(); return; }
+  if (isOpen) { if (e.key === 'Tab') trap(e); return; }
+  const el = document.activeElement;
+  if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+  if (el && el.closest && el.closest('.tsn')) return;
+  const r = wrap.getBoundingClientRect(); if (r.bottom < innerHeight * .3 || r.top > innerHeight * .7) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(T) + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.round(T) - 1); }
+});
+function trap(e) { const f = [...detail.querySelectorAll('button,a[href]')]; if (!f.length) return;
+  const i = f.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+addEventListener('pointermove', e => {
+  const wr = wrap.getBoundingClientRect();
+  mx = e.clientX - wr.left; my = e.clientY - wr.top; px = e.clientX; py = e.clientY;
+  if (dragging) { const dx = e.clientX - dx0; if (Math.abs(dx) > 5) dragMoved = true; if (dragMoved) T = T0 - dx / (ws + gap); }
+  const t = e.target;
+  cur.classList.toggle('btn', !!t.closest('button,a,.hit') && !t.closest('.tape'));
+}, {passive: true});
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const k = reduce ? 1 : 1 - Math.exp(-dt * (dragging ? 18 : 5.2));
+  s += (T - s) * k; if (Math.abs(T - s) < 1e-4) s = T;
+  if (s > TOT * 4 || s < -TOT * 4) { const sh = Math.round(s / TOT) * TOT; s -= sh; T -= sh; }
+  const ai = ((Math.round(s) % N) + N) % N;
+  if (ai !== active) setActive(ai, Math.sign(T - s) || 1);
+  const i0 = Math.floor(s), fr = s - i0, a = ((i0 % N) + N) % N, b = (a + 1) % N;
+  const tp = b > a ? a + fr : (fr < .5 ? a : b);
+  dotPos = Math.abs(tp - dotPos) > 3 ? tp : dotPos + (tp - dotPos) * (1 - Math.exp(-dt * 14));
+  tdot.style.left = pct(dotPos) + '%';
+  const ka = 1 - Math.exp(-dt * 7);
+  cx += (px - cx) * (1 - Math.exp(-dt * 16)); cyy += (py - cyy) * (1 - Math.exp(-dt * 16));
+  const coverHalf = d * .55;
+  onCover = inside && !isOpen && Math.abs(mx - W / 2) < coverHalf && Math.abs(my - cy) < H * .55 && Math.abs(T - s) < .3;
+  tiltY += ((onCover ? (mx - W / 2) / coverHalf * 8 : inside ? (mx - W / 2) / W * 4 : 0) - tiltY) * ka;
+  tiltX += ((onCover ? -(my - cy) / (H / 2) * 5 : 0) - tiltX) * ka;
+  for (const t of tapes) {
+    const r = rel(t.v, s), ar = Math.abs(r);
+    const o = ss(Math.max(0, 1 - ar));
+    const u = F(r);
+    if (Math.abs(u) > U * 1.95) { t.el.style.visibility = 'hidden'; continue; }
+    t.el.style.visibility = '';
+    const lift = t.v === hover && ar > .5 && !isOpen ? 1 : 0;
+    t.lift += (lift - t.lift) * (reduce ? 1 : 1 - Math.exp(-dt * 12));
+    const sc = scl(u), kk = 1 / sc;
+    const z = P * (1 - kk) + o * H * .1;
+    const x = xsc(u) * kk, y = (H * .5 * (1 - sc) * .42 + o * H * .012 - t.lift * H * .05) * kk;
+    const rotY = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o + tiltY * o, rotX = tiltX * o;
+    t.el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    t.el.style.zIndex = Math.round(3000 + z);
+    t.sp.style.setProperty('--shade', Math.min(.6, o * .55 + (1 - sc) * .32).toFixed(3));
+    t.cv.style.setProperty('--shade', ((1 - o) * .82).toFixed(3));
+  }
+  const settle = ss(Math.max(0, 1 - Math.abs(T - s) * 3));
+  play.style.left = (W / 2 - d * .5 - 6) + 'px'; play.style.top = (cy + H * .36) + 'px';
+  play.style.transform = `scale(${isOpen ? 0 : settle})`;
+  cur.style.transform = `translate3d(${cx}px,${cyy}px,0)`;
+  cur.classList.toggle('open', onCover);
+  cur.classList.toggle('spine', !onCover && hover >= 0);
+  cur.classList.toggle('on', inside && !isOpen);
+  if (!visible && !isOpen && Math.abs(T - s) < 1e-3) { running = false; return; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* detail sheet grows out of the cover, poster bleeds in like ink */
+const detail = $('detail'), blobs = $('blobs'), pimg = $('pimg');
+const BLOBS = [[150,330,0],[340,600,120],[250,120,220],[90,760,300],[400,250,360],[260,860,420],[230,470,180]];
+let inkStart = -1;
+function coverBox() {
+  const t = tapes.reduce((a, b) => Math.abs(rel(b.v, s)) < Math.abs(rel(a.v, s)) ? b : a);
+  return t.cv.getBoundingClientRect();
+}
+const clipFrom = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
+function fitTitle(el, txt) {
+  el.textContent = txt; let fs = 44; el.setAttribute('font-size', fs);
+  try { while (el.getComputedTextLength() > 370 && fs > 22) { fs -= 2; el.setAttribute('font-size', fs); } } catch (e) {}
+}
+let lastFocus = null;
+function openDetail() {
+  if (isOpen) return; lastFocus = document.activeElement; isOpen = true; T = Math.round(T);
+  const f = FILMS[active], g = G[f.g];
+  $('dT').textContent = f.t; $('dS').textContent = f.en;
+  $('dM').textContent = `${g.vi} · Bài ${pad(active)} / 12`; $('dF').textContent = f.f; $('dP').textContent = f.p;
+  $('watch').href = BASE + f.id + '.html';
+  pimg.setAttribute('href', IMG[f.im]); pimg.style.filter = f.flt || 'none';
+  $('pbar').setAttribute('fill', g.hex); $('pbg').setAttribute('fill', g.hex); $('ptitle').setAttribute('fill', g.hex);
+  $('pnum').textContent = pad(active) + ' / 12'; fitTitle($('ptitle'), f.t); $('pen').textContent = f.en.toUpperCase();
+  blobs.innerHTML = BLOBS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0" fill="#fff"/>`).join('');
+  const cr = coverBox();
+  detail.classList.add('show'); document.documentElement.style.overflow = 'hidden'; cur.classList.remove('on');
+  fitTitle($('ptitle'), f.t);
+  detail.animate([{clipPath: clipFrom(cr)}, {clipPath: 'inset(0px 0px 0px 0px round 0px)'}],
+    {duration: reduce ? 1 : 1050, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both'});
+  detail.querySelectorAll('.ln>span').forEach((el, i) => el.animate([{transform: 'translateY(110%)'}, {transform: 'translateY(0)'}],
+    {duration: reduce ? 1 : 900, delay: reduce ? 0 : 620 + i * 75, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'}));
+  inkStart = performance.now() + (reduce ? -5000 : 520);
+  requestAnimationFrame(ink);
+  $('close').focus({preventScroll: true}); lastFocus = lastFocus || play;
+}
+function ink(now) {
+  const t = now - inkStart;
+  [...blobs.children].forEach((c, i) => {
+    const p = Math.min(1, Math.max(0, (t - BLOBS[i][2]) / 1250));
+    c.setAttribute('r', (720 * (1 - Math.pow(1 - p, 3))).toFixed(1));
+  });
+  if (isOpen && t < 2400) requestAnimationFrame(ink);
+}
+function closeDetail() {
+  if (!isOpen) return;
+  const a = detail.animate([{clipPath: 'inset(0px 0px 0px 0px round 0px)'}, {clipPath: clipFrom(coverBox())}],
+    {duration: reduce ? 1 : 850, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both'});
+  document.documentElement.style.overflow = '';
+  a.onfinish = () => { detail.classList.remove('show'); detail.getAnimations().forEach(x => x.cancel());
+    detail.querySelectorAll('.ln>span').forEach(el => el.getAnimations().forEach(x => x.cancel())); };
+  isOpen = false; if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll: true});
+}
+$('close').onclick = closeDetail;
+detail.addEventListener('pointermove', () => cur.classList.remove('open', 'spine'));
+/* plain list of the twelve lessons under the shelf */
+$('kcols').innerHTML = ['qk', 'ht', 'tl'].map(k => `<div class="kcol" style="--c:${G[k].c}"><h3>${G[k].vi}</h3><ol>` +
+  FILMS.filter(f => f.g === k).map(f => `<li><a href="${BASE + f.id}.html"><b>${esc(f.t)}</b><small>${esc(f.en)} · ${esc(f.f)}</small></a></li>`).join('') + '</ol></div>').join('');
+window.__shelf = {go: i => jumpTo(i), open: openDetail, close: closeDetail, state: () => ({active, isOpen})};
+})();
+</script>
+<script>if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });</script>
+<script>
+/* shared site menu: open and close the phone menu */
+(function(){
+  var t=document.querySelector('.tsn-toggle'),p=document.getElementById('tsnPanel');
+  if(!t||!p)return;
+  function set(o){t.setAttribute('aria-expanded',String(o));p.hidden=!o;}
+  t.addEventListener('click',function(){set(p.hidden);});
+  p.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);t.focus();}});
+  var mq=window.matchMedia('(min-width:1024px)');
+  var off=function(m){if(m.matches)set(false);};
+  if(mq.addEventListener)mq.addEventListener('change',off);else if(mq.addListener)mq.addListener(off);
+})();
+</script>
+<script src="assets/nav.js?v=20261221a" defer></script>
+</body>
+</html>
