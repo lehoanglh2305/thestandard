@@ -784,6 +784,30 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .intro-ctl button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .intro-ctl #introSnd{padding:0;width:44px}
 .intro-ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Dot halftone hero (Dec 2026): paper ground, navy ink, two printed medallions either side of the copy that dissolve between a rider and a domed hall ===== */
+.hero{background:#f6f2e9;color:#0b2a6b;padding-bottom:clamp(150px,14vw,220px)}
+.hero-art{position:absolute;inset:0;margin:0;pointer-events:none}
+.hero-dots{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-show{animation:none!important}
+.hero-grid{grid-template-columns:1fr;justify-items:center}
+.hero-copy{align-items:center;text-align:center;max-width:720px;margin-inline:auto}
+.hero h1,.hero .who b{color:#0b2a6b}
+.hero .who{color:#5f5d58}
+.hero-value{color:#3f4a62;margin-inline:auto}
+.hero .stamp{color:#6e2233;border-color:rgb(110 34 51 / .45);background:#f6f2e9}
+.hero h1,.hero .who,.hero-value{text-shadow:0 0 18px #f6f2e9,0 0 6px #f6f2e9}
+.hero .badges{justify-content:center}
+.hero .badges li{color:#0b2a6b;background:#f6f2e9;border-color:rgb(11 42 107 / .22)}
+.hero .actions{justify-content:center}
+.hero .btn{background:#0b2a6b;color:#fff;border-color:#0b2a6b;box-shadow:0 12px 26px -10px rgb(110 34 51 / .7),0 6px 22px -8px rgb(74 111 196 / .7),0 2px 14px -4px rgb(233 185 166 / .9)}
+.hero .btn:hover{background:#6e2233;border-color:#6e2233;color:#fff}
+.hero .btn.second{background:#f6f2e9;color:#0b2a6b;border-color:#0b2a6b;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.hero .btn.second:hover{background:#0b2a6b;color:#fff;border-color:#0b2a6b}
+.hero .scroll-cue{border-color:#0b2a6b;color:#0b2a6b;background:#f6f2e9}
+.hero .scroll-cue:hover{background:#0b2a6b;color:#f6f2e9}
+.hero-art .anim-toggle{border-color:rgb(11 42 107 / .5);color:#0b2a6b;background:#f6f2e9}
+@media (max-width:1023px){.hero{padding-bottom:clamp(300px,86vw,420px)}}
 </style>
 <script type="application/ld+json">
 {
@@ -1075,10 +1099,9 @@ html.intro-on,html.intro-on body{overflow:hidden}
       </div>
     </div>
     <div class="hero-art" id="heroArt">
-      <div class="hero-show" role="img" aria-label="Tranh khắc xanh cobalt: người cưỡi ngựa đi qua cao nguyên, núi và đồng cỏ" data-vi-label="Tranh khắc xanh cobalt: người cưỡi ngựa đi qua cao nguyên, núi và đồng cỏ" data-en-label="Cobalt engraving: a rider on horseback crossing a high plain with mountains and open grassland"><img src="assets/eng-cobalt-field.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high" style="--hx:50%"><img class="hs2" src="assets/eng-cobalt-dome.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" style="--hx:50%"><img class="hs3" src="assets/eng-cobalt-lake.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" style="--hx:30%"></div>
+      <canvas class="hero-dots" id="heroDots" aria-hidden="true"></canvas>
 
       <button type="button" class="anim-toggle" id="animToggle" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span data-vi="Tạm dừng hoạt ảnh" data-en="Pause animation">Tạm dừng hoạt ảnh</span></button>
-      <div class="hero-lid" aria-hidden="true"><ul class="course-pills"><li class="c-ielts">IELTS</li><li class="c-toeic">TOEIC</li><li class="c-aptis">APTIS</li><li class="c-found">Foundation</li></ul></div>
     </div>
     </div>
   </div>
@@ -1531,6 +1554,113 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   });
 });
 
+/* ---------- Dot halftone hero: two medallions (rider and domed hall) printed as dots, quiet behind the copy ---------- */
+(function(){
+  var cv = document.getElementById('heroDots'); if (!cv || !cv.getContext) return;
+  var hero = document.getElementById('home'), copy = hero.querySelector('.hero-copy'), root = document.documentElement;
+  var ctx = cv.getContext('2d');
+  var SRC = {o: 'assets/contact-overlook.webp', d: 'assets/eng-cobalt-dome.webp'};
+  var CUT = {LA: ['o', 185, 200, 160, 178, 0], RA: ['o', 185, 200, 160, 178, 1], LB: ['d', 380, 460, 260, 289, 0], RB: ['d', 380, 460, 260, 289, 1]};
+  var LOOP = 20, LEVELS = [0, .26, .52, .78, 1];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fA = document.createElement('canvas'), fB = document.createElement('canvas');
+  var cA = fA.getContext('2d', {willReadFrequently: true}), cB = fB.getContext('2d', {willReadFrequently: true});
+  var imgs = {}, W, H, DPR, step, rowStep, cols, rows, seeds, Q, Lay, t = 0, last = 0, running = false, visible = true;
+  function hash(a, b){ var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
+  function sm(a, b, x){ x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function mixAt(t, on, off, dur){ return sm(on, on + dur, t) * (1 - sm(off, off + dur, t)); }
+  function resize(){
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    step = Math.max(4.4, W / 240); rowStep = step * 1.7;
+    cols = Math.ceil(W / step); rows = Math.ceil(H / rowStep);
+    fA.width = fB.width = cols; fA.height = fB.height = rows;
+    seeds = new Float32Array(cols * rows);
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) seeds[j * cols + i] = .55 * hash(i, j) + .45 * hash(j * 3.1, 7.7);
+    var hr = hero.getBoundingClientRect(), cr = copy.getBoundingClientRect();
+    /* quiet zone: a rounded box round the copy where no dots print */
+    Q = {x: (cr.left + cr.width / 2 - hr.left), y: (cr.top + cr.height / 2 - hr.top), rx: cr.width / 2 + 28, ry: cr.height / 2 + 24};
+    var portrait = W < 1024 || H > W, hw, hh, cy;
+    if (portrait) {
+      var top = cr.bottom - hr.top + 8, avail = Math.max(120, H - top - 8);
+      hh = Math.min(W * .62 * 178 / 160, avail); hw = hh * 160 / 178; cy = top + avail / 2;
+    } else { hw = Math.min(W * .34, H * .62); hh = hw * 178 / 160; cy = H * .6; }
+    Lay = {hw: hw, hh: hh, cy: cy, portrait: portrait};
+    draw();
+  }
+  function bxOf(side){ var L = Lay; return side ? W - L.hw * (L.portrait ? .78 : 1) - W * .02 : W * .02 - (L.portrait ? L.hw * .22 : 0); }
+  function drawSide(c, key, side, tt){
+    var k = CUT[key], img = imgs[k[0]]; if (!img) return;
+    var L = Lay, ph = side ? Math.PI : 0, a = 2 * Math.PI * tt / LOOP;
+    var reach = (.022 * Math.sin(a + ph) + .008 * Math.sin(2 * a + 1.3 + ph)) * W;
+    var lift = .014 * Math.sin(a * 2 + .7 + ph) * H, sc = 1 + .05 * Math.sin(a + .9 + ph);
+    var bx = bxOf(side) + (side ? -reach : reach);
+    c.save(); c.scale(cols / W, rows / H);
+    c.translate(bx + L.hw / 2, L.cy + lift); c.scale(sc * (k[5] ? -1 : 1), sc);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(img, k[1], k[2], k[3], k[4], -L.hw / 2, -L.hh / 2, L.hw, L.hh);
+    c.restore();
+  }
+  function draw(){
+    if (!W || !Lay || !imgs.o || !imgs.d) return;
+    var tt = ((t % LOOP) + LOOP) % LOOP, L = Lay;
+    [[cA, 'LA', 'RA'], [cB, 'LB', 'RB']].forEach(function(z){ z[0].fillStyle = '#fff'; z[0].fillRect(0, 0, cols, rows); drawSide(z[0], z[1], 0, tt); drawSide(z[0], z[2], 1, tt); });
+    var dA = cA.getImageData(0, 0, cols, rows).data, dB = cB.getImageData(0, 0, cols, rows).data;
+    var mL = mixAt(tt, 6.2, 14.6, 1.6), mR = mixAt(tt, 2.4, 10.4, 1.6);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+    var R = step * .46, tick = Math.floor(tt * 7), bL = bxOf(0), bR = bxOf(1), top = L.cy - L.hh / 2;
+    for (var pass = 0; pass < 2; pass++) {
+      ctx.fillStyle = pass ? '#6e2233' : '#0b2a6b'; ctx.beginPath();
+      for (var j = 0; j < rows; j++) {
+        var g = hash(j, tick), shift = g > .965 ? Math.round((hash(tick, j) - .5) * 8) : 0, y = (j + .5) * rowStep;
+        var qy = Math.abs(y - Q.y) / Q.ry;
+        for (var i = 0; i < cols; i++) {
+          var si = Math.min(cols - 1, Math.max(0, i - shift)), k = j * cols + si, p = k * 4;
+          var side = i < cols / 2 ? 0 : 1, m = side ? mR : mL, s = seeds[k], useB = s < m;
+          var wine = shift !== 0 && hash(i, tick) > .55;
+          if ((pass === 1) !== wine) continue;
+          var d = useB ? dB : dA, lum = (.3 * d[p] + .59 * d[p + 1] + .11 * d[p + 2]) / 255;
+          var v = Math.min(1, Math.max(0, useB ? (lum - .42) / .32 : (.4 - lum) / .3));
+          if (v <= 0) continue;
+          var x = (i + .5) * step, u = (x - (side ? bR : bL)) / L.hw, w = (y - top) / L.hh;
+          v *= sm(.62, .4, Math.hypot((u - .5) * 1.05, (w - .5) * .95));
+          var edge = Math.abs(s - m);
+          if (m > .001 && m < .999 && edge < .12) v *= edge / .12 * (hash(i + tick, j) > .4 ? 1 : .3);
+          v *= .86 + .14 * Math.sin(tt * 3.2 + s * 40);
+          var qx = Math.abs(x - Q.x) / Q.rx;
+          v *= sm(1, 1.22, Math.pow(Math.pow(qx, 4) + Math.pow(qy, 4), .25));
+          var q = 0;
+          for (var n = LEVELS.length - 1; n >= 0; n--) if (v >= LEVELS[n] - .13) { q = LEVELS[n]; break; }
+          if (q <= 0) continue;
+          var r = R * (q < .3 ? .38 : q);
+          ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
+        }
+      }
+      ctx.fill();
+    }
+  }
+  function moving(){ return !reduce && visible && !root.classList.contains('anim-paused') && !document.hidden; }
+  function loop(now){
+    if (!moving()) { running = false; return; }
+    t += Math.min(.1, (now - last) / 1000); last = now; draw();
+    requestAnimationFrame(loop);
+  }
+  function kick(){ if (!running && moving()) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  var loaded = 0;
+  Object.keys(SRC).forEach(function(key){
+    var im = new Image(); im.decoding = 'async';
+    im.onload = function(){ imgs[key] = im; if (++loaded === 2) { draw(); kick(); } };
+    im.onerror = function(){ if (!im.dataset.retry) { im.dataset.retry = '1'; im.src = SRC[key] + '?r=' + Date.now(); } };
+    im.src = SRC[key];
+  });
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(resize, 120); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; kick(); }).observe(hero);
+  document.addEventListener('visibilitychange', kick);
+  new MutationObserver(kick).observe(root, {attributes: true, attributeFilter: ['class']});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  resize();
+})();
 /* ---------- Pause or play the hero animation (WCAG 2.2.2) ---------- */
 var art = document.getElementById('heroArt'), animBtn = document.getElementById('animToggle');
 animBtn.addEventListener('click', function(){
@@ -1777,7 +1907,7 @@ cover.addEventListener('pointerdown',function(e){
 /* Retry a picture once, bypassing any stale saved copy, if it fails to load */
 (function(){
   function retry(img){ if(img.dataset.retry) return; img.dataset.retry='1'; img.src=img.getAttribute('src').split('?')[0]+'?r='+Date.now(); }
-  document.querySelectorAll('.hero-show img,.contact-art img').forEach(function(img){
+  document.querySelectorAll('.contact-art img').forEach(function(img){
     img.addEventListener('error',function(){ retry(img); });
     if(img.complete && img.naturalWidth===0 && img.getAttribute('loading')!=='lazy') retry(img);
   });
