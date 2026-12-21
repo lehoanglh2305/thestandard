@@ -1213,10 +1213,6 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
       </div>
       <div class="msg" id="bkMsg" role="status"></div>
     </section>
-    <section style="grid-column:1/-1">
-      <h2 data-i="refs"></h2>
-      <ul class="refs" id="refs"></ul>
-    </section>
   </footer>
 </div>
 
@@ -2454,7 +2450,7 @@ $("#sheet").addEventListener("keydown", e => { if (cur.mode!=="flash") return;
 $("#revBtn").onclick = () => startRunner("review");
 
 /* ---------- language ---------- */
-function renderAll(){ paintStatic(); renderSummary(); renderRefs(); paintTool(false); }
+function renderAll(){ paintStatic(); renderSummary(); paintTool(false); }
 /* keep the reader's place when a language switch rebuilds the page */
 function placeOf(sel){ const bar=document.querySelector(".sitebar"), b0=bar?bar.offsetHeight:0, off=b0+Math.min(100,(innerHeight-b0)*0.3), list=[...document.querySelectorAll(sel)];
   if (scrollY<40) return null; let i=-1;
@@ -2478,14 +2474,6 @@ function setLang(l){ const place=placeOf(`#tool-${view.tool} .level, #tool-${vie
   heroOwl.el.setAttribute("aria-label", L().owl);
 }
 $("#lnEN").onclick = () => setLang("en"); $("#lnVI").onclick = () => setLang("vi");
-
-/* references (APA 7) from the sentence structure sources */
-function renderRefs(){
-  const ul=$("#refs"); if (ul.children.length) return;
-  const list = Object.values(C.sources).map(s=>s.apa).filter(Boolean).sort((a,b)=>a.localeCompare(b));
-  list.forEach(apa => { const m=apa.match(/https?:\/\/\S+$/), url=m?m[0]:"", txt=apa.replace(/https?:\/\/\S+$/,""), mm=txt.match(/^(.*?\(n\.d\.\)\. )([^.]*\.)(.*)$/);
-    ul.append(el("li",{}, ...(mm ? [mm[1], el("i",{text:mm[2]}), mm[3]] : [txt]), url ? el("a",{href:url, target:"_blank", rel:"noopener", text:url}) : null)); });
-}
 
 /* ---------- backup ---------- */
 const msg = t => { $("#bkMsg").textContent = t; };
