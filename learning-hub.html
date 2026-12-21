@@ -26,7 +26,146 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11'%3E%3Cpath fill='%23d97757' d='M2 0h1v1h5V0h1v2h1v1h1v4h1v2h-1v1H1V9H0V7h1V3h1z'/%3E%3Crect x='3' y='4' width='2' height='2' fill='%23faf9f5'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23faf9f5'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%23e8a55a'/%3E%3C/svg%3E">
 <link rel="preload" href="NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="NotoSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Noto Sans";font-weight:400;font-style:normal;font-display:swap;src:local("Noto Sans"),local("NotoSans-Regular"),url("NotoSans-Regular.woff2") format("woff2")}@font-face{font-family:"Noto Sans";font-weight:400;font-style:italic;font-display:swap;src:local("Noto Sans Italic"),local("NotoSans-Italic"),url("NotoSans-Italic.woff2") format("woff2")}@font-face{font-family:"Noto Sans";font-weight:500;font-style:normal;font-display:swap;src:local("Noto Sans Medium"),local("NotoSans-Medium"),url("NotoSans-Medium.woff2") format("woff2")}@font-face{font-family:"Noto Sans";font-weight:600;font-style:normal;font-display:swap;src:local("Noto Sans SemiBold"),local("NotoSans-SemiBold"),url("NotoSans-SemiBold.woff2") format("woff2")}@font-face{font-family:"Noto Sans";font-weight:700;font-style:normal;font-display:swap;src:local("Noto Sans Bold"),local("NotoSans-Bold"),url("NotoSans-Bold.woff2") format("woff2")}</style>
+<style>@font-face{font-family:"Noto Sans";font-weight:400;font-style:normal;font-display:swap;src:local("Noto Sans"),local("NotoSans-Regular"),url("NotoSans-Regular.woff2") format("woff2")}@font-face{font-family:"Noto Sans";font-weight:400;font-style:italic;font-display:swap;src:local("Noto Sans Italic"),local("NotoSans-Italic"),url("NotoSans-Italic.woff2") format("woff2")}@font-face{font-family:"Noto Sans";font-weight:500;font-style:normal;font-display:swap;src:local("Noto Sans Medium"),local("NotoSans-Medium"),url("NotoSans-Medium.woff2") format("woff2")}@font-face{font-family:"Noto Sans";font-weight:600;font-style:normal;font-display:swap;src:local("Noto Sans SemiBold"),local("NotoSans-SemiBold"),url("NotoSans-SemiBold.woff2") format("woff2")}@font-face{font-family:"Noto Sans";font-weight:700;font-style:normal;font-display:swap;src:local("Noto Sans Bold"),local("NotoSans-Bold"),url("NotoSans-Bold.woff2") format("woff2")}@font-face{font-family:"Playfair Display";src:url(fonts/playfair-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{--kInk:#0b2a6b;--kWine:#6e2233;--kSlate:#22303f;--kNavy:#0b2a6b;--kDot:rgba(11,42,107,.55);--kDot2:rgba(70,90,150,.22);--kFloor:rgba(40,32,20,.30);--kFloor2:rgba(40,32,20,.10);--kBg:#ece6d9;--kSheet:#f6f1e7}
+:root[data-ts="study"][data-theme="dark"]{--kInk:#e8bfae;--kDot:rgba(232,191,174,.5);--kDot2:rgba(232,191,174,.12);--kFloor:rgba(0,0,0,.45);--kFloor2:rgba(0,0,0,.18);--kBg:#0f1c33;--kSheet:#16264a}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]){--kInk:#e8bfae;--kDot:rgba(232,191,174,.5);--kDot2:rgba(232,191,174,.12);--kFloor:rgba(0,0,0,.45);--kFloor2:rgba(0,0,0,.18);--kBg:#0f1c33;--kSheet:#16264a}}
+.kwrap{position:relative;isolation:isolate;z-index:0;height:clamp(580px,80svh,760px);margin:-24px -28px 0;border-radius:16px 16px 0 0;overflow:hidden;background:var(--kBg);color:var(--kInk);user-select:none;-webkit-user-select:none;
+  --H:min(40vh,30vw);--cy:37%;--ease:cubic-bezier(.2,.8,.2,1);--serif:"Playfair Display",Georgia,serif;--cond:"Barlow Condensed","Barlow",sans-serif}
+@media (pointer:fine){.kwrap,.kwrap button{cursor:none}}
+.kwrap button{font:inherit;color:inherit;background:none;border:0}
+.kwrap .k-lbl,.kdetail .k-lbl{font:600 12px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase}
+.k-h1{position:absolute;left:0;right:0;top:22px;text-align:center;z-index:20;font:600 13px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--kInk)}
+.k-big{position:absolute;top:9%;z-index:1;pointer-events:none;writing-mode:vertical-rl;text-orientation:upright;
+  font:800 min(17vh,12vw)/.92 var(--cond);letter-spacing:-.04em;
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:radial-gradient(circle at 50% 50%,var(--kDot) 0 36%,transparent 40%),linear-gradient(var(--kDot2),var(--kDot2));
+  background-size:3px 3px,100% 100%}
+.k-big.k-l{left:2.4vw}.k-big.k-r{right:2.4vw;top:6%;line-height:.84}
+.k-shelf{position:absolute;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;z-index:10;touch-action:pan-y}
+.k-floor{position:absolute;left:50%;top:calc(var(--cy) + var(--H)*.47);width:min(96vw,calc(var(--H)*3.6));height:calc(var(--H)*.26);transform:translateX(-50%);z-index:9;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 40%,var(--kFloor),var(--kFloor2) 55%,transparent 72%)}
+.k-stage{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.k-tape{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.k-face{position:absolute;top:calc(var(--H)/-2);height:var(--H);backface-visibility:hidden;border-radius:2px;overflow:hidden}
+.k-face::after{content:"";position:absolute;inset:0;background:#0d0b08;opacity:var(--shade,0);pointer-events:none}
+.k-face.k-sp{width:var(--ws);left:calc(var(--ws)/-2);transform:translateZ(calc(var(--d)/2))}
+.k-face.k-cv{width:var(--d);left:calc(var(--d)/-2);transform:rotateY(90deg) translateZ(calc(var(--ws)/2));box-shadow:0 34px 60px -30px rgba(20,16,10,.6)}
+.k-sp{background:var(--c);color:#f5efe2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--H)*.03) 0}
+.k-sp::before{content:"";position:absolute;left:12%;right:12%;top:18%;bottom:18%;border-left:1px solid rgba(245,239,226,.35);border-right:1px solid rgba(245,239,226,.35);pointer-events:none}
+.k-sp b{font:700 calc(var(--H)*.05)/1 var(--cond);letter-spacing:.02em}
+.k-sp span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 calc(var(--H)*.052)/1 var(--serif);white-space:nowrap;overflow:hidden;max-height:62%}
+.k-sp em{font:600 calc(var(--H)*.024)/1 var(--font-sans);font-style:normal;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.8}
+.k-cv{background:var(--c)}
+.k-cv .k-img{position:absolute;inset:0;background:var(--img) var(--pos,50%) 50%/cover;filter:var(--flt,none)}
+.k-i-bd{--img:url(assets/eng-burg-dome.webp)}.k-i-bk{--img:url(assets/eng-burg-lake.webp)}.k-i-bl{--img:url(assets/eng-burg-land.webp)}
+.k-i-cd{--img:url(assets/eng-cobalt-dome.webp)}.k-i-ck{--img:url(assets/eng-cobalt-lake.webp)}.k-i-cl{--img:url(assets/eng-cobalt-land.webp)}.k-i-cf{--img:url(assets/eng-cobalt-field.webp)}
+.k-cv .k-sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--H)*.04) calc(var(--H)*.035)}
+.k-cv .k-hd{display:flex;justify-content:space-between;align-items:center;background:var(--c);color:#f5efe2;margin:calc(var(--H)*-.04) calc(var(--H)*-.035) 0;padding:calc(var(--H)*.028) calc(var(--H)*.035);font:600 calc(var(--H)*.022)/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase}
+.k-cv .k-tt{background:#f5f1e8;color:var(--c);padding:calc(var(--H)*.03) calc(var(--H)*.032);box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.k-cv .k-tt strong{display:block;font:400 calc(var(--H)*.072)/1.02 var(--serif);letter-spacing:-.01em}
+.k-cv .k-tt small{display:block;margin-top:calc(var(--H)*.016);font:700 calc(var(--H)*.026)/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:#15161b}
+.k-cv .k-ft{align-self:flex-start;background:var(--c);color:#f5efe2;padding:calc(var(--H)*.014) calc(var(--H)*.02);font:600 calc(var(--H)*.024)/1.2 var(--font-sans)}
+.kplay{position:absolute;z-index:12;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px solid var(--kInk)!important;color:var(--kInk);display:grid;place-items:center;background:var(--kBg)!important;transform:scale(0)}
+.kplay svg{width:12px;height:12px;margin-left:2px}
+.k-cap{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--H)/2 + 4.2vh);display:grid;justify-items:center;gap:10px;z-index:20;pointer-events:none}
+.k-ln{display:block;overflow:hidden;position:relative}
+.k-ln>span{display:block}
+.k-ln>span+span{position:absolute;left:0;right:0;top:0}
+.k-cap .k-ln{width:min(80vw,680px);text-align:center}
+.k-cap .k-t{font:400 clamp(28px,3.4vw,46px)/1.15 var(--serif);color:var(--kInk);padding-bottom:.08em}
+.k-cap .k-s{color:var(--kInk);letter-spacing:.24em}
+.k-cap .k-rule{width:18px;height:1px;background:var(--kInk);margin:4px 0}
+.k-cap .k-y{font:600 13px/1.2 var(--font-sans);letter-spacing:.08em;color:var(--mocha)}
+.karrow{position:absolute;top:calc(var(--cy) + var(--H)/2 + 4.2vh + clamp(14px,1.7vw,23px) - 22px);width:44px;height:44px;display:grid;place-items:center;z-index:21;color:var(--kInk)}
+.karrow svg{width:24px;height:12px}
+.karrow.k-l{left:calc(50% - min(21vw,280px) - 44px)}.karrow.k-r{left:calc(50% + min(21vw,280px))}
+.ktime{position:absolute;left:36px;right:36px;bottom:50px;height:40px;z-index:20;color:var(--kInk)}
+.ktime .k-line{position:absolute;left:0;right:0;top:12px;height:1px;background:currentColor;opacity:.75}
+.ktime .k-tk{position:absolute;top:6px;width:1px;height:13px;background:currentColor;opacity:.75}
+.ktime .k-tk.k-mn{top:9px;height:7px;opacity:.4}
+.ktime .k-yr{position:absolute;top:27px;transform:translateX(-50%);font:600 12px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ktime .k-now{position:absolute;top:0;width:1px;height:25px;background:currentColor;opacity:.35}
+.ktime .k-dot{position:absolute;top:12px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--kWine)}
+:root[data-ts="study"][data-theme="dark"] .ktime .k-dot{background:#e8bfae}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]) .ktime .k-dot{background:#e8bfae}}
+.ktime .k-hit{position:absolute;inset:-6px 0 0;cursor:pointer}
+.khint{position:absolute;left:36px;right:36px;bottom:14px;display:flex;justify-content:center;z-index:20;color:var(--mocha)}
+.kcur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:58px;height:58px;margin:-29px 0 0 -29px;display:none;color:var(--kInk)}
+@media (pointer:fine){.kcur.k-on{display:block}}
+.kcur .k-ring{position:absolute;inset:0;border:1.5px solid currentColor;border-radius:50%;transition:transform .5s var(--ease),background-color .4s var(--ease)}
+.kcur .k-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:currentColor;transition:transform .4s var(--ease)}
+.kcur .k-txt{position:absolute;inset:0;display:grid;place-items:center;color:var(--kBg);font:600 10px/1.25 var(--font-sans);letter-spacing:.1em;text-align:center;transform:scale(0);transition:transform .45s var(--ease)}
+.kcur.k-open .k-ring{transform:scale(1.75);background:currentColor}
+.kcur.k-open .k-dot{transform:scale(0)}
+.kcur.k-open .k-txt{transform:scale(1)}
+.kcur.k-spine .k-ring{transform:scale(.72)}
+.kcur.k-btn .k-ring{transform:scale(.55)}
+.kcur.k-btn .k-dot{transform:scale(0)}
+.kdetail{position:fixed;inset:0;z-index:200;background:var(--kSheet);color:var(--cocoa);visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:100px 6vw 56px 7vw;overflow:hidden;--serif:"Playfair Display",Georgia,serif;--cond:"Barlow Condensed","Barlow",sans-serif}
+.kdetail.k-show{visibility:visible}
+.kdetail .k-close{position:absolute;left:36px;top:28px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;background:none;color:var(--kInk);cursor:pointer}
+.kdetail .k-txtcol{align-self:center;display:grid;gap:18px;max-width:560px}
+.kdetail h2{font:400 clamp(40px,4.8vw,74px)/1.08 var(--serif);letter-spacing:-.02em;color:var(--kInk)}
+.kdetail h2 .k-ln{padding-bottom:.1em}
+.kdetail .k-s{color:var(--kWine)}
+:root[data-ts="study"][data-theme="dark"] .kdetail .k-s{color:#e8bfae}
+@media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]) .kdetail .k-s{color:#e8bfae}}
+.kdetail .k-meta{color:var(--mocha)}
+.kdetail .k-fx{font:700 clamp(21px,1.8vw,26px)/1.25 var(--cond);letter-spacing:.03em}
+.kdetail p.k-syn{font:italic 400 20px/1.5 var(--serif);max-width:42ch}
+.kdetail .k-credit{font:400 17px/1.5 var(--font-sans);color:var(--mocha);max-width:44ch}
+.kdetail .k-watch{justify-self:start;margin-top:10px;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--kInk);color:var(--kSheet);text-decoration:none;transition:transform .3s}
+.kdetail .k-watch:hover{transform:translateY(-2px)}
+.kdetail .k-poster{align-self:center;justify-self:center;height:min(100%,76vh);aspect-ratio:474/900;max-width:100%}
+.kdetail .k-poster svg{width:100%;height:100%;display:block;overflow:visible}
+.kdetail .k-ln>span{transform:translateY(110%)}
+.klist{max-width:1200px;margin:0 auto;padding:56px 16px 72px}
+.klist h2{font:800 clamp(30px,4vw,44px)/1 var(--font-display);color:var(--cocoa);margin-bottom:8px}
+.klist>p{color:var(--mocha);margin-bottom:24px}
+.kcols{display:grid;gap:20px}
+@media (min-width:760px){.kcols{grid-template-columns:repeat(3,1fr)}}
+.kcol{background:var(--paper);border:1px solid var(--sand);border-radius:16px;padding:20px 22px;border-top:6px solid var(--c)}
+.kcol h3{font:700 15px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mocha);margin-bottom:12px}
+.kcol ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.kcol a{display:flex;flex-direction:column;justify-content:center;min-height:52px;color:var(--cocoa);text-decoration:none;border-bottom:1px solid var(--sand);padding:6px 0}
+.kcol li:last-child a{border-bottom:0}
+.kcol a:hover b{color:var(--cobalt)}
+.kcol b{font-weight:600}
+.kcol small{color:var(--mocha);font-size:15px}
+@media (max-width:767px){
+  .kwrap{height:clamp(560px,78svh,700px);margin:-20px -18px 0;--H:min(64vw,38svh);--cy:44%}
+  .k-big{font-size:22vw;top:9%;opacity:.8}.k-big.k-r{top:7%}
+  .k-cap .k-t{font-size:27px}
+  .karrow{top:auto;bottom:86px}
+  .karrow.k-l{left:12px}.karrow.k-r{left:auto;right:12px}
+  .ktime{left:16px;right:16px;bottom:22px}
+  .khint{display:none}
+  .kdetail{grid-template-columns:1fr;grid-template-rows:auto auto;padding:84px 22px 40px;overflow-y:auto;gap:24px;align-content:start}
+  .kdetail .k-close{left:16px;top:18px}
+  .kdetail .k-poster{order:-1;height:40svh}
+  .kdetail h2{font-size:38px}
+  .kdetail p.k-syn{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.kcur .k-ring,.kcur .k-dot,.kcur .k-txt{transition:none}}
+
+
+/* hub fit: fonts, headings and progress marks */
+.kwrap,.kdetail{--font-sans:Barlow,Arial,sans-serif;font-family:var(--font-sans)}
+.kwrap .k-h1{margin:0;font:600 13px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--kInk)}
+.k-sp .k-mk{display:grid;place-items:center;min-height:calc(var(--H)*.04);font:700 calc(var(--H)*.034)/1 var(--font-sans);font-style:normal;color:#f0c987;position:relative;z-index:1}
+.k-sp .k-mk.k-q1::after,.k-sp .k-mk.k-q0::after{content:"";width:calc(var(--H)*.016);height:calc(var(--H)*.016);border-radius:50%;margin-top:3px;background:#7ad08a}
+.k-sp .k-mk.k-q0::after{background:#f08a8a}
+.k-sp .k-mk{flex-direction:column;display:flex;align-items:center}
+.kdetail .k-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.kdetail .k-watch{margin-top:10px;border:1.5px solid var(--kInk);font:600 13px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.kdetail .k-alt{background:transparent;color:var(--kInk)}
+.kdetail .k-alt:hover{background:var(--kInk);color:var(--kSheet)}
+.klistd{margin-top:16px}
+.klistd>summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:600}
+.klistd>p{margin:4px 0 0}
+
+</style>
 <style>
 /* Chiioo lesson design system: one deliberate cream look */
 :root{
@@ -888,7 +1027,7 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
   <div class="top sitebar">
     <a class="mark" href="./" aria-label="The Standard, home"><img class="mark-logo mark-light" src="assets/logo-black.png" alt="" width="760" height="96"><img class="mark-logo mark-dark" src="assets/logo-white.png" alt="" width="760" height="96"></a>
     <nav class="sitenav" aria-label="Site">
-      <ul id="navList" class="tn-bar" data-keep="1"><li class="tn-home"><a class="tn-top" href="./">Trang chủ</a></li><li class="tn-g tn-solo"><a class="tn-top" href="route-map.html">Lộ trình A1 đến C2</a></li><li class="tn-g tn-solo"><a class="tn-top" href="lo-trinh-ielts.html">Lộ trình IELTS</a></li><li class="tn-g is-active"><button type="button" class="tn-top" aria-expanded="false" aria-controls="tn-dd-self"><span>Tự học</span><svg class="tn-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tn-dd" id="tn-dd-self" data-label="Tự học"><a class="tn-item" href="learning-hub.html" aria-current="page"><span class="tn-name">Tự học ngữ pháp</span><span class="tn-desc">Cấu trúc câu và 12 thì, có bài kiểm tra</span></a><a class="tn-item" href="writing.html"><span class="tn-name">IELTS Writing</span><span class="tn-desc">Từ vựng, câu và bài mẫu Task 1, Task 2</span></a><a class="tn-item" href="vocab-flashcards.html"><span class="tn-name">Vocab Flashcards</span><span class="tn-desc">Thẻ từ, chính tả và gõ nhanh</span></a><a class="tn-item" href="ke-12-thi.html"><span class="tn-name">Kệ 12 thì</span><span class="tn-desc">Lướt 12 thì như kệ băng, mở từng bài học</span></a><a class="tn-item" href="games/index.html"><span class="tn-name">Trò chơi ngữ pháp</span><span class="tn-desc">Đấu Tháp và Võ Đài, đấu với máy hoặc online</span></a></div></li></ul>
+      <ul id="navList" class="tn-bar" data-keep="1"><li class="tn-home"><a class="tn-top" href="./">Trang chủ</a></li><li class="tn-g tn-solo"><a class="tn-top" href="route-map.html">Lộ trình A1 đến C2</a></li><li class="tn-g tn-solo"><a class="tn-top" href="lo-trinh-ielts.html">Lộ trình IELTS</a></li><li class="tn-g is-active"><button type="button" class="tn-top" aria-expanded="false" aria-controls="tn-dd-self"><span>Tự học</span><svg class="tn-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tn-dd" id="tn-dd-self" data-label="Tự học"><a class="tn-item" href="learning-hub.html" aria-current="page"><span class="tn-name">Tự học ngữ pháp</span><span class="tn-desc">Kệ 12 thì, cấu trúc câu và bài kiểm tra</span></a><a class="tn-item" href="writing.html"><span class="tn-name">IELTS Writing</span><span class="tn-desc">Từ vựng, câu và bài mẫu Task 1, Task 2</span></a><a class="tn-item" href="vocab-flashcards.html"><span class="tn-name">Vocab Flashcards</span><span class="tn-desc">Thẻ từ, chính tả và gõ nhanh</span></a><a class="tn-item" href="games/index.html"><span class="tn-name">Trò chơi ngữ pháp</span><span class="tn-desc">Đấu Tháp và Võ Đài, đấu với máy hoặc online</span></a></div></li></ul>
     </nav>
     <div style="display:flex;gap:6px;align-items:center;flex:none">
     <button type="button" class="themeb" id="themeBtn"></button>
@@ -932,9 +1071,63 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
     </div>
   </section>
 
-  <section class="lessons" aria-labelledby="lessonsT">
-    <div class="lhead"><h2 id="lessonsT" data-i="lessonsT">12 thì: bài học chuyên sâu</h2><p data-i="lessonsP">Mỗi bài có trục thời gian, công thức, lỗi hay gặp, câu bị động và bài tập tự chấm. Học theo thứ tự từ bài 1.</p></div>
-    <div class="lgrid"><div class="lcol"><span class="eyebrow">Nền tảng</span><ol><li><a href="ngu-phap/hien-tai-don.html"><span class="ln num">1</span><span>Hiện tại đơn</span></a></li><li><a href="ngu-phap/hien-tai-tiep-dien.html"><span class="ln num">2</span><span>Hiện tại tiếp diễn</span></a></li><li><a href="ngu-phap/qua-khu-don.html"><span class="ln num">3</span><span>Quá khứ đơn</span></a></li><li><a href="ngu-phap/tuong-lai-don.html"><span class="ln num">4</span><span>Tương lai đơn và be going to</span></a></li></ol></div><div class="lcol"><span class="eyebrow">Trung cấp</span><ol><li><a href="ngu-phap/hien-tai-hoan-thanh.html"><span class="ln num">5</span><span>Hiện tại hoàn thành</span></a></li><li><a href="ngu-phap/qua-khu-tiep-dien.html"><span class="ln num">6</span><span>Quá khứ tiếp diễn</span></a></li><li><a href="ngu-phap/tuong-lai-tiep-dien.html"><span class="ln num">7</span><span>Tương lai tiếp diễn</span></a></li><li><a href="ngu-phap/qua-khu-hoan-thanh.html"><span class="ln num">8</span><span>Quá khứ hoàn thành</span></a></li></ol></div><div class="lcol"><span class="eyebrow">Nâng cao</span><ol><li><a href="ngu-phap/hien-tai-hoan-thanh-tiep-dien.html"><span class="ln num">9</span><span>Hiện tại hoàn thành tiếp diễn</span></a></li><li><a href="ngu-phap/qua-khu-hoan-thanh-tiep-dien.html"><span class="ln num">10</span><span>Quá khứ hoàn thành tiếp diễn</span></a></li><li><a href="ngu-phap/tuong-lai-hoan-thanh.html"><span class="ln num">11</span><span>Tương lai hoàn thành</span></a></li><li><a href="ngu-phap/tuong-lai-hoan-thanh-tiep-dien.html"><span class="ln num">12</span><span>Tương lai hoàn thành tiếp diễn</span></a></li></ol></div></div>
+  <section class="lessons" id="ke-12-thi" aria-labelledby="lessonsT" style="scroll-margin-top:96px">
+<div class="kwrap" id="kwrap">
+<h2 class="k-h1" id="lessonsT" data-i="lessonsT">12 thì: bài học chuyên sâu</h2>
+<div class="k-big k-l" aria-hidden="true">12</div>
+<div class="k-big k-r" aria-hidden="true">THÌ</div>
+<div class="k-floor" aria-hidden="true"></div>
+<section class="k-shelf" id="shelf" aria-label="Kệ 12 thì" data-kl="shelf"><div class="k-stage" id="stage"></div></section>
+<button class="kplay" id="play" aria-label="Mở bài học" data-kl="openA"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z" fill="currentColor"/></svg></button>
+<div class="k-cap" aria-live="polite">
+  <span class="k-ln k-t" id="capT"></span>
+  <span class="k-ln k-s k-lbl" id="capS"></span>
+  <span class="k-rule"></span>
+  <span class="k-ln k-y" id="capY"></span>
+</div>
+<button class="karrow k-l" id="prev" aria-label="Thì trước" data-kl="prevA"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+<button class="karrow k-r" id="next" aria-label="Thì sau" data-kl="nextA"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+<div class="ktime" id="time" aria-label="Trục thời gian" data-kl="timeA"><span class="k-line"></span><span class="k-dot" id="tdot"></span><span class="k-hit" id="thit"></span></div>
+<div class="khint k-lbl" data-k="hint">Kéo, vuốt hoặc dùng phím mũi tên. Bấm bìa băng để xem bài.</div>
+</div>
+<div class="kdetail" id="detail" role="dialog" aria-modal="true" aria-label="Chi tiết bài học" data-kl="detailA">
+  <button class="k-close box k-lbl" id="close" data-k="close">Đóng</button>
+  <div class="k-txtcol">
+    <span class="k-ln k-s k-lbl"><span id="dS"></span></span>
+    <h2><span class="k-ln"><span id="dT"></span></span></h2>
+    <span class="k-ln k-meta k-lbl"><span id="dM"></span></span>
+    <span class="k-ln k-fx"><span id="dF"></span></span>
+    <p class="k-syn"><span class="k-ln"><span id="dP"></span></span></p>
+    <span class="k-ln k-credit"><span id="dQ"></span></span>
+    <span class="k-ln k-credit"><span data-k="credit">Bài học có trục thời gian, hình minh họa, câu bị động và bài tập tự chấm.</span></span>
+    <span class="k-ln"><span class="k-acts"><a class="k-watch k-lbl" id="watch" href="#" data-k="open">Mở bài học</a><button type="button" class="k-watch k-alt k-lbl" id="kPractice" data-k="practice">Luyện thì này</button></span></span>
+  </div>
+  <div class="k-poster">
+    <svg id="psvg" viewBox="0 0 474 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <filter id="inkf" x="-30%" y="-30%" width="160%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <mask id="inkm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300"><g filter="url(#inkf)" id="blobs"></g></mask>
+        <clipPath id="pclip"><rect width="474" height="900"/></clipPath>
+      </defs>
+      <g clip-path="url(#pclip)" mask="url(#inkm)">
+        <rect id="pbg" width="474" height="900" fill="#0b2a6b"/>
+        <image id="pimg" href="" x="0" y="0" width="474" height="900" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="0" y="0" width="474" height="64" id="pbar" fill="#0b2a6b"/>
+        <text x="28" y="40" fill="#f5efe2" font-family="Barlow" font-weight="600" font-size="17" letter-spacing="3">THE STANDARD</text>
+        <text x="446" y="40" fill="#f5efe2" font-family="Barlow" font-weight="600" font-size="17" letter-spacing="3" text-anchor="end" id="pnum">01 / 12</text>
+        <rect x="28" y="640" width="418" height="200" fill="#f5f1e8"/>
+        <text x="52" y="730" id="ptitle" font-family="Playfair Display" font-size="44" fill="#0b2a6b"></text>
+        <text x="52" y="790" id="pen" font-family="Barlow Condensed" font-weight="700" font-size="22" letter-spacing="3" fill="#15161b"></text>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="kcur" id="cur"><span class="k-ring"></span><span class="k-dot"></span><span class="k-txt">MỞ<br>BÀI</span></div>
+    <details class="klistd"><summary data-i="lessonsList">Xem dạng danh sách theo thứ tự nên học</summary><p data-i="lessonsP">Mỗi bài có trục thời gian, công thức, lỗi hay gặp, câu bị động và bài tập tự chấm. Học theo thứ tự từ bài 1.</p>
+    <div class="lgrid"><div class="lcol"><span class="eyebrow">Nền tảng</span><ol><li><a href="ngu-phap/hien-tai-don.html"><span class="ln num">1</span><span>Hiện tại đơn</span></a></li><li><a href="ngu-phap/hien-tai-tiep-dien.html"><span class="ln num">2</span><span>Hiện tại tiếp diễn</span></a></li><li><a href="ngu-phap/qua-khu-don.html"><span class="ln num">3</span><span>Quá khứ đơn</span></a></li><li><a href="ngu-phap/tuong-lai-don.html"><span class="ln num">4</span><span>Tương lai đơn và be going to</span></a></li></ol></div><div class="lcol"><span class="eyebrow">Trung cấp</span><ol><li><a href="ngu-phap/hien-tai-hoan-thanh.html"><span class="ln num">5</span><span>Hiện tại hoàn thành</span></a></li><li><a href="ngu-phap/qua-khu-tiep-dien.html"><span class="ln num">6</span><span>Quá khứ tiếp diễn</span></a></li><li><a href="ngu-phap/tuong-lai-tiep-dien.html"><span class="ln num">7</span><span>Tương lai tiếp diễn</span></a></li><li><a href="ngu-phap/qua-khu-hoan-thanh.html"><span class="ln num">8</span><span>Quá khứ hoàn thành</span></a></li></ol></div><div class="lcol"><span class="eyebrow">Nâng cao</span><ol><li><a href="ngu-phap/hien-tai-hoan-thanh-tiep-dien.html"><span class="ln num">9</span><span>Hiện tại hoàn thành tiếp diễn</span></a></li><li><a href="ngu-phap/qua-khu-hoan-thanh-tiep-dien.html"><span class="ln num">10</span><span>Quá khứ hoàn thành tiếp diễn</span></a></li><li><a href="ngu-phap/tuong-lai-hoan-thanh.html"><span class="ln num">11</span><span>Tương lai hoàn thành</span></a></li><li><a href="ngu-phap/tuong-lai-hoan-thanh-tiep-dien.html"><span class="ln num">12</span><span>Tương lai hoàn thành tiếp diễn</span></a></li></ol></div></div></details>
   </section>
   <section class="lessons" aria-labelledby="advT">
     <div class="lhead"><h2 id="advT" data-i="advT">Ngữ pháp nâng cao</h2><p data-i="advP">Học sau khi xong 12 thì. Mỗi bài có sơ đồ, cấu trúc, lỗi người Việt hay mắc và bài tập tự chấm.</p></div>
@@ -1498,7 +1691,7 @@ const UI = {
   ssEye:"Tool 01 · A1 to C1", ssLede:"Each topic explains one rule, shows coloured examples you can tap, and ends with practice. Tick a topic when you feel sure of it.",
   ttName:"Tense timeline", ttDesc:"The twelve tenses on one timeline, with form, use, common mistakes and a quiz for each.",
   ttEye:"Tool 02 · Twelve tenses", ttLede:"Columns show the time, rows show the aspect. Open a tense to learn it, or pick a signal word to see which tenses use it.",
-  ctName:"Class tools", ctDesc:"A speaking wheel, speaking pairs and a seat plan for the classroom.", ctFor:"For teachers", ctTitle:"Class tools · The Standard", ctEyebrow:"Class tools · For teachers", ctH1:"Speaking activities for the classroom", ctDataT:"Your data", ctData:"Class lists, topics and seat plans are saved in this browser on this device only and are never sent anywhere. Bookmark this page to come back to it.", navHome:"Home", pgRoute:"A1 to C2 route map", pgWriting:"IELTS Writing", pgIelts:"IELTS roadmap", pgVocab:"Vocab Flashcards", pgHub:"Self study", ieltsT:"IELTS practice", lessonsT:"The 12 tenses: full lessons", advT:"Advanced grammar", advP:"Study these after the 12 tenses. Each lesson has diagrams, forms, common mistakes and self checking practice.", lessonsP:"Each lesson has timelines, forms, common mistakes, the passive and self checking practice. Start from lesson 1.", ieltsW:"Vocabulary, sentence patterns and annotated model answers", ieltsR:"IELTS roadmap", ieltsRd:"How long to reach your target band", fullLesson:"Full lesson", pgWriting:"IELTS Writing", pgIelts:"IELTS roadmap", pgVocab:"Vocab Flashcards", pgL:"Learning pages", navLearn:"Learning",
+  ctName:"Class tools", ctDesc:"A speaking wheel, speaking pairs and a seat plan for the classroom.", ctFor:"For teachers", ctTitle:"Class tools · The Standard", ctEyebrow:"Class tools · For teachers", ctH1:"Speaking activities for the classroom", ctDataT:"Your data", ctData:"Class lists, topics and seat plans are saved in this browser on this device only and are never sent anywhere. Bookmark this page to come back to it.", navHome:"Home", pgRoute:"A1 to C2 route map", pgWriting:"IELTS Writing", pgIelts:"IELTS roadmap", pgVocab:"Vocab Flashcards", pgHub:"Self study", ieltsT:"IELTS practice", lessonsT:"The 12 tenses: full lessons", advT:"Advanced grammar", advP:"Study these after the 12 tenses. Each lesson has diagrams, forms, common mistakes and self checking practice.", lessonsP:"Each lesson has timelines, forms, common mistakes, the passive and self checking practice. Start from lesson 1.", lessonsList:"See the lessons as a list, in the suggested order", ieltsW:"Vocabulary, sentence patterns and annotated model answers", ieltsR:"IELTS roadmap", ieltsRd:"How long to reach your target band", fullLesson:"Full lesson", pgWriting:"IELTS Writing", pgIelts:"IELTS roadmap", pgVocab:"Vocab Flashcards", pgL:"Learning pages", navLearn:"Learning",
   ctLede:"Three small tools for speaking lessons. Names, topics and plans stay in this browser and are never sent anywhere.",
   countTop:(d,n)=>`${d} / ${n} learned`, countTen:(d,n)=>`${d} / ${n} learned`,
   hide:"Hide learned", allAreas:"All areas", shown:n=>`${n} shown`, noTopics:"No topics match these filters.",
@@ -1589,7 +1782,7 @@ const UI = {
   ssEye:"Công cụ 01 · A1 đến C1", ssLede:"Mỗi chủ đề giải thích một quy tắc, có ví dụ tô màu để bạn chạm vào, và kết thúc bằng phần luyện tập. Hãy đánh dấu chủ đề khi bạn đã chắc chắn.",
   ttName:"Dòng thời gian các thì", ttDesc:"Mười hai thì trên cùng một dòng thời gian, kèm cấu trúc, cách dùng, lỗi thường gặp và câu đố cho từng thì.",
   ttEye:"Công cụ 02 · Mười hai thì", ttLede:"Cột cho biết thời gian, hàng cho biết dạng thì. Mở một thì để học, hoặc chọn một từ dấu hiệu để xem những thì nào dùng nó.",
-  ctName:"Công cụ lớp học", ctDesc:"Vòng quay nói, ghép cặp nói và sơ đồ chỗ ngồi cho lớp học.", ctFor:"Dành cho giáo viên", ctTitle:"Công cụ lớp học · The Standard", ctEyebrow:"Công cụ lớp học · Dành cho giáo viên", ctH1:"Hoạt động nói cho lớp học", ctDataT:"Dữ liệu của bạn", ctData:"Danh sách lớp, chủ đề và sơ đồ chỗ ngồi chỉ được lưu trong trình duyệt trên thiết bị này và không được gửi đi đâu. Hãy lưu trang này vào dấu trang để quay lại.", navHome:"Trang chủ", pgRoute:"Lộ trình A1 đến C2", pgWriting:"IELTS Writing", pgIelts:"Lộ trình IELTS", pgVocab:"Vocab Flashcards", pgHub:"Tự học", ieltsT:"Luyện IELTS", lessonsT:"12 thì: bài học chuyên sâu", advT:"Ngữ pháp nâng cao", advP:"Học sau khi xong 12 thì. Mỗi bài có sơ đồ, cấu trúc, lỗi người Việt hay mắc và bài tập tự chấm.", lessonsP:"Mỗi bài có trục thời gian, công thức, lỗi hay gặp, câu bị động và bài tập tự chấm. Học theo thứ tự từ bài 1.", ieltsW:"Từ vựng, cấu trúc câu và bài mẫu có chú giải", ieltsR:"Lộ trình IELTS", ieltsRd:"Cần học bao lâu để đạt band mục tiêu", fullLesson:"Bài học chuyên sâu", pgWriting:"IELTS Writing", pgIelts:"Lộ trình IELTS", pgVocab:"Vocab Flashcards", pgL:"Các trang học tập", navLearn:"Góc học tập",
+  ctName:"Công cụ lớp học", ctDesc:"Vòng quay nói, ghép cặp nói và sơ đồ chỗ ngồi cho lớp học.", ctFor:"Dành cho giáo viên", ctTitle:"Công cụ lớp học · The Standard", ctEyebrow:"Công cụ lớp học · Dành cho giáo viên", ctH1:"Hoạt động nói cho lớp học", ctDataT:"Dữ liệu của bạn", ctData:"Danh sách lớp, chủ đề và sơ đồ chỗ ngồi chỉ được lưu trong trình duyệt trên thiết bị này và không được gửi đi đâu. Hãy lưu trang này vào dấu trang để quay lại.", navHome:"Trang chủ", pgRoute:"Lộ trình A1 đến C2", pgWriting:"IELTS Writing", pgIelts:"Lộ trình IELTS", pgVocab:"Vocab Flashcards", pgHub:"Tự học", ieltsT:"Luyện IELTS", lessonsT:"12 thì: bài học chuyên sâu", advT:"Ngữ pháp nâng cao", advP:"Học sau khi xong 12 thì. Mỗi bài có sơ đồ, cấu trúc, lỗi người Việt hay mắc và bài tập tự chấm.", lessonsP:"Mỗi bài có trục thời gian, công thức, lỗi hay gặp, câu bị động và bài tập tự chấm. Học theo thứ tự từ bài 1.", lessonsList:"Xem dạng danh sách theo thứ tự nên học", ieltsW:"Từ vựng, cấu trúc câu và bài mẫu có chú giải", ieltsR:"Lộ trình IELTS", ieltsRd:"Cần học bao lâu để đạt band mục tiêu", fullLesson:"Bài học chuyên sâu", pgWriting:"IELTS Writing", pgIelts:"Lộ trình IELTS", pgVocab:"Vocab Flashcards", pgL:"Các trang học tập", navLearn:"Góc học tập",
   ctLede:"Ba công cụ nhỏ cho giờ học nói. Tên học sinh, chủ đề và sơ đồ chỉ lưu trong trình duyệt này và không được gửi đi đâu.",
   countTop:(d,n)=>`Đã học ${d} / ${n}`, countTen:(d,n)=>`Đã học ${d} / ${n}`,
   hide:"Ẩn mục đã học", allAreas:"Tất cả", shown:n=>`${n} mục`, noTopics:"Không có chủ đề nào khớp bộ lọc.",
@@ -2395,7 +2588,294 @@ openFromHash();
   paint();
 })();
 </script>
+<script>
+/* Kệ 12 thì: the 12 tenses as a tape shelf, linked to progress and the timeline tool */
+
+(() => {
+const BASE='ngu-phap/';
+const G={qk:{vi:'Quá khứ',c:'var(--kWine)',hex:'#6e2233'},ht:{vi:'Hiện tại',c:'var(--kNavy)',hex:'#0b2a6b'},tl:{vi:'Tương lai',c:'var(--kSlate)',hex:'#22303f'}};
+const IMG={bd:'assets/eng-burg-dome.webp',bk:'assets/eng-burg-lake.webp',bl:'assets/eng-burg-land.webp',cd:'assets/eng-cobalt-dome.webp',ck:'assets/eng-cobalt-lake.webp',cl:'assets/eng-cobalt-land.webp',cf:'assets/eng-cobalt-field.webp'};
+const FILMS = [
+ {id:'qua-khu-don',g:'qk',t:'Quá khứ đơn',en:'Past Simple',f:'S + V2/V-ed',p:'She visited Hue last summer.',im:'bd',pos:'38%'},
+ {id:'qua-khu-tiep-dien',g:'qk',t:'Quá khứ tiếp diễn',en:'Past Continuous',f:'S + was/were + V-ing',p:'I was cooking when you called.',im:'bk',pos:'60%'},
+ {id:'qua-khu-hoan-thanh',g:'qk',t:'Quá khứ hoàn thành',en:'Past Perfect',f:'S + had + V3/V-ed',p:'The train had left before we arrived.',im:'bl',pos:'20%'},
+ {id:'qua-khu-hoan-thanh-tiep-dien',g:'qk',t:'Quá khứ hoàn thành tiếp diễn',en:'Past Perfect Continuous',f:'S + had been + V-ing',p:'They had been waiting for an hour when the bus came.',im:'bd',pos:'80%'},
+ {id:'hien-tai-don',g:'ht',t:'Hiện tại đơn',en:'Present Simple',f:'S + V(s/es)',p:'Water boils at 100 degrees Celsius.',im:'cd',pos:'38%'},
+ {id:'hien-tai-tiep-dien',g:'ht',t:'Hiện tại tiếp diễn',en:'Present Continuous',f:'S + am/is/are + V-ing',p:'She is studying for her IELTS test now.',im:'ck',pos:'60%'},
+ {id:'hien-tai-hoan-thanh',g:'ht',t:'Hiện tại hoàn thành',en:'Present Perfect',f:'S + have/has + V3/V-ed',p:'I have lived here since 2020.',im:'cl',pos:'25%'},
+ {id:'hien-tai-hoan-thanh-tiep-dien',g:'ht',t:'Hiện tại hoàn thành tiếp diễn',en:'Present Perfect Continuous',f:'S + have/has been + V-ing',p:'He has been learning English for three years.',im:'cf',pos:'55%'},
+ {id:'tuong-lai-don',g:'tl',t:'Tương lai đơn và be going to',en:'Future Simple · Be going to',f:'S + will + V / am/is/are going to + V',p:'I will call you tonight. Look at those clouds: it is going to rain.',im:'cf',pos:'20%',flt:'grayscale(1) contrast(1.05)'},
+ {id:'tuong-lai-tiep-dien',g:'tl',t:'Tương lai tiếp diễn',en:'Future Continuous',f:'S + will be + V-ing',p:'This time tomorrow, I will be flying to Da Nang.',im:'ck',pos:'30%',flt:'grayscale(1) contrast(1.05)'},
+ {id:'tuong-lai-hoan-thanh',g:'tl',t:'Tương lai hoàn thành',en:'Future Perfect',f:'S + will have + V3/V-ed',p:'By 2027, she will have finished her degree.',im:'cd',pos:'75%',flt:'grayscale(1) contrast(1.05)'},
+ {id:'tuong-lai-hoan-thanh-tiep-dien',g:'tl',t:'Tương lai hoàn thành tiếp diễn',en:'Future Perfect Continuous',f:'S + will have been + V-ing',p:'By June, we will have been working on this project for a year.',im:'cl',pos:'70%',flt:'grayscale(1) contrast(1.05)'},
+];
+const HUB = {'qua-khu-don':'past-simple','qua-khu-tiep-dien':'past-continuous','qua-khu-hoan-thanh':'past-perfect','qua-khu-hoan-thanh-tiep-dien':'past-perfect-continuous','hien-tai-don':'present-simple','hien-tai-tiep-dien':'present-continuous','hien-tai-hoan-thanh':'present-perfect','hien-tai-hoan-thanh-tiep-dien':'present-perfect-continuous','tuong-lai-don':'future-simple','tuong-lai-tiep-dien':'future-continuous','tuong-lai-hoan-thanh':'future-perfect','tuong-lai-hoan-thanh-tiep-dien':'future-perfect-continuous'};
+const KT = {vi:{shelf:'Kệ 12 thì',openA:'Mở bài học',prevA:'Thì trước',nextA:'Thì sau',timeA:'Trục thời gian',detailA:'Chi tiết bài học',hint:'Kéo, vuốt hoặc dùng phím mũi tên. Bấm bìa băng để xem bài.',close:'Đóng',credit:'Bài học có trục thời gian, hình minh họa, câu bị động và bài tập tự chấm.',open:'Mở bài học',practice:'Luyện thì này',lesson:'Bài',learned:'Đã học',notYet:'Chưa học',quiz:['Kiểm tra gần nhất: sai','Kiểm tra gần nhất: đúng'],noQuiz:'Chưa làm kiểm tra',g:{qk:'Quá khứ',ht:'Hiện tại',tl:'Tương lai'}},
+ en:{shelf:'The 12 tense shelf',openA:'Open the lesson',prevA:'Previous tense',nextA:'Next tense',timeA:'Timeline',detailA:'Lesson details',hint:'Drag, swipe or use the arrow keys. Click the front cover to see the lesson.',close:'Close',credit:'Each lesson has a timeline, pictures, the passive and self-marking exercises (in Vietnamese).',open:'Open the lesson',practice:'Practise this tense',lesson:'Lesson',learned:'Learned',notYet:'Not learned yet',quiz:['Last check: wrong','Last check: right'],noQuiz:'No check yet',g:{qk:'Past',ht:'Present',tl:'Future'}}};
+const lang = () => document.documentElement.lang === 'en' ? 'en' : 'vi', K = () => KT[lang()];
+const tl = f => lang() === 'en' ? f.en : f.t, ts = f => lang() === 'en' ? f.t : f.en, gl = g => K().g[g];
+const prog = f => { try { const id = HUB[f.id]; return {done: !!state.tt.done[id], quiz: has(state.tt.quiz, id) ? state.tt.quiz[id] : null}; } catch (e) { return {done: false, quiz: null}; } };
+const N = FILMS.length, COPIES = 3, START = 4;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const wrap = $('kwrap'), stage = $('stage'), shelf = $('shelf'), play = $('play'), cur = $('cur');
+const pad = i => String(i + 1).padStart(2, '0');
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+const tapes = [];
+for (let c = 0; c < COPIES; c++) FILMS.forEach((f, i) => {
+  const el = document.createElement('div'); el.className = 'k-tape';
+  const g = G[f.g];
+  el.style.setProperty('--c', g.c);
+  el.innerHTML = `<div class="k-face k-sp"><b>${pad(i)}</b><i class="k-mk" aria-hidden="true"></i><span class="k-spt">${esc(f.t)}</span><em class="k-spg">${g.vi.toUpperCase()}</em></div>
+    <div class="k-face k-cv"><div class="k-img k-i-${f.im}" style="--pos:${f.pos};${f.flt ? '--flt:' + f.flt : ''}"></div>
+      <div class="k-sl"><div class="k-hd"><span>The Standard</span><span class="k-st">${pad(i)} / 12</span></div>
+      <div class="k-ft">${esc(f.f)}</div>
+      <div class="k-tt"><strong class="k-ct">${esc(f.t)}</strong><small class="k-cs">${esc(f.en)}</small></div></div></div>`;
+  const v = c * N + i;
+  el.addEventListener('pointerenter', () => { hover = v; });
+  el.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
+  el.addEventListener('click', () => { if (dragMoved) return; const r = rel(v, s); if (Math.abs(r) < .5) openDetail(); else go(Math.round(T + r)); });
+  stage.appendChild(el);
+  tapes.push({el, sp: el.children[0], cv: el.children[1], v, lift: 0});
+});
+
+let H, ws, d, gap, W, cy, U; const XS = [], P = 1400;
+const scl = u => 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
+const xsc = u => { const i = Math.min(XS.length - 1, Math.abs(u) / 2 | 0); return Math.sign(u) * XS[i]; };
+function measure() {
+  const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;height:var(--H)'; wrap.appendChild(probe);
+  H = probe.getBoundingClientRect().height; probe.remove();
+  ws = H * 142 / 840; d = H * 474 / 900; gap = H * .035; const wr = wrap.getBoundingClientRect(); W = wr.width;
+  U = H * (W < 768 ? 1.05 : 1.3);
+  XS.length = 0; let acc = 0; for (let u = 0; u <= U * 3; u += 2) { XS.push(acc); acc += 2 / (1 + Math.pow(u / U, 1.6)); }
+  stage.style.setProperty('--ws', ws + 'px'); stage.style.setProperty('--d', d + 'px');
+  const r = shelf.getBoundingClientRect(); cy = r.top - wr.top + r.height / 2;
+  buildTimeline();
+}
+const TOT = N * COPIES;
+const rel = (v, s) => { let r = ((v - s) % TOT + TOT) % TOT; if (r >= TOT / 2) r -= TOT; return r; };
+const B = r => Math.abs(r) >= 1 ? Math.sign(r) * .5 : (r + Math.sin(Math.PI * r) / Math.PI) / 2;
+const F = r => r * (ws + gap) + (d - ws + gap * 1.4) * B(r);
+const ss = x => x * x * (3 - 2 * x);
+
+/* timeline: 12 ticks, three eras, a "now" marker between past and present */
+const time = $('time'), tdot = $('tdot');
+const pct = i => (i + .5) / N * 100;
+function buildTimeline() {
+  time.querySelectorAll('.k-tk,.k-yr,.k-now').forEach(e => e.remove());
+  FILMS.forEach((f, i) => { const t = document.createElement('span'); t.className = 'k-tk' + (i % 4 === 0 || i % 4 === 3 ? '' : ' k-mn'); t.style.left = pct(i) + '%'; time.appendChild(t); });
+  [[gl('qk'), 1.5], [gl('ht'), 5.5], [gl('tl'), 9.5]].forEach(([n, c]) => { const l = document.createElement('span'); l.className = 'k-yr'; l.textContent = n; l.style.left = pct(c) + '%'; time.appendChild(l); });
+  [4, 8].forEach(i => { const m = document.createElement('span'); m.className = 'k-now'; m.style.left = (i / N * 100) + '%'; m.style.opacity = '.35'; time.appendChild(m); });
+}
+$('thit').addEventListener('click', e => {
+  const b = time.getBoundingClientRect(); const i = Math.max(0, Math.min(N - 1, Math.floor((e.clientX - b.left) / b.width * N)));
+  jumpTo(i);
+});
+function jumpTo(i) { const base = Math.round(T); let r = ((i - base) % N + N) % N; if (r > N / 2) r -= N; go(base + r); }
+
+let s = START + N, T = s, hover = -1, active = -1, dotPos = START;
+let mx = -9999, my = -9999, px = innerWidth / 2, py = innerHeight / 2, cx = px, cyy = py, running = true, tiltX = 0, tiltY = 0, onCover = false, isOpen = false;
+const go = t => { T = t; };
+measure(); addEventListener('resize', measure);
+
+function swap(el, html, dir) {
+  const olds = [...el.children], nu = document.createElement('span'); nu.innerHTML = html; el.appendChild(nu);
+  if (!olds.length || reduce) { olds.forEach(o => o.remove()); return; }
+  const k = {duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'};
+  nu.animate([{transform: `translateY(${dir * 105}%)`}, {transform: 'translateY(0)'}], k);
+  olds.forEach(old => {
+    if (old.dataset.out) return; old.dataset.out = 1;
+    const from = getComputedStyle(old).transform; old.getAnimations().forEach(a => a.cancel());
+    old.animate([{transform: from === 'none' ? 'translateY(0)' : from}, {transform: `translateY(${-dir * 105}%)`}], k).onfinish = () => old.remove();
+  });
+}
+function capLine(i) { const f = FILMS[i], p = prog(f); return `${pad(i)} / 12 · ${gl(f.g).toUpperCase()} · ${esc(f.f)}`; }
+function setActive(i, dir) {
+  if (i === active) return; active = i; const f = FILMS[i];
+  swap($('capT'), esc(tl(f)), dir); swap($('capS'), esc(ts(f)), dir); swap($('capY'), capLine(i), dir);
+}
+$('prev').onclick = () => go(Math.round(T) - 1);
+$('next').onclick = () => go(Math.round(T) + 1);
+play.onclick = () => openDetail();
+
+let dragging = false, dragMoved = false, dx0 = 0, T0 = 0, wheelTimer;
+shelf.addEventListener('pointerdown', e => { dragging = true; dragMoved = false; dx0 = e.clientX; T0 = T; });
+addEventListener('pointerup', () => { if (dragging) { dragging = false; T = Math.round(T); setTimeout(() => dragMoved = false); } });
+addEventListener('pointercancel', () => { dragging = false; T = Math.round(T); });
+let inside = false, visible = true;
+wrap.addEventListener('pointerenter', () => { inside = true; });
+wrap.addEventListener('pointerleave', () => { inside = false; hover = -1; });
+new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }).observe(wrap);
+/* the wheel turns the shelf only for a sideways scroll or shift plus wheel, so the page still scrolls */
+wrap.addEventListener('wheel', e => { if (isOpen) return; const h = Math.abs(e.deltaX) > Math.abs(e.deltaY); if (!h && !e.shiftKey) return;
+  e.preventDefault(); T += (h ? e.deltaX : e.deltaY) / (ws + gap) * .5;
+  clearTimeout(wheelTimer); wheelTimer = setTimeout(() => T = Math.round(T), 160); }, {passive: false});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && isOpen) { closeDetail(); return; }
+  if (isOpen) { if (e.key === 'Tab') trap(e); return; }
+  if (document.querySelector('dialog[open]')) return;
+  const el = document.activeElement;
+  if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+  if (el && el.closest && el.closest('.top,.tsn,dialog')) return;
+  const r = wrap.getBoundingClientRect(); if (r.bottom < innerHeight * .3 || r.top > innerHeight * .7) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(T) + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.round(T) - 1); }
+});
+function trap(e) { const f = [...detail.querySelectorAll('button,a[href]')]; if (!f.length) return;
+  const i = f.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+addEventListener('pointermove', e => {
+  const wr = wrap.getBoundingClientRect();
+  mx = e.clientX - wr.left; my = e.clientY - wr.top; px = e.clientX; py = e.clientY;
+  if (dragging) { const dx = e.clientX - dx0; if (Math.abs(dx) > 5) dragMoved = true; if (dragMoved) T = T0 - dx / (ws + gap); }
+  const t = e.target;
+  cur.classList.toggle('k-btn', !!t.closest('button,a,.k-hit') && !t.closest('.k-tape'));
+}, {passive: true});
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const k = reduce ? 1 : 1 - Math.exp(-dt * (dragging ? 18 : 5.2));
+  s += (T - s) * k; if (Math.abs(T - s) < 1e-4) s = T;
+  if (s > TOT * 4 || s < -TOT * 4) { const sh = Math.round(s / TOT) * TOT; s -= sh; T -= sh; }
+  const ai = ((Math.round(s) % N) + N) % N;
+  if (ai !== active) setActive(ai, Math.sign(T - s) || 1);
+  const i0 = Math.floor(s), fr = s - i0, a = ((i0 % N) + N) % N, b = (a + 1) % N;
+  const tp = b > a ? a + fr : (fr < .5 ? a : b);
+  dotPos = Math.abs(tp - dotPos) > 3 ? tp : dotPos + (tp - dotPos) * (1 - Math.exp(-dt * 14));
+  tdot.style.left = pct(dotPos) + '%';
+  const ka = 1 - Math.exp(-dt * 7);
+  cx += (px - cx) * (1 - Math.exp(-dt * 16)); cyy += (py - cyy) * (1 - Math.exp(-dt * 16));
+  const coverHalf = d * .55;
+  onCover = inside && !isOpen && Math.abs(mx - W / 2) < coverHalf && Math.abs(my - cy) < H * .55 && Math.abs(T - s) < .3;
+  tiltY += ((onCover ? (mx - W / 2) / coverHalf * 8 : inside ? (mx - W / 2) / W * 4 : 0) - tiltY) * ka;
+  tiltX += ((onCover ? -(my - cy) / (H / 2) * 5 : 0) - tiltX) * ka;
+  for (const t of tapes) {
+    const r = rel(t.v, s), ar = Math.abs(r);
+    const o = ss(Math.max(0, 1 - ar));
+    const u = F(r);
+    if (Math.abs(u) > U * 1.95) { t.el.style.visibility = 'hidden'; continue; }
+    t.el.style.visibility = '';
+    const lift = t.v === hover && ar > .5 && !isOpen ? 1 : 0;
+    t.lift += (lift - t.lift) * (reduce ? 1 : 1 - Math.exp(-dt * 12));
+    const sc = scl(u), kk = 1 / sc;
+    const z = P * (1 - kk) + o * H * .1;
+    const x = xsc(u) * kk, y = (H * .5 * (1 - sc) * .42 + o * H * .012 - t.lift * H * .05) * kk;
+    const rotY = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o + tiltY * o, rotX = tiltX * o;
+    t.el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    t.el.style.zIndex = Math.round(3000 + z);
+    t.sp.style.setProperty('--shade', Math.min(.6, o * .55 + (1 - sc) * .32).toFixed(3));
+    t.cv.style.setProperty('--shade', ((1 - o) * .82).toFixed(3));
+  }
+  const settle = ss(Math.max(0, 1 - Math.abs(T - s) * 3));
+  play.style.left = (W / 2 - d * .5 - 6) + 'px'; play.style.top = (cy + H * .36) + 'px';
+  play.style.transform = `scale(${isOpen ? 0 : settle})`;
+  cur.style.transform = `translate3d(${cx}px,${cyy}px,0)`;
+  cur.classList.toggle('k-open', onCover);
+  cur.classList.toggle('k-spine', !onCover && hover >= 0);
+  cur.classList.toggle('k-on', inside && !isOpen);
+  if (!visible && !isOpen && Math.abs(T - s) < 1e-3) { running = false; return; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* detail sheet grows out of the cover, poster bleeds in like ink */
+const detail = $('detail'), blobs = $('blobs'), pimg = $('pimg');
+const BLOBS = [[150,330,0],[340,600,120],[250,120,220],[90,760,300],[400,250,360],[260,860,420],[230,470,180]];
+let inkStart = -1;
+function coverBox() {
+  const t = tapes.reduce((a, b) => Math.abs(rel(b.v, s)) < Math.abs(rel(a.v, s)) ? b : a);
+  return t.cv.getBoundingClientRect();
+}
+const clipFrom = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
+function fitTitle(el, txt) {
+  el.textContent = txt; let fs = 44; el.setAttribute('font-size', fs);
+  try { while (el.getComputedTextLength() > 370 && fs > 22) { fs -= 2; el.setAttribute('font-size', fs); } } catch (e) {}
+}
+let lastFocus = null;
+function openDetail() {
+  if (isOpen) return; lastFocus = document.activeElement; isOpen = true; T = Math.round(T);
+  const f = FILMS[active], g = G[f.g], pr = prog(f);
+  $('dT').textContent = tl(f); $('dS').textContent = ts(f);
+  $('dM').textContent = `${gl(f.g)} · ${K().lesson} ${pad(active)} / 12 · ${pr.done ? '✓ ' + K().learned : K().notYet}`;
+  $('dQ').textContent = pr.quiz === null ? K().noQuiz : K().quiz[pr.quiz];
+  filterBoard(f); $('dF').textContent = f.f; $('dP').textContent = f.p;
+  $('watch').href = BASE + f.id + '.html';
+  $('dQ').parentNode.hidden = false;
+  pimg.setAttribute('href', IMG[f.im]); pimg.style.filter = f.flt || 'none';
+  $('pbar').setAttribute('fill', g.hex); $('pbg').setAttribute('fill', g.hex); $('ptitle').setAttribute('fill', g.hex);
+  $('pnum').textContent = pad(active) + ' / 12'; fitTitle($('ptitle'), f.t); $('pen').textContent = f.en.toUpperCase();
+  blobs.innerHTML = BLOBS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0" fill="#fff"/>`).join('');
+  const cr = coverBox();
+  detail.classList.add('k-show'); document.documentElement.style.overflow = 'hidden'; cur.classList.remove('k-on');
+  fitTitle($('ptitle'), f.t);
+  detail.animate([{clipPath: clipFrom(cr)}, {clipPath: 'inset(0px 0px 0px 0px round 0px)'}],
+    {duration: reduce ? 1 : 1050, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both'});
+  detail.querySelectorAll('.k-ln>span').forEach((el, i) => el.animate([{transform: 'translateY(110%)'}, {transform: 'translateY(0)'}],
+    {duration: reduce ? 1 : 900, delay: reduce ? 0 : 620 + i * 75, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'}));
+  inkStart = performance.now() + (reduce ? -5000 : 520);
+  requestAnimationFrame(ink);
+  $('close').focus({preventScroll: true}); lastFocus = lastFocus || play;
+}
+function ink(now) {
+  const t = now - inkStart;
+  Array.from(blobs.children).forEach((c, i) => {
+    const p = Math.min(1, Math.max(0, (t - BLOBS[i][2]) / 1250));
+    c.setAttribute('r', (720 * (1 - Math.pow(1 - p, 3))).toFixed(1));
+  });
+  if (isOpen && t < 2400) requestAnimationFrame(ink);
+}
+function closeDetail() {
+  if (!isOpen) return;
+  const a = detail.animate([{clipPath: 'inset(0px 0px 0px 0px round 0px)'}, {clipPath: clipFrom(coverBox())}],
+    {duration: reduce ? 1 : 850, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both'});
+  document.documentElement.style.overflow = '';
+  a.onfinish = () => { detail.classList.remove('k-show'); detail.getAnimations().forEach(x => x.cancel());
+    detail.querySelectorAll('.k-ln>span').forEach(el => el.getAnimations().forEach(x => x.cancel())); };
+  isOpen = false; if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll: true});
+}
+$('close').onclick = closeDetail;
+detail.addEventListener('pointermove', () => cur.classList.remove('k-open', 'k-spine'));
+/* hub links: progress marks, language, the timeline tool below */
+function filterBoard(f) {
+  try { const d = tenseById[HUB[f.id]]; if (!d) return; view.zone = d.zone; view.aspect = d.aspect; view.word = ''; saveView(); if (view.tool === 'tt') renderTT(); } catch (e) {}
+}
+function paintShelf() {
+  const k = K();
+  wrap.querySelectorAll('[data-k]').forEach(n => n.textContent = k[n.dataset.k]);
+  detail.querySelectorAll('[data-k]').forEach(n => n.textContent = k[n.dataset.k]);
+  [wrap, detail, ...wrap.querySelectorAll('[data-kl]'), ...detail.querySelectorAll('[data-kl]')].forEach(n => { if (n.dataset && n.dataset.kl) n.setAttribute('aria-label', k[n.dataset.kl]); });
+  tapes.forEach(t => {
+    const f = FILMS[t.v % N], p = prog(f);
+    t.el.classList.toggle('k-done', p.done);
+    const mk = t.sp.querySelector('.k-mk'); mk.className = 'k-mk' + (p.done ? ' k-ok' : '') + (p.quiz === 1 ? ' k-q1' : p.quiz === 0 ? ' k-q0' : '');
+    mk.textContent = p.done ? '✓' : '';
+    t.sp.querySelector('.k-spt').textContent = tl(f); t.sp.querySelector('.k-spg').textContent = gl(f.g).toUpperCase();
+    t.cv.querySelector('.k-st').textContent = (p.done ? '✓ ' : '') + pad(t.v % N) + ' / 12';
+    t.cv.querySelector('.k-ct').textContent = tl(f); t.cv.querySelector('.k-cs').textContent = ts(f);
+  });
+  if (active >= 0) { const f = FILMS[active]; $('capT').lastChild && ($('capT').lastChild.textContent = tl(f)); $('capS').lastChild && ($('capS').lastChild.textContent = ts(f)); $('capY').lastChild && ($('capY').lastChild.innerHTML = capLine(active)); }
+  buildTimelineLabels();
+}
+function buildTimelineLabels() { time.querySelectorAll('.k-yr').forEach((l, i) => l.textContent = gl(['qk', 'ht', 'tl'][i])); }
+$('kPractice').onclick = () => {
+  const f = FILMS[active], id = HUB[f.id];
+  closeDetail();
+  try { if (view.tool !== 'tt') setTool('tt'); openTT(id); } catch (e) {}
+};
+try { const rs = renderSummary; renderSummary = function () { const r = rs.apply(this, arguments); try { paintShelf(); } catch (e) {} return r; }; } catch (e) {}
+paintShelf();
+/* arriving from the old ke-12-thi.html link: scroll to the shelf */
+if (/[?&]ke=1/.test(location.search) || location.hash === '#ke-12-thi') {
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  const go2 = () => document.getElementById('ke-12-thi').scrollIntoView({block: 'start'});
+  go2(); addEventListener('load', go2);
+}
+window.__shelf = {go: i => jumpTo(i), open: openDetail, close: closeDetail, state: () => ({active, isOpen})};
+})();
+</script>
 <script src="assets/fx.js?v=20261214b" defer></script>
-<script src="assets/nav.js?v=20261221a" defer></script>
+<script src="assets/nav.js?v=20261221b" defer></script>
 </body>
 </html>
