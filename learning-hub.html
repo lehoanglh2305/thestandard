@@ -30,20 +30,20 @@
 :root{--kInk:#0b2a6b;--kWine:#6e2233;--kSlate:#22303f;--kNavy:#0b2a6b;--kDot:rgba(11,42,107,.55);--kDot2:rgba(70,90,150,.22);--kFloor:rgba(40,32,20,.30);--kFloor2:rgba(40,32,20,.10);--kBg:#ece6d9;--kSheet:#f6f1e7}
 :root[data-ts="study"][data-theme="dark"]{--kInk:#e8bfae;--kDot:rgba(232,191,174,.5);--kDot2:rgba(232,191,174,.12);--kFloor:rgba(0,0,0,.45);--kFloor2:rgba(0,0,0,.18);--kBg:#0f1c33;--kSheet:#16264a}
 @media (prefers-color-scheme:dark){:root[data-ts="study"]:not([data-theme="light"]){--kInk:#e8bfae;--kDot:rgba(232,191,174,.5);--kDot2:rgba(232,191,174,.12);--kFloor:rgba(0,0,0,.45);--kFloor2:rgba(0,0,0,.18);--kBg:#0f1c33;--kSheet:#16264a}}
-.kwrap{position:relative;isolation:isolate;z-index:0;height:clamp(580px,80svh,760px);margin:-24px -28px 0;border-radius:16px 16px 0 0;overflow:hidden;background:var(--kBg);color:var(--kInk);user-select:none;-webkit-user-select:none;
-  --H:min(40vh,30vw);--cy:37%;--ease:cubic-bezier(.2,.8,.2,1);--serif:"Playfair Display",Georgia,serif;--cond:"Barlow Condensed","Barlow",sans-serif}
+.kwrap{position:relative;isolation:isolate;z-index:0;container-type:size;height:clamp(600px,calc(100svh - 76px),860px);width:100vw;margin:28px 0 0 calc(50% - 50vw);border-radius:0;overflow:hidden;background:var(--kBg);color:var(--kInk);user-select:none;-webkit-user-select:none;
+  --H:min(40cqh,30cqw);--cy:37%;--ease:cubic-bezier(.2,.8,.2,1);--serif:"Playfair Display",Georgia,serif;--cond:"Barlow Condensed","Barlow",sans-serif}
 @media (pointer:fine){.kwrap,.kwrap button{cursor:none}}
 .kwrap button{font:inherit;color:inherit;background:none;border:0}
 .kwrap .k-lbl,.kdetail .k-lbl{font:600 12px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase}
 .k-h1{position:absolute;left:0;right:0;top:22px;text-align:center;z-index:20;font:600 13px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--kInk)}
 .k-big{position:absolute;top:9%;z-index:1;pointer-events:none;writing-mode:vertical-rl;text-orientation:upright;
-  font:800 min(17vh,12vw)/.92 var(--cond);letter-spacing:-.04em;
+  font:800 min(17cqh,12cqw)/.92 var(--cond);letter-spacing:-.04em;
   color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:radial-gradient(circle at 50% 50%,var(--kDot) 0 36%,transparent 40%),linear-gradient(var(--kDot2),var(--kDot2));
   background-size:3px 3px,100% 100%}
-.k-big.k-l{left:2.4vw}.k-big.k-r{right:2.4vw;top:6%;line-height:.84}
+.k-big.k-l{left:2.4cqw}.k-big.k-r{right:2.4cqw;top:6%;line-height:.84}
 .k-shelf{position:absolute;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;z-index:10;touch-action:pan-y}
-.k-floor{position:absolute;left:50%;top:calc(var(--cy) + var(--H)*.47);width:min(96vw,calc(var(--H)*3.6));height:calc(var(--H)*.26);transform:translateX(-50%);z-index:9;pointer-events:none;
+.k-floor{position:absolute;left:50%;top:calc(var(--cy) + var(--H)*.47);width:min(96cqw,calc(var(--H)*3.6));height:calc(var(--H)*.26);transform:translateX(-50%);z-index:9;pointer-events:none;
   background:radial-gradient(50% 50% at 50% 40%,var(--kFloor),var(--kFloor2) 55%,transparent 72%)}
 .k-stage{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
 .k-tape{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
@@ -68,18 +68,18 @@
 .k-cv .k-ft{align-self:flex-start;background:var(--c);color:#f5efe2;padding:calc(var(--H)*.014) calc(var(--H)*.02);font:600 calc(var(--H)*.024)/1.2 var(--font-sans)}
 .kplay{position:absolute;z-index:12;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px solid var(--kInk)!important;color:var(--kInk);display:grid;place-items:center;background:var(--kBg)!important;transform:scale(0)}
 .kplay svg{width:12px;height:12px;margin-left:2px}
-.k-cap{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--H)/2 + 4.2vh);display:grid;justify-items:center;gap:10px;z-index:20;pointer-events:none}
+.k-cap{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--H)/2 + 4.2cqh);display:grid;justify-items:center;gap:10px;z-index:20;pointer-events:none}
 .k-ln{display:block;overflow:hidden;position:relative}
 .k-ln>span{display:block}
 .k-ln>span+span{position:absolute;left:0;right:0;top:0}
-.k-cap .k-ln{width:min(80vw,680px);text-align:center}
-.k-cap .k-t{font:400 clamp(28px,3.4vw,46px)/1.15 var(--serif);color:var(--kInk);padding-bottom:.08em}
+.k-cap .k-ln{width:min(80cqw,680px);text-align:center}
+.k-cap .k-t{font:400 clamp(28px,3.4cqw,46px)/1.15 var(--serif);color:var(--kInk);padding-bottom:.08em}
 .k-cap .k-s{color:var(--kInk);letter-spacing:.24em}
 .k-cap .k-rule{width:18px;height:1px;background:var(--kInk);margin:4px 0}
 .k-cap .k-y{font:600 13px/1.2 var(--font-sans);letter-spacing:.08em;color:var(--mocha)}
-.karrow{position:absolute;top:calc(var(--cy) + var(--H)/2 + 4.2vh + clamp(14px,1.7vw,23px) - 22px);width:44px;height:44px;display:grid;place-items:center;z-index:21;color:var(--kInk)}
+.karrow{position:absolute;top:calc(var(--cy) + var(--H)/2 + 4.2cqh + clamp(14px,1.7cqw,23px) - 22px);width:44px;height:44px;display:grid;place-items:center;z-index:21;color:var(--kInk)}
 .karrow svg{width:24px;height:12px}
-.karrow.k-l{left:calc(50% - min(21vw,280px) - 44px)}.karrow.k-r{left:calc(50% + min(21vw,280px))}
+.karrow.k-l{left:calc(50% - min(21cqw,280px) - 44px)}.karrow.k-r{left:calc(50% + min(21cqw,280px))}
 .ktime{position:absolute;left:36px;right:36px;bottom:50px;height:40px;z-index:20;color:var(--kInk)}
 .ktime .k-line{position:absolute;left:0;right:0;top:12px;height:1px;background:currentColor;opacity:.75}
 .ktime .k-tk{position:absolute;top:6px;width:1px;height:13px;background:currentColor;opacity:.75}
@@ -134,8 +134,8 @@
 .kcol b{font-weight:600}
 .kcol small{color:var(--mocha);font-size:15px}
 @media (max-width:767px){
-  .kwrap{height:clamp(560px,78svh,700px);margin:-20px -18px 0;--H:min(64vw,38svh);--cy:44%}
-  .k-big{font-size:22vw;top:9%;opacity:.8}.k-big.k-r{top:7%}
+  .kwrap{height:clamp(560px,calc(100svh - 68px - 68px),760px);margin-top:20px;--H:min(64cqw,38cqh);--cy:44%}
+  .k-big{display:none}.k-big.k-r{top:7%}
   .k-cap .k-t{font-size:27px}
   .karrow{top:auto;bottom:86px}
   .karrow.k-l{left:12px}.karrow.k-r{left:auto;right:12px}
@@ -150,6 +150,7 @@
 @media (prefers-reduced-motion:reduce){.kcur .k-ring,.kcur .k-dot,.kcur .k-txt{transition:none}}
 
 
+html{overflow-x:clip}
 /* hub fit: fonts, headings and progress marks */
 .kwrap,.kdetail{--font-sans:Barlow,Arial,sans-serif;font-family:var(--font-sans)}
 .kwrap .k-h1{margin:0;font:600 13px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--kInk)}
@@ -161,7 +162,7 @@
 .kdetail .k-watch{margin-top:10px;border:1.5px solid var(--kInk);font:600 13px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .kdetail .k-alt{background:transparent;color:var(--kInk)}
 .kdetail .k-alt:hover{background:var(--kInk);color:var(--kSheet)}
-.klistd{margin-top:16px}
+.klistd{margin-top:0}
 .klistd>summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:600}
 .klistd>p{margin:4px 0 0}
 
@@ -1071,8 +1072,8 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
     </div>
   </section>
 
-  <section class="lessons" id="ke-12-thi" aria-labelledby="lessonsT" style="scroll-margin-top:96px">
-<div class="kwrap" id="kwrap">
+  <div class="kband" id="ke-12-thi" style="scroll-margin-top:76px">
+<section class="kwrap" id="kwrap" aria-labelledby="lessonsT">
 <h2 class="k-h1" id="lessonsT" data-i="lessonsT">12 thì: bài học chuyên sâu</h2>
 <div class="k-big k-l" aria-hidden="true">12</div>
 <div class="k-big k-r" aria-hidden="true">THÌ</div>
@@ -1089,7 +1090,9 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
 <button class="karrow k-r" id="next" aria-label="Thì sau" data-kl="nextA"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
 <div class="ktime" id="time" aria-label="Trục thời gian" data-kl="timeA"><span class="k-line"></span><span class="k-dot" id="tdot"></span><span class="k-hit" id="thit"></span></div>
 <div class="khint k-lbl" data-k="hint">Kéo, vuốt hoặc dùng phím mũi tên. Bấm bìa băng để xem bài.</div>
+</section>
 </div>
+<section class="lessons">
 <div class="kdetail" id="detail" role="dialog" aria-modal="true" aria-label="Chi tiết bài học" data-kl="detailA">
   <button class="k-close box k-lbl" id="close" data-k="close">Đóng</button>
   <div class="k-txtcol">
