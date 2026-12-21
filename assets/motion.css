@@ -1,0 +1,90 @@
+/* The Standard: light motion layer. Pairs with assets/motion.js.
+   Everything is off when the device asks for reduced motion or the site's motion switch is off (html.anim-paused).
+   Content stays visible if motion.js never runs: the hidden start states only apply under html.mo. */
+
+/* ---------- page to page: cross document view transitions ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: .2s cubic-bezier(.4,0,1,1) both mo-vt-out; }
+  ::view-transition-new(root) { animation: .34s cubic-bezier(.2,0,0,1) both mo-vt-in; }
+}
+@keyframes mo-vt-out { to { opacity: 0; } }
+@keyframes mo-vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- reveal on scroll ---------- */
+.mo .mo-r { opacity: 0; transform: translateY(14px); }
+.mo .mo-r.mo-v {
+  opacity: 1; transform: none;
+  transition: opacity .5s cubic-bezier(.2,0,0,1), transform .5s cubic-bezier(.2,0,0,1);
+  transition-delay: calc(var(--mo-i, 0) * 70ms);
+}
+
+/* ---------- lesson timelines draw themselves ---------- */
+.mo .tlc.mo-r svg :is(.ax, .zig)[style*="--mo-len"] { stroke-dasharray: var(--mo-len); stroke-dashoffset: var(--mo-len); }
+.mo .tlc.mo-go svg .ax[style] { stroke-dashoffset: 0; transition: stroke-dashoffset .7s cubic-bezier(.4,0,.2,1); }
+.mo .tlc.mo-go svg .zig[style] { stroke-dashoffset: 0; transition: stroke-dashoffset .9s .45s cubic-bezier(.4,0,.2,1); }
+.mo .tlc.mo-r svg :is(.axh, .lbl, .lbln, .tk, .tkt, .dtxt, .arc, .arch, .en) { opacity: 0; }
+.mo .tlc.mo-go svg :is(.axh, .lbl, .lbln, .tk, .tkt, .dtxt, .arc, .arch, .en) { opacity: 1; transition: opacity .4s .55s ease; }
+.mo .tlc.mo-r svg :is(.now, .dot, .xm > *, .band, .bandc) { transform-box: fill-box; transform-origin: center; }
+.mo .tlc.mo-r svg .now { transform: scaleY(0); }
+.mo .tlc.mo-go svg .now { transform: none; transition: transform .45s .3s cubic-bezier(.2,0,0,1); }
+.mo .tlc.mo-r svg :is(.band, .bandc) { transform-origin: left center; transform: scaleX(0); }
+.mo .tlc.mo-go svg :is(.band, .bandc) { transform: none; transition: transform .6s .4s cubic-bezier(.2,0,0,1); }
+.mo .tlc.mo-r svg :is(.dot, .xm > *) { transform: scale(0); }
+.mo .tlc.mo-go svg :is(.dot, .xm > *) {
+  transform: none;
+  transition: transform .4s cubic-bezier(.3,1.5,.6,1);
+  transition-delay: calc(.4s + var(--mo-i, 0) * 70ms);
+}
+
+/* ---------- lesson reading progress ---------- */
+.mo-prog {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30; pointer-events: none;
+  background: var(--coral, #1f5bb5); transform-origin: left center; transform: scaleX(0);
+}
+
+/* ---------- quiz feedback ---------- */
+.mo .fb.mo-fb.ok { animation: mo-pop .36s cubic-bezier(.3,1.4,.6,1) both; }
+.mo .fb.mo-fb.bad { animation: mo-shake .36s ease both; }
+.mo .mo-bump { animation: mo-pop .36s cubic-bezier(.3,1.4,.6,1); display: inline-block; }
+@keyframes mo-pop { from { opacity: 0; transform: scale(.94); } }
+@keyframes mo-shake { 0%,100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+
+/* ---------- games hub: each card's art moves a little ---------- */
+.mo .game .art::before { transition: transform 1.2s cubic-bezier(.2,0,0,1); }
+.mo .game .art svg * { transform-box: fill-box; }
+@media (hover: hover) {
+  .mo .game:hover .art::before { transform: rotate(20deg); }
+}
+.mo .game.mo-play .art::before { transform: rotate(20deg); }
+/* Đấu Tháp: the flag waves */
+.mo .tower .art svg g > path:last-child { transform-origin: left center; }
+@media (hover: hover) { .mo .tower:hover .art svg g > path:last-child { animation: mo-flag .8s ease-in-out 2; } }
+.mo .tower.mo-play .art svg g > path:last-child { animation: mo-flag .8s ease-in-out 2; }
+@keyframes mo-flag { 50% { transform: skewY(-8deg) scaleX(.9); } }
+/* Võ Đài: the star turns and VS pulses */
+.mo .arena .art svg > path { transform-origin: center; }
+.mo .arena .art svg > text { transform-origin: center; }
+@media (hover: hover) {
+  .mo .arena:hover .art svg > path { animation: mo-spin 1.6s cubic-bezier(.4,0,.2,1); }
+  .mo .arena:hover .art svg > text { animation: mo-pulse .8s ease-in-out 2; }
+}
+.mo .arena.mo-play .art svg > path { animation: mo-spin 1.6s cubic-bezier(.4,0,.2,1); }
+.mo .arena.mo-play .art svg > text { animation: mo-pulse .8s ease-in-out 2; }
+@keyframes mo-spin { to { transform: rotate(72deg); } }
+@keyframes mo-pulse { 50% { transform: scale(1.14); } }
+/* Words Fall: the words drop */
+@media (hover: hover) { .mo .rain:hover .art svg g > * { animation: mo-drop 1.2s cubic-bezier(.5,0,.5,1) both; } }
+.mo .rain.mo-play .art svg g > * { animation: mo-drop 1.2s cubic-bezier(.5,0,.5,1) both; }
+.mo .rain .art svg g > :nth-child(3), .mo .rain .art svg g > :nth-child(4) { animation-delay: .15s; }
+.mo .rain .art svg g > :nth-child(5), .mo .rain .art svg g > :nth-child(6) { animation-delay: .3s; }
+@keyframes mo-drop { 40% { transform: translateY(8px); } 70% { transform: translateY(-2px); } }
+
+/* the site's own motion switch wins */
+html.anim-paused.mo .mo-r, html.anim-paused.mo .tlc.mo-r svg * { transform: none !important; transition: none !important; animation: none !important; stroke-dashoffset: 0 !important; }
+html.anim-paused.mo .mo-r { opacity: 1; }
+html.anim-paused.mo .tlc.mo-r svg :is(.axh, .lbl, .lbln, .tk, .tkt, .dtxt, .arc, .arch, .en) { opacity: 1; }
+html.anim-paused.mo .game * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mo-prog { display: none; }
+}
