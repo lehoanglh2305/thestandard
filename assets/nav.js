@@ -1,4 +1,4 @@
-/* The Standard: shared student menu: A1 to C2 route, IELTS roadmap, and Self study (grammar, IELTS Writing, Vocab Flashcards, 12 tense shelf, games).
+/* The Standard: shared student menu: A1 to C2 route, IELTS roadmap, and Self study (grammar, IELTS Writing, Vocab Flashcards, games).
    Fills the page's own menu list (.tsn-links or #navList), the phone panel (#tsnPanel)
    and, on phones, a tab bar fixed to the bottom of the screen.
    Labels follow <html lang>, so it works with each page's own language switch. */
@@ -10,13 +10,11 @@
     { id: "ielts", vi: "Lộ trình IELTS", en: "IELTS roadmap", tvi: "IELTS", ten: "IELTS", icon: "target", href: "lo-trinh-ielts.html" },
     { id: "self", vi: "Tự học", en: "Self study", icon: "practice", items: [
       { href: "learning-hub.html", vi: "Tự học ngữ pháp", en: "Grammar self study",
-        dvi: "Cấu trúc câu và 12 thì, có bài kiểm tra", den: "Sentence structure and the 12 tenses, with quizzes" },
+        dvi: "Kệ 12 thì, cấu trúc câu và bài kiểm tra", den: "The 12 tense shelf, sentence structure and quizzes" },
       { href: "writing.html", vi: "IELTS Writing", en: "IELTS Writing",
         dvi: "Từ vựng, câu và bài mẫu Task 1, Task 2", den: "Vocabulary, sentences, Task 1 and Task 2 models" },
       { href: "vocab-flashcards.html", vi: "Vocab Flashcards", en: "Vocab Flashcards",
         dvi: "Thẻ từ, chính tả và gõ nhanh", den: "Flashcards, spelling and speed typing" },
-      { href: "ke-12-thi.html", vi: "Kệ 12 thì", en: "12 tense shelf",
-        dvi: "Lướt 12 thì như kệ băng, mở từng bài học", den: "Browse the 12 tenses like a tape shelf" },
       { href: "games/index.html", vi: "Trò chơi ngữ pháp", en: "Grammar games",
         dvi: "Đấu Tháp và Võ Đài, đấu với máy hoặc online", den: "Tower Battle and Arena, against the computer or online" }
     ] }
