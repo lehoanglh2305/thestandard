@@ -1,6 +1,7 @@
 /* The Standard: light motion layer. Pairs with assets/motion.css.
    Reveals blocks as they scroll into view, draws the lesson timelines, shows reading progress on lessons,
-   animates quiz feedback, counts up roadmap numbers and plays the game card art once on touch screens.
+   animates quiz feedback, counts up roadmap numbers, plays the game card art once on touch screens and
+   rolls the new colours on when the theme changes.
    Does nothing when the device asks for reduced motion or the site's motion switch (html.anim-paused) is on.
    Nothing here is needed for a page to work. */
 (function () {
@@ -15,12 +16,15 @@
 
   /* which blocks rise in, per page type; siblings in the same parent are staggered */
   var isRoad = /\/(route-map|lo-trinh-ielts)\.html$/.test(location.pathname);
+  var isHub = /\/learning-hub\.html$/.test(location.pathname);
   var REVEAL = isLesson ? [
     "main > section > h2", "main > section > .intro", "main > section .tlc", "main > section .ex > li",
     "main > section .note", "main > section .card", "main > section table"
   ] : isRoad ? [
     ".stats > .stat", "#nextCard", ".tl .pace", ".stages > .stage", "#skills"
-  ] : [".games > .game"];
+  ] : isHub ? [
+    ".lgrid > .lcol", ".ieltsbar > a", ".level > .lvside", ".level > div > .group"
+  ] : [".games > .game", ".how li"];
   var seen = new Set();
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
@@ -142,8 +146,31 @@
     all(".games > .game").forEach(function (g) { gio.observe(g); });
   }
 
+  /* theme button: the new colours are rolled on from the left. The button's own handler still does the work,
+     we only run it inside a view transition. */
+  function themeRoller() {
+    if (!document.startViewTransition) return;
+    var inside = false;
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("#themeBtn, [data-theme-btn]");
+      if (!b || inside || !e.isTrusted || mq.matches || root.classList.contains("anim-paused")) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      root.classList.add("mo-theme");
+      var vt = document.startViewTransition(function () { inside = true; try { b.click(); } finally { inside = false; } });
+      var clear = function () { root.classList.remove("mo-theme"); };
+      vt.finished.then(clear, clear);
+    }, true);
+  }
+
+  /* IELTS roadmap: the month bar waits until it is on screen, then its stages roll on one after another */
+  function monthBar() {
+    all(".lane").forEach(function (l) {
+      new IntersectionObserver(function (es, o) { if (es.some(function (x) { return x.isIntersecting; })) { l.classList.add("mo-in"); o.disconnect(); } }, { threshold: 0.6 }).observe(l);
+    });
+  }
+
   function start() {
-    scan();
+    scan(); themeRoller(); monthBar();
     if (isRoad) growBar();
     if (isLesson) { readingBar(); quizFeedback(); }
     touchGames();
