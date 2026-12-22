@@ -98,10 +98,10 @@
 @keyframes fxOrgB{0%{transform:translate(60%,-10%) scale(.9)}45%{transform:translate(0,14%) scale(1.2)}100%{transform:translate(-55%,-4%) scale(1)}}
 
 /* 13. Text reveal: each word slides up out of a mask */
-.fx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.fx-w>span{display:inline-block;transform:translateY(108%)}
+.fx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.26em .16em;margin-block:-.26em -.16em}
+.fx-w>span{display:inline-block;transform:translateY(140%)}
 .fx-rv.fx-go .fx-w>span{animation:fxRise .75s var(--fx-ease) both;animation-delay:calc(var(--w,0) * 75ms)}
-@keyframes fxRise{from{transform:translateY(108%)}to{transform:none}}
+@keyframes fxRise{from{transform:translateY(140%)}to{transform:none}}
 .hero-copy .fx-rv{animation:none}
 
 /* 14. Shimmer text: a light band travels along the letters */
