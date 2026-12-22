@@ -58,13 +58,15 @@ footer.sf.sf-eng.sf-ink-burgundy{--sf-flat:#6e2438;--sf-muted:#ecd2c2}
 footer.sf.sf-eng::after{opacity:.55}
 footer.sf.sf-eng .sf-inner,footer.sf.sf-eng .sf-bottom{text-shadow:0 1px 10px rgb(0 0 0 / .35)}
 footer.sf.sf-eng .sf-btn{text-shadow:none}
-footer.sf.sf-ink-cobalt.sf-e-field{--sf-img:url(eng-cobalt-field.webp);--sf-x:50%}
-footer.sf.sf-ink-cobalt.sf-e-dome{--sf-img:url(eng-cobalt-dome.webp);--sf-x:30%}
-footer.sf.sf-ink-cobalt.sf-e-lake{--sf-img:url(eng-cobalt-lake.webp);--sf-x:30%}
-footer.sf.sf-ink-cobalt.sf-e-land{--sf-img:url(eng-cobalt-land.webp);--sf-x:50%}
-footer.sf.sf-ink-burgundy.sf-e-dome{--sf-img:url(eng-burg-dome.webp);--sf-x:30%}
-footer.sf.sf-ink-burgundy.sf-e-lake{--sf-img:url(eng-burg-lake.webp);--sf-x:30%}
-footer.sf.sf-ink-burgundy.sf-e-land{--sf-img:url(eng-burg-land.webp);--sf-x:50%}
+/* The picture loads when footer.js adds .sf-on, just before the footer scrolls into view */
+footer.sf{--sf-img:none}
+footer.sf.sf-on.sf-ink-cobalt.sf-e-field{--sf-img:url(eng-cobalt-field.webp);--sf-x:50%}
+footer.sf.sf-on.sf-ink-cobalt.sf-e-dome{--sf-img:url(eng-cobalt-dome.webp);--sf-x:30%}
+footer.sf.sf-on.sf-ink-cobalt.sf-e-lake{--sf-img:url(eng-cobalt-lake.webp);--sf-x:30%}
+footer.sf.sf-on.sf-ink-cobalt.sf-e-land{--sf-img:url(eng-cobalt-land.webp);--sf-x:50%}
+footer.sf.sf-on.sf-ink-burgundy.sf-e-dome{--sf-img:url(eng-burg-dome.webp);--sf-x:30%}
+footer.sf.sf-on.sf-ink-burgundy.sf-e-lake{--sf-img:url(eng-burg-lake.webp);--sf-x:30%}
+footer.sf.sf-on.sf-ink-burgundy.sf-e-land{--sf-img:url(eng-burg-land.webp);--sf-x:50%}
 @media (max-width:700px){
   footer.sf.sf-eng{background-size:auto 360px;background-position:var(--sf-x) 100%;padding-bottom:250px}
 }
@@ -78,6 +80,10 @@ footer.sf.sf-ink-burgundy.sf-e-land{--sf-img:url(eng-burg-land.webp);--sf-x:50%}
 .eng-band.eng-cobalt{--b-flat:#06378b}.eng-band.eng-burgundy{--b-flat:#6e2438}
 .eng-cobalt.eng-dome{--b-img:url(eng-cobalt-dome.webp)}.eng-cobalt.eng-land{--b-img:url(eng-cobalt-land.webp)}.eng-cobalt.eng-lake{--b-img:url(eng-cobalt-lake.webp)}.eng-cobalt.eng-field{--b-img:url(eng-cobalt-field.webp)}
 .eng-burgundy.eng-land{--b-img:url(eng-burg-land.webp)}.eng-burgundy.eng-dome{--b-img:url(eng-burg-dome.webp)}.eng-burgundy.eng-lake{--b-img:url(eng-burg-lake.webp)}
+@media (max-width:700px){
+  .eng-cobalt.eng-dome{--b-img:url(eng-cobalt-dome-m.webp)}.eng-cobalt.eng-land{--b-img:url(eng-cobalt-land-m.webp)}.eng-cobalt.eng-lake{--b-img:url(eng-cobalt-lake-m.webp)}.eng-cobalt.eng-field{--b-img:url(eng-cobalt-field-m.webp)}
+  .eng-burgundy.eng-land{--b-img:url(eng-burg-land-m.webp)}.eng-burgundy.eng-dome{--b-img:url(eng-burg-dome-m.webp)}.eng-burgundy.eng-lake{--b-img:url(eng-burg-lake-m.webp)}
+}
 @media print{.eng-band{display:none}}
 /* ===== Accent, ticker and scroll effects ===== */
 footer.sf{--sf-accent:#f2c230}

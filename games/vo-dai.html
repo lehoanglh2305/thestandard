@@ -2,9 +2,21 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Võ Đài Ngữ Pháp · The Standard</title>
 <meta name="description" content="Võ Đài Ngữ Pháp: trò chơi gõ chữ đối kháng ôn ngữ pháp tiếng Anh. Gõ đúng đáp án để ra đòn, gõ càng nhanh đòn càng mạnh. Đấu với máy, online hoặc giải đấu cả lớp.">
+<meta property="og:site_name" content="The Standard">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/games/vo-dai.html">
+<meta property="og:title" content="Võ Đài Ngữ Pháp · The Standard">
+<meta property="og:description" content="Võ Đài Ngữ Pháp: trò chơi gõ chữ đối kháng ôn ngữ pháp tiếng Anh. Gõ đúng đáp án để ra đòn, gõ càng nhanh đòn càng mạnh. Đấu với máy, online hoặc giải đấu cả lớp.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og/vo-dai.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Võ Đài Ngữ Pháp. The Standard.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/vo-dai.html">
 <meta name="claude:search" content="Game đối kháng truyện tranh luyện ngữ pháp tiếng Anh: hai võ sĩ đấm nhau bằng cách trả lời đúng câu hỏi ngữ pháp và gõ nhanh đúng chính tả. Có đấu với máy, đấu online và giải đấu cả lớp trên máy chiếu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1094,11 +1106,12 @@ function leaveRoom(silent) { if (NET) { clearTimeout(NET.retryT); clearInterval(
 
 window.__item = id => ITEM[id];
 window.__t = { get G() { return G; }, handleInput, startCpu, emit, openCup, makeCup, get CUP() { return CUP; } };
-(() => { const ch = new URLSearchParams(location.search).get('chude') || decodeURIComponent(location.hash.slice(1)); if (!ch) return; const t = ch.split(',').filter(x => POOLS[x]); if (t.length) { S.topics = t; save(); } })();
+(() => { const ch = new URLSearchParams(location.search).get('chude') || decodeURIComponent(location.hash.slice(1)); if (!ch) return; if (ch === 'tatca') { S.topics = []; save(); setTimeout(drawHome, 0); return; } const t = ch.split(',').filter(x => POOLS[x]); if (t.length) { S.topics = t; save(); } })();
 drawHome();
 if (new URLSearchParams(location.search).get('phong')) openOnline();
 document.fonts && document.fonts.ready.then(() => { BG = null; drawHome(); });
 }
 </script>
+<script src="tu-bai-hoc.js?v=20261222b"></script>
 </body>
 </html>
