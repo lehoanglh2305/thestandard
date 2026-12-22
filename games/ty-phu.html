@@ -148,6 +148,8 @@ details summary{cursor:pointer;font:600 17px/1.4 Lexend,sans-serif;color:var(--b
 .big #tms{font-size:clamp(17px,1.350vw,27px)}.big .tm b{font-size:1em}.big .tm strong{font-size:1.180em}.big .tm small{font-size:max(14px,.8em)}.big .tm svg{width:1.900em;height:2.500em}.big .tm{grid-template-columns:2em minmax(0,1fr) auto}
 .big .n5 .tm{grid-template-columns:2em minmax(0,1fr)}.big .n5 .tm svg{grid-row:span 3}.big .n5 .tm small{grid-column:2}.big .n5 .ld{display:none}
 .big #top .lx{font-size:clamp(18px,1.350vw,27px)}
+@media (min-aspect-ratio:11/10){#play.small{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-content:start}.small #top{grid-column:1/-1}.small #bd{grid-column:1}.small #slot{grid-column:2;grid-row:2/span 3}.small #info,.small #tms{grid-column:1}.small #pin{min-height:0}}
+@media (max-height:430px){.small #pin{--f:16px;padding:9px;gap:.4em}.small #panel .opts button{min-height:40px}}
 #info{background:#fff;border-radius:12px;padding:10px 14px}
 #end{max-width:1100px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:20px}#end>section{background:#fff;border-radius:18px;padding:20px}
 .rk{display:grid;gap:8px;margin:0;padding:0;list-style:none}.rk li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-weight:700}.rk svg{width:36px;height:46px}
@@ -302,7 +304,7 @@ let G=null,S=null,B=null,got=0,mineAns=null,mineKey=0,shown='',log=[],me={id:nul
 const show=i=>['home','lobby','play','end'].forEach(x=>$(x).hidden=x!==i);
 let tmr;const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>e.hidden=true,3200)};
 const act=(a,v)=>{if(G)G.act(me.id,a,v);else if(NET)tx({t:'a',k:S.key,a,v})};
-const wide=()=>!me.phone&&innerWidth>=900&&innerHeight>=540;
+const wide=()=>innerWidth>=900&&innerHeight>=540;
 const layout=()=>{const w=wide();$('play').className=w?'big':'small';if(B){const p=$('panel')||Object.assign(document.createElement('div'),{id:'panel'});(w?B.c:$('slot')).append(p);if(!w&&S){B.c.innerHTML=`<div id="mid"></div>`;mid()}}};
 const mmss=n=>{n=Math.max(0,Math.ceil(n/1000));return(n/60|0)+':'+String(n%60).padStart(2,'0')};
 const leftMs=()=>S.left-(S.pz?0:Date.now()-got);
