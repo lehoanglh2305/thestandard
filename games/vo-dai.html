@@ -908,7 +908,9 @@ function openCup() {
 /* ===== online 1 vs 1 (PeerJS / WebRTC) ===== */
 let NET = null;
 const PEERJS = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', QRJS = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', PFX = 'thestandard-vodai-';
-function loadJS(src) { return new Promise((ok, no) => { const o = document.querySelector(`script[src="${src}"]`); if (o && o._ok) return ok(); const s = document.createElement('script'); s.src = src; s.onload = () => { s._ok = true; ok(); }; s.onerror = () => no(); document.head.appendChild(s); }); }
+// fingerprints of the exact files: the browser refuses a file that was changed (new version = new fingerprint)
+const SRI = { [PEERJS]: 'sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR', [QRJS]: 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k' };
+function loadJS(src) { return new Promise((ok, no) => { const o = document.querySelector(`script[src="${src}"]`); if (o && o._ok) return ok(); const s = document.createElement('script'); s.src = src; if (SRI[src]) { s.integrity = SRI[src]; s.crossOrigin = 'anonymous'; } s.onload = () => { s._ok = true; ok(); }; s.onerror = () => no(); document.head.appendChild(s); }); }
 function sendNet(m) { if (!NET) return; try { if (NET.role === 'host') { if (NET.conn && NET.conn.open) NET.conn.send(m); } else if (NET.conn && NET.conn.open) NET.conn.send(m); } catch (e) {} }
 const WEBURL = 'https://lehoanglh2305.github.io/thestandard/games/vo-dai.html';
 /* ---------- online: clearer errors, reconnect, keep the host's screen on ---------- */
