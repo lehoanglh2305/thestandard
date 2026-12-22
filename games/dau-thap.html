@@ -2,9 +2,21 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đấu Tháp Ngữ Pháp · The Standard</title>
 <meta name="description" content="Đấu Tháp Ngữ Pháp: trò chơi chiến thuật ôn ngữ pháp tiếng Anh. Trả lời đúng để nạp năng lượng, thả quân phá tháp đối thủ. Đấu với máy hoặc online 1 vs 1, 2 vs 2.">
+<meta property="og:site_name" content="The Standard">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/games/dau-thap.html">
+<meta property="og:title" content="Đấu Tháp Ngữ Pháp · The Standard">
+<meta property="og:description" content="Đấu Tháp Ngữ Pháp: trò chơi chiến thuật ôn ngữ pháp tiếng Anh. Trả lời đúng để nạp năng lượng, thả quân phá tháp đối thủ. Đấu với máy hoặc online 1 vs 1, 2 vs 2.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og/dau-thap.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Đấu Tháp Ngữ Pháp. The Standard.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/dau-thap.html">
 <meta name="claude:search" content="Game chiến thuật luyện ngữ pháp tiếng Anh kiểu đẩy trụ: trả lời đúng câu hỏi để nạp năng lượng, thả quân và phép để phá tháp đối thủ. Có 27 chủ điểm ngữ pháp, đấu với máy và đấu online 1 vs 1 hoặc 2 vs 2.">
 <style>
@@ -1999,7 +2011,7 @@ $('#onlineBtn').onclick = openOnline;
 if (new URLSearchParams(location.search).get('phong')) setTimeout(openOnline, 50);
 
 /* a link can preselect topics: ?chude=conditionals or ?chude=passive,reported */
-(() => { const ch = new URLSearchParams(location.search).get('chude') || decodeURIComponent(location.hash.slice(1)); if (!ch) return; const t = ch.split(',').filter(x => POOLS[x]); if (t.length) { S.topics = t; save(); setTimeout(drawHome, 0); } })();
+(() => { const ch = new URLSearchParams(location.search).get('chude') || decodeURIComponent(location.hash.slice(1)); if (!ch) return; if (ch === 'tatca') { S.topics = []; save(); setTimeout(drawHome, 0); return; } const t = ch.split(',').filter(x => POOLS[x]); if (t.length) { S.topics = t; save(); setTimeout(drawHome, 0); } })();
 
 window.__test = { get B() { return B; }, end, spawn, update, choose, cast, damage };
 
@@ -2025,5 +2037,6 @@ $('#exitBtn').onclick = askQuit; $('#quitYes').onclick = quitBattle;
 $('#quitNo').onclick = () => { $('#quitBox').classList.remove('on'); if (B && B.quitPause) { B.paused = false; B.quitPause = false; last = performance.now(); } };
 drawHome();
 </script>
+<script src="tu-bai-hoc.js?v=20261222b"></script>
 </body>
 </html>
