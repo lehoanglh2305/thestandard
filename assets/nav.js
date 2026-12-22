@@ -118,10 +118,30 @@
     btn.setAttribute("aria-expanded", "true");
   }
 
+  /* Bring a list in line with fresh markup by editing it in place. The pages already carry this markup, so usually
+     nothing changes. Swapping the whole list would drop the marked item in the middle of a page transition, and the
+     browser then cancels the transition. */
+  function same(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || a.childNodes.length !== b.childNodes.length) return false;
+    for (var i = 0; i < a.childNodes.length; i++) if (!same(a.childNodes[i], b.childNodes[i])) return false;
+    return true;
+  }
+  function copy(from, to) {
+    if (from.nodeType === 3) { if (to.data !== from.data) to.data = from.data; return; }
+    [].slice.call(to.attributes).forEach(function (x) { if (!from.hasAttribute(x.name)) to.removeAttribute(x.name); });
+    [].forEach.call(from.attributes, function (x) { if (to.getAttribute(x.name) !== x.value) to.setAttribute(x.name, x.value); });
+    for (var i = 0; i < from.childNodes.length; i++) copy(from.childNodes[i], to.childNodes[i]);
+  }
+  function put(el, html) {
+    var fresh = el.cloneNode(false);
+    fresh.innerHTML = html;
+    if (same(el, fresh)) copy(fresh, el); else el.innerHTML = html;
+  }
+
   function render() {
     var l = lang();
-    if (list) { list.innerHTML = bar(page, l); }
-    if (pnl) { pnl.innerHTML = panel(page, l); }
+    if (list) { put(list, bar(page, l)); }
+    if (pnl) { put(pnl, panel(page, l)); }
     if (tabbar) { tabbar.innerHTML = tabs(page, l); tabbar.setAttribute("aria-label", l === "en" ? "Study menu" : "Menu học tập"); closeSheet(); }
   }
 
