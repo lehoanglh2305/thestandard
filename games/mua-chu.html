@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Words Fall · Luyện gõ phím · The Standard</title>
 <meta name="description" content="Words Fall: trò chơi luyện gõ phím tiếng Anh. Từ vựng, câu theo 12 thì và câu luyện giới từ rơi xuống, gõ đúng để phá trước khi chạm đáy. Có chế độ Free Fall đo tốc độ gõ trung bình. Đo tốc độ gõ (WPM), độ chính xác và chỉ ra phím hay gõ sai.">
+<meta property="og:site_name" content="The Standard">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/games/mua-chu.html">
+<meta property="og:title" content="Words Fall · Luyện gõ phím · The Standard">
+<meta property="og:description" content="Words Fall: trò chơi luyện gõ phím tiếng Anh. Từ vựng, câu theo 12 thì và câu luyện giới từ rơi xuống, gõ đúng để phá trước khi chạm đáy. Có chế độ Free Fall đo tốc độ gõ trung bình. Đo tốc độ gõ (WPM), độ chính xác và chỉ ra phím hay gõ sai.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og/words-fall.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Words Fall · Luyện gõ phím. The Standard.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/mua-chu.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -243,6 +255,12 @@ const KEY = 'thestandard_muachu_v1';
 const load = () => { try { return Object.assign({ best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {}, mode: 'w', tenses: [], types: [], bestT: 0, bestWpmT: 0, preps: [], plvs: [], bestP: 0, bestWpmP: 0, ff: 'off', ffHist: [] }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {} }; } };
 const S = load();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* opened from a grammar lesson: ?thi=present_simple (one tense) or ?dang=b (one sentence type) */
+(() => { const q = new URLSearchParams(location.search), t = q.get('thi'), k = q.get('dang'); if (!t && !k) return;
+  if (t === 'tatca') { S.tenses = []; S.types = []; }
+  else { const ok = (window.MUA_CHU_TENSES || []).some(x => x.id === t), kk = 'kpnwgb'.includes(k || '-'); if (!ok && !kk) return; S.mode = 't'; S.tenses = ok ? [t] : []; S.types = kk ? [k] : []; }
+  save(); })();
 
 /* ----- word pools by level ----- */
 const single = DATA.w.filter(x => !x.includes(' ')), phrases = DATA.w.filter(x => x.includes(' '));
@@ -633,5 +651,6 @@ drawHome();
 window.__wf = { get G() { return G; }, spawn };
 })();
 </script>
+<script src="tu-bai-hoc.js?v=20261222b"></script>
 </body>
 </html>

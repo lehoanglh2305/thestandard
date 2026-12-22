@@ -11,5 +11,12 @@
     });
   }
   apply();
+  /* the engraving loads only when the footer is about two screens away */
+  document.querySelectorAll("footer.sf-eng").forEach(function(f){
+    function on(){ f.classList.add("sf-on"); }
+    if (!("IntersectionObserver" in window)) return on();
+    var io = new IntersectionObserver(function(es){ if (es.some(function(e){ return e.isIntersecting; })) { on(); io.disconnect(); } }, {rootMargin:"1400px 0px"});
+    io.observe(f); window.addEventListener("beforeprint", on);
+  });
   if (window.MutationObserver) new MutationObserver(apply).observe(root, {attributes:true, attributeFilter:["lang"]});
 })();
