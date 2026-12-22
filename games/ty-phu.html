@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tỉ Phú Mở Hòm · The Standard</title>
+<meta name="claude:search" content="Trò chơi cờ tỉ phú kết hợp mở hòm để học tiếng Anh IELTS và TOEIC. Các đội mở hòm để ra số bước, trả lời câu hỏi từ vựng, ngữ pháp và thử thách nói để mua đất, thu tiền thuê. Cả lớp chơi online bằng điện thoại hoặc chơi chung một máy. Còn gọi là board game, property trading game, quiz game, case opening.">
+<meta name="description" content="Cờ tỉ phú kết hợp mở hòm để học tiếng Anh IELTS và TOEIC. Cả lớp cùng chơi, mỗi bạn một điện thoại.">
+<meta property="og:site_name" content="The Standard">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tỉ Phú Mở Hòm · The Standard">
+<meta property="og:description" content="Mở hòm, mua đất, trả lời tiếng Anh. Cả lớp cùng chơi, mỗi bạn một điện thoại.">
+<meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/games/ty-phu.html">
+<link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/games/ty-phu.html">
+<meta name="theme-color" content="#85ced1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* The Standard, bộ màu Aqua Splash: nền aqua, giữa bàn xanh đậm, nút hồng. Chỉ có một giao diện sáng để chiếu lên lớp. */
+:root{color-scheme:light;--aqua:#85ced1;--blue:#294c7b;--deep:#1e3a60;--pink:#c6174d;--ink:#1b2433;--mist:#f3fafa;--line:#c9dfe2;--soft:#4c5f78;
+--r0:#2b62e8;--r1:#7a3df0;--r2:#bf1fae;--r3:#d32a2a;--r4:#ffc928;--ok:#1c7d4d;--no:#c22f2f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--aqua);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.lx{font-family:Lexend,system-ui,sans-serif}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;font-weight:700;color:var(--deep)}
+button,input,select{font-size:17px;color:inherit}
+button{min-height:46px;padding:0 18px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--blue);font-weight:600;cursor:pointer}
+button:disabled{cursor:default}button:not(:disabled):active{transform:translateY(2px)}
+.go{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 0 #8b0c34}
+input,select{font-family:inherit;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:#fff;width:100%}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+[hidden]{display:none!important}
+.tk{--k:#e23d3d}.k0{--k:#d93636;--kt:#fff}.k1{--k:#2457d6;--kt:#fff}.k2{--k:#ffc21a;--kt:#1b2433}.k3{--k:#1c8a55;--kt:#fff}.k4{--k:#8436d9;--kt:#fff}.k5{--k:#ef6a10;--kt:#fff}
+.r0{--c:var(--r0);--t:#fff}.r1{--c:var(--r1);--t:#fff}.r2{--c:var(--r2);--t:#fff}.r3{--c:var(--r3);--t:#fff}.r4{--c:var(--r4);--t:#1b2433}
+.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;max-width:1280px;margin:0 auto;padding:24px clamp(16px,3vw,40px)}
+#home h1{font-size:clamp(38px,5.200vw,66px)}
+.logo{display:block;height:24px;width:auto;margin-bottom:22px;font:700 20px/24px Lexend,sans-serif;color:var(--deep)}
+.lead{font-size:19px;max-width:44ch;margin:12px 0 20px}
+.card{background:#fff;border-radius:18px;padding:18px;display:grid;gap:12px}
+.card+.card{margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.line>*{flex:1 1 auto}
+.fl{display:grid;gap:4px;font-weight:700;font-size:15px}.fl input,.fl select{font-weight:400}
+.ck{display:flex;gap:9px;align-items:center;font-weight:700;min-height:36px;cursor:pointer}.ck input{width:22px;height:22px;min-height:0;accent-color:var(--pink);flex:none}
+#code{text-transform:uppercase;letter-spacing:.18em;font-weight:800;font-family:Lexend,sans-serif}
+#stat,#stat2{color:var(--no);font-weight:700}#stat:empty,#stat2:empty{display:none}
+details summary{cursor:pointer;font:600 17px/1.4 Lexend,sans-serif;color:var(--blue);min-height:30px}
+#pic{perspective:1500px;padding:20px 0}
+#pic{min-width:0}#pic>div{transform:rotateX(48deg) rotateZ(-24deg);transform-style:preserve-3d;box-shadow:-14px 18px 0 #5ba9ad;border-radius:14px;width:93%;margin-left:4%}
+@media(max-width:860px){#home{grid-template-columns:minmax(0,1fr);align-items:start;gap:0}#pic{order:-1;padding:0;height:210px}#pic>div{width:92%;margin-left:4%}.logo{margin-bottom:12px}}
+</style>
+<main id="home">
+<div>
+<img class="logo" src="../assets/logo-black.png" alt="The Standard" onerror="this.outerHTML='<span class=logo>The Standard</span>'">
+<h1>Tỉ Phú Mở Hòm</h1>
+<p class="lead">Mở hòm để đi, trả lời tiếng Anh để mua đất. Đội nào có nhiều tài sản nhất khi hết giờ thì thắng.</p>
+<div class="card" id="joinc"><h2 style="font-size:21px">Vào phòng</h2>
+<div class="two"><label class="fl" for="nm">Tên của bạn<input id="nm" maxlength="16" autocomplete="off" placeholder="Ví dụ: Minh"></label><label class="fl" for="code">Mã phòng<input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABCDE"></label></div>
+<button class="go" id="join">Vào phòng</button><p id="stat" role="status"></p></div>
+<div class="card" id="hostc"><h2 style="font-size:21px">Mở ván mới</h2>
+<div class="line"><button class="go" id="host">Tạo phòng online</button><button id="local">Chơi chung một máy</button></div>
+<button id="resume" hidden>Chơi tiếp ván đang dở</button>
+<details><summary>Cài đặt ván chơi</summary><div class="two" style="margin-top:10px">
+<label class="fl" for="cT">Số đội<select id="cT"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+<label class="fl" for="cM">Thời gian<select id="cM"><option value="15">15 phút</option><option value="25" selected>25 phút</option><option value="30">30 phút</option><option value="40">40 phút</option></select></label>
+<label class="fl" for="cE">Từ vựng<select id="cE"><option value="both">IELTS và TOEIC</option><option value="I">Chỉ IELTS</option><option value="T">Chỉ TOEIC</option></select></label>
+<label class="fl" for="cQ">Mỗi câu hỏi<select id="cQ"><option value="15">15 giây</option><option value="20" selected>20 giây</option><option value="30">30 giây</option><option value="45">45 giây</option></select></label>
+<label class="ck"><input type="checkbox" id="cG" checked>Câu hỏi ngữ pháp</label><label class="ck"><input type="checkbox" id="cS" checked>Thử thách nói</label></div></details></div>
+</div>
+<div id="pic" aria-hidden="true"><div></div></div>
+</main>
+
+<style>
+#lobby{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,40px);display:grid;gap:18px}
+.room{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:var(--deep);color:#fff;border-radius:20px;padding:22px 26px}
+.room b{display:block;font:700 clamp(52px,9vw,112px)/1 Lexend,sans-serif;letter-spacing:.06em}
+.room p{max-width:46ch}.room>div:first-child{flex:1 1 320px}
+#qr{background:#fff;border-radius:14px;padding:8px;line-height:0}#qr svg{width:clamp(150px,20vw,230px);height:auto}
+#lt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.lteam{background:#fff;border:0;border-radius:16px;padding:0 0 12px;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:130px}
+.lteam h3{background:var(--k);color:var(--kt);padding:10px 12px;display:flex;gap:8px;align-items:center;font-size:18px}.lteam h3 svg{width:26px;height:32px;flex:none}
+.lteam ul{list-style:none;margin:0;padding:0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.lteam li{background:var(--mist);border-radius:8px;padding:0;font-weight:700}.lteam li button{min-height:36px;border:0;background:none;padding:0 10px;font:700 16px Nunito,sans-serif;color:var(--ink)}.lteam li.off{opacity:.5}.lteam li.me{background:#ffe3ec}
+.lteam>button{margin:auto 10px 0}
+</style>
+<main id="lobby" hidden>
+<div class="room" id="roomh"><div><p>Mã phòng</p><b id="rc"></b><p id="rp"></p></div><div id="qr" hidden></div></div>
+<p id="stat2" role="status"></p>
+<div id="lt"></div>
+<div class="line" id="lctl" style="justify-content:flex-start"></div>
+</main>
+
+<style>
+#play{min-height:100%;display:flex;flex-direction:column;gap:8px;padding:8px}
+.big#play{height:100dvh;min-height:560px}
+#top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#top .lx{font-weight:700;color:var(--deep);font-size:18px}#top .sp{flex:1}
+#top button{min-height:44px;padding:0 13px;font-size:15px}
+#clk{background:var(--deep);color:#fff!important;border-radius:10px;padding:6px 14px;font-variant-numeric:tabular-nums}
+#potv{background:#ffe08a;border-radius:10px;padding:6px 14px}
+.board{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:4px;background:var(--deep);border-radius:14px;padding:4px;aspect-ratio:16/9;container-type:inline-size}
+.big .board{flex:1;aspect-ratio:auto;min-height:0}
+.tile{position:relative;background:#fff;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;border:0;padding:0;min-height:0;color:var(--ink);font-family:Lexend,sans-serif;font-weight:600}
+.tile .p{flex:1;width:100%;display:grid;place-items:center;background:var(--g);min-height:0}.tile .p svg{width:46%;height:82%;max-height:7cqw;color:var(--deep)}
+.tile span{font-size:1.350cqw;line-height:1.15;padding:.300cqw .200cqw 0}.tile small{font:700 1.200cqw/1.2 Nunito,sans-serif;padding-bottom:.350cqw;color:var(--soft)}
+.tile.sp{background:var(--g);color:var(--gt,#1b2433)}.tile.sp .p svg{color:inherit}.tile.sp span{padding-bottom:.700cqw}
+.tile.own{background:var(--k);color:var(--kt)}.tile.own small{color:inherit}.tile .hs{position:absolute;right:3%;top:3%;display:flex;gap:1px}.tile .hs svg{width:1.700cqw;height:1.700cqw}
+.tile.now{outline:.350cqw solid #fff;outline-offset:-.350cqw;box-shadow:0 0 0 3px var(--pink);z-index:1}
+.tile.full::after{content:'';position:absolute;inset:0;border:.300cqw solid #ffc928;border-radius:7px}
+.small .tile span,.small .tile small{display:none}.small .tile .p svg{width:66%;height:76%;max-height:none}.small .tile.own .p{background:var(--k)}.small .tile.own .p svg{color:var(--kt)}.small .tile .hs svg{width:2.600cqw;height:2.600cqw}
+.tok{position:absolute;width:3.300cqw;height:4.300cqw;margin:-3.100cqw 0 0 -1.650cqw;transition:left .22s linear,top .22s linear;z-index:3;filter:none;pointer-events:none}
+.small .tok{width:5cqw;height:6.500cqw;margin:-4.600cqw 0 0 -2.500cqw}.n6 .tok{width:2.500cqw;height:3.250cqw;margin:-2.300cqw 0 0 -1.250cqw}.small .n6 .tok,.small.board.n6 .tok{width:3.800cqw;height:4.900cqw;margin:-3.400cqw 0 0 -1.900cqw}.tok.hop svg{animation:hop .24s}@keyframes hop{50%{transform:translateY(-28%)}}
+.tok svg{width:100%;height:100%;display:block}
+.ctr{grid-area:2/2/5/9;border-radius:8px;background:var(--deep);color:#fff;display:grid;place-items:center;min-height:0;overflow:hidden;text-align:center;font:700 5cqw/1.2 Lexend,sans-serif}
+#panel{container-type:inline-size;width:100%}
+.ctr #panel{height:100%;container-type:size}
+#pin{--f:19px;font-size:var(--f);display:flex;flex-direction:column;justify-content:center;gap:.55em;text-align:center;background:var(--deep);color:#fff;border-radius:14px;padding:16px;min-height:270px;font-family:Nunito,sans-serif;font-weight:400;line-height:1.3}
+.ctr #pin{--f:calc(min(2.700cqw,7.400cqh)*var(--s,1));height:100%;min-height:0;border-radius:0;padding:.35em 1em}
+#pin>*{flex:none}
+#pin h2{color:#fff;font-size:1.5em}#pin button{font-size:1em;min-height:max(46px,2.100em)}
+.who{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:700 1em/1.2 Lexend,sans-serif;align-self:center;background:var(--k);color:var(--kt);border-radius:99px;padding:.22em .9em .22em .5em}.who svg{width:1.2em;height:1.55em;flex:none}
+.tb{height:.42em;background:#ffffff2e;border-radius:9px;overflow:hidden}.tb i{display:block;height:100%;background:#ffc928;transform-origin:left}
+.why{color:#bfe6e8;font-weight:700}
+.q{font-size:1.28em;font-weight:700;line-height:1.25}.q u{text-decoration:none;display:inline-block;min-width:3.200em;border-bottom:.12em solid #ffc928;color:#ffc928}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45em}
+#panel .opts button{min-height:2.400em;height:auto;padding:.3em .6em;border:.14em solid #fff;background:#fff;color:var(--deep);overflow-wrap:anywhere;opacity:1}
+#panel .opts .sel{background:#ffc928;border-color:#ffc928}#panel .opts .yes{background:#1c8a55;border-color:#1c8a55;color:#fff}#panel .opts .bad{background:#c22f2f;border-color:#c22f2f;color:#fff}#panel .opts .dim{opacity:.4}
+.open{align-self:center;min-height:3em!important;padding:0 2em!important;font-size:1.5em!important}
+.nt{font-weight:700}.nt b{color:#ffe08a}
+.fly{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center}#panel .fly button{min-height:44px;font-size:.9em;padding:0 .8em}
+.say{background:#fff;color:var(--ink);border-radius:.6em;padding:.6em .8em;display:grid;gap:.35em}.say b{font:700 1.200em/1.25 Lexend,sans-serif;color:var(--deep)}
+.chs{display:flex;flex-wrap:wrap;gap:.35em;justify-content:center}.chs span{background:#ddf2f3;border-radius:.5em;padding:.1em .6em;font-weight:700}
+.win{position:relative;overflow:hidden;background:#101c2e;border-radius:10px;padding:.5em 0;width:100%}.win::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#ff4d7d}
+.strip{display:flex;gap:8px;width:max-content;will-change:transform}
+.sc{flex:none;width:var(--w,120px);height:calc(var(--w,120px)*1.08);border-radius:8px;overflow:hidden;background:#4b5665;display:flex;flex-direction:column;align-items:center}
+.sc svg{flex:1;min-height:0;width:64%;padding:4px 0}.sc b{width:100%;background:var(--c);color:var(--t);height:40%;display:grid;place-items:center;font:700 calc(var(--w,120px)*.125)/1.1 Lexend,sans-serif;padding:2px 5px}.sc em{flex:1;display:grid;place-items:center;font:700 calc(var(--w,120px)*.44)/1 Lexend,sans-serif;color:#fff}
+.sc.won{box-shadow:0 0 0 4px #fff}
+#tms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.tm{background:#fff;border-radius:12px;padding:6px 10px 6px 6px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:8px;align-items:center;border:3px solid #fff}
+.tm.on{border-color:var(--k);background:#fff8e2}.tm svg{width:32px;height:42px;grid-row:span 2}.tm b{font:700 17px/1.2 Lexend,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm strong{font:700 20px/1.2 Lexend,sans-serif;color:var(--deep);font-variant-numeric:tabular-nums}.tm small{grid-column:2/4;color:var(--soft);font-size:14px;font-weight:700}
+.small #tms{grid-template-columns:minmax(0,1fr)}
+.big #tms{font-size:clamp(17px,1.350vw,27px)}.big .tm b{font-size:1em}.big .tm strong{font-size:1.180em}.big .tm small{font-size:max(14px,.8em)}.big .tm svg{width:1.900em;height:2.500em}.big .tm{grid-template-columns:2em minmax(0,1fr) auto}
+.big .n5 .tm{grid-template-columns:2em minmax(0,1fr)}.big .n5 .tm svg{grid-row:span 3}.big .n5 .tm small{grid-column:2}.big .n5 .ld{display:none}
+.big #top .lx{font-size:clamp(18px,1.350vw,27px)}
+#info{background:#fff;border-radius:12px;padding:10px 14px}
+#end{max-width:1100px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:20px}#end>section{background:#fff;border-radius:18px;padding:20px}
+.rk{display:grid;gap:8px;margin:0;padding:0;list-style:none}.rk li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-weight:700}.rk svg{width:36px;height:46px}
+.rk div{background:var(--k);color:var(--kt);border-radius:10px;padding:9px 12px;display:flex;gap:10px;justify-content:space-between;font-family:Lexend,sans-serif;min-width:min(100%,190px)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}th{font-family:Lexend,sans-serif;color:var(--blue)}
+@media(max-width:600px){table{font-size:15px}#end>section{padding:16px}}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;z-index:9;max-width:92vw;text-align:center}
+dialog{border:0;border-radius:18px;padding:24px;max-width:min(92vw,560px);color:var(--ink);text-align:center}dialog::backdrop{background:#0f1c33c9}dialog svg{width:min(70vw,420px);height:auto}
+</style>
+<main id="play" hidden>
+<div id="top"></div><div class="board" id="bd"></div><div id="slot"></div><p id="info" role="status" hidden></p><div id="tms"></div>
+</main>
+<main id="end" hidden></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="ty-phu-data.js?v=20261222a"></script>
+<script id="engine">
+/* ===== Luật chơi. Máy chủ phòng giữ toàn bộ ván, các máy khác chỉ nhận trạng thái. ===== */
+const TP=(()=>{
+const LAND=[1,2,4,5,7,9,11,13,14,16,17,19,21,23],CHEST=[3,10,15,22],STAGE=[6,18];
+const ORD=['tra','off','hea','mee','edu','hir','cit','mar','env','shi','med','fin','tec','con'];
+const START=800,PASS=150,SIDE=20,RENT=[.3,.6,1,1.5];
+const CH=[{c:0,w:18,i:'coin',n:'Nhặt được tiền'},{c:0,w:16,i:'exam',n:'Quên nộp bài'},{c:0,w:12,i:'step',n:'Tiến 3 ô'},{c:1,w:14,i:'cap',n:'Học bổng nhỏ'},{c:1,w:12,i:'shield',n:'Thẻ miễn thuê'},{c:2,w:9,i:'gift',n:'Tiệc sinh nhật'},{c:2,w:8,i:'again',n:'Thêm một lượt'},{c:3,w:7,i:'up',n:'Nâng cấp miễn phí'},{c:4,w:4,i:'crown',n:'Cướp đất'}];
+const NAMES=['Bút Chì','Cốc Trà','Tai Nghe','Ba Lô','Kính Lúp','Đồng Hồ'];
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},usd=n=>'$'+Math.round(n);
+const tiles=(ex,D)=>{const T=Array(24).fill(0),k=ex==='both'?ORD:ORD.filter(x=>D.vocab[x].ex===ex).flatMap(x=>[x,x]);
+ LAND.forEach((p,i)=>T[p]={t:'land',k:k[i],g:i>>1,n:D.vocab[k[i]].n+(ex==='both'?'':i%2?' Ave':' St'),pr:100+20*i+20*(i>>1)});
+ CHEST.forEach(p=>T[p]={t:'chest',n:'Hòm bí mật'});STAGE.forEach(p=>T[p]={t:'stage',n:'Sân khấu'});
+ T[0]={t:'start',n:'Xuất phát'};T[8]={t:'exam',n:'Phòng thi'};T[12]={t:'pot',n:'Quỹ học bổng'};T[20]={t:'fly',n:'Sân bay'};return T};
+class Game{
+ constructor(cfg,D,H,st){this.cfg=cfg;this.D=D;this.H=H;this.T=tiles(cfg.ex,D);this.seen={};this.ans={};this.votes={};
+  this.s=st||{ph:'',key:1,turn:0,round:1,teams:Array.from({length:cfg.teams},(_,i)=>({n:NAMES[i],m:START,pos:0,sh:0,ci:0})),own:{},pot:0,left:cfg.min*60000,hist:[],score:{}};this.now=Date.now;this.due=null}
+ set(ph,ms,next,o){const s=this.s;s.ph=ph;s.key++;this.tot=ms;this.due=ms==null?null:this.now()+ms;this.next=next;this.x=o||{};this.H.push()}
+ tick(dt){if(this.paused||this.s.ph==='end')return;this.s.left-=dt;if(this.due!=null&&this.now()>=this.due)this.go()}
+ go(){const n=this.next;this.next=null;this.due=null;if(n)this[n]()}
+ pause(on){if(!!on===!!this.paused)return;this.paused=!!on;if(on)this.rem=this.due==null?null:this.due-this.now();else if(this.rem!=null)this.due=this.now()+this.rem;this.H.push()}
+ get t(){return this.s.teams[this.s.turn]}
+ name(i){const t=this.s.teams[i],m=this.H.players().filter(p=>p.tm===i);return m.length===1&&!this.cfg.local?m[0].n:t.n}
+ begin(){this.turn()}
+ turn(){const s=this.s;if(!this.cfg.local){const has=i=>this.H.players().some(p=>p.on&&p.tm===i);
+   if(!s.teams.some((_,i)=>has(i))){this.set('wait',3000,'turn');return}
+   while(!has(s.turn)){s.turn=(s.turn+1)%s.teams.length;if(!s.turn)s.round++}
+   const m=this.H.players().filter(p=>p.on&&p.tm===s.turn);s.cap=m[this.t.ci++%m.length].id}
+  this.H.save&&this.H.save();this.set('spin',this.cfg.local?null:15000,'roll')}
+ roll(){this.set('roll',3500,'move',{k:1+rnd(6)})}
+ move(){this.step(this.x.k)}
+ step(k){const t=this.t,to=t.pos+k;let ps=0;if(to>=24){ps=1;t.m+=PASS}t.pos=to%24;this.set('move',k*240+650,'land',{ps})}
+ worth(i){const s=this.s;return s.teams[i].m+Object.entries(s.own).reduce((a,[p,o])=>a+(o[0]===i?this.val(p):0),0)}
+ val(p){return Math.round(this.T[p].pr*(1+.5*this.s.own[p][1]))}
+ full(p){const g=this.T[p].g,o=this.s.own[p][0];return LAND.filter(q=>this.T[q].g===g).every(q=>this.s.own[q]&&this.s.own[q][0]===o)}
+ rent(p){return Math.round(this.T[p].pr*RENT[this.s.own[p][1]]*(this.full(p)?1.5:1)/10)*10}
+ pay(i,to,amt){const s=this.s,t=s.teams[i];let sold=[];while(t.m<amt){const p=Object.keys(s.own).filter(p=>s.own[p][0]===i).sort((a,b)=>this.val(a)-this.val(b))[0];if(!p)break;t.m+=Math.round(this.val(p)/2);sold.push(this.T[p].n);delete s.own[p]}
+  const p=Math.min(t.m,amt);t.m-=p;if(to==null)s.pot+=p;else s.teams[to].m+=p;let r=sold.length?' Phải bán '+sold.join(', ')+' với nửa giá để trả.':'';if(p<amt){t.m+=100;r+=' Hết tiền nên được trợ cấp $100.'}return[p,r]}
+ note(h,p,c){this.set('note',4200,'after',{h,p,c})}
+ land(){const s=this.s,p=this.t.pos,T=this.T[p],i=s.turn;
+  if(T.t==='land'){const o=s.own[p];if(!o)return this.ask('buy');
+   if(o[0]===i)return o[1]<3?this.ask('up'):this.note(T.n+' đã đủ tầng','Đất của đội mình, cứ thong thả nghỉ chân.');
+   if(this.t.sh){this.t.sh--;return this.note('Dùng thẻ miễn thuê','Không phải trả '+usd(this.rent(p))+' cho đội '+this.name(o[0])+'.')}
+   return this.ask('rent')}
+  if(T.t==='chest'){let r=rnd(100),e=0;while((r-=CH[e].w)>=0)e++;return this.set('chest',3700,'open',{e})}
+  if(T.t==='stage')return this.cfg.speak?this.speak():this.ask('bonus');
+  if(T.t==='exam')return this.ask('exam');
+  if(T.t==='pot'){const g=s.pot+50;s.pot=0;this.t.m+=g;return this.note('Nhận quỹ học bổng','Đội '+this.name(i)+' nhận '+usd(g)+'.',4)}
+  if(T.t==='fly'){const L=LAND.filter(q=>!s.own[q]||s.own[q][0]===i&&s.own[q][1]<3);return L.length?this.set('fly',this.cfg.local?null:18000,'auto',{L}):this.note('Sân bay','Không còn ô nào để bay tới.')}
+  this.note('Về đúng ô Xuất phát','Nghỉ một chút trước vòng mới.')}
+ pickQ(why){const D=this.D,T=this.T[this.t.pos],land=T.t==='land',g=land?T.g:4,want=why==='exam'?3:g<2?1:g<5?2:3,gram=this.cfg.gram&&(why==='rent'||why==='exam'||why==='bonus'||Math.random()<.3);
+  const L=gram?D.gram.map((q,i)=>['g'+i,q]):(land?[T.k]:Object.keys(D.vocab).filter(k=>this.cfg.ex==='both'||D.vocab[k].ex===this.cfg.ex)).flatMap(k=>D.vocab[k].q.map((q,i)=>[k+i,q]));
+  const f=([id,q])=>(this.seen[id]||0)*10+Math.abs(q[0]-want)+Math.random()*.5,[id,q]=L.reduce((a,b)=>{const x=f(b);return x<a[0]?[x,b]:a},[1e9])[1];
+  this.seen[id]=(this.seen[id]||0)+1;return{q:q[1],o:shuf([q[2],...q[3]]),r:q[2],c:gram?'':q[4],v:gram?q[4]:q[5]}}
+ ask(why){this.ans={};const Q=this.pickQ(why),p=this.t.pos;this.set('ask',this.cfg.local?null:this.cfg.ask*1000+(Q.q.length>70?4000:0),'close',{why,Q,amt:why==='rent'?this.rent(p):0})}
+ on(){return this.cfg.local?[{id:'local',tm:this.s.turn,on:1}]:this.H.players().filter(p=>p.on&&p.tm!=null)}
+ act(id,a,v){const s=this.s,P=this.on().find(p=>p.id===id);if(!P||this.paused)return;const mine=this.cfg.local||id===s.cap;
+  if(a==='open'&&s.ph==='spin'&&mine)this.go();
+  else if(a==='ans'&&s.ph==='ask'&&this.ans[id]==null&&v>=0&&v<this.x.Q.o.length){this.ans[id]=v|0;this.H.light();if(this.on().every(p=>this.ans[p.id]!=null))this.due=this.now()+(this.cfg.local?0:500)}
+  else if(a==='fly'&&s.ph==='fly'&&mine&&this.x.L.includes(v))this.flyTo(v);
+  else if(a==='said'&&s.ph==='speak'&&mine)this.go();
+  else if(a==='vote'&&s.ph==='vote'&&(this.cfg.local||P.tm!==s.turn)&&this.votes[id]==null){if(this.cfg.local)return this.judge(!!v);this.votes[id]=v?1:0;this.H.light();if(this.on().filter(p=>p.tm!==s.turn).every(p=>this.votes[p.id]!=null))this.due=this.now()+400}}
+ count(){const s=this.s;if(s.ph==='ask')return[Object.keys(this.ans).length,this.on().length];if(s.ph==='vote')return[Object.keys(this.votes).length,this.on().filter(p=>p.tm!==s.turn).length];return null}
+ close(){const s=this.s,{why,Q,amt}=this.x,i=s.turn,t=this.t,p=t.pos,T=this.T[p],r=Q.o.indexOf(Q.r),by={};let ok=0,n=0;
+  this.H.players().concat(this.cfg.local?this.on():[]).forEach(P=>{const a=this.ans[P.id];if(a==null)return;const g=a===r;n++;ok+=g;const b=by[P.tm]=by[P.tm]||[0,0];b[1]++;b[0]+=g;const c=s.score[P.id]=s.score[P.id]||[0,0];c[1]++;c[0]+=g});
+  const good=j=>!!by[j]&&by[j][0]*2>=by[j][1],me=good(i),nm=this.name(i);let h,c=null;
+  if(why==='buy'){if(me&&t.m>=T.pr){t.m-=T.pr;s.own[p]=[i,0];h=`Đội ${nm} mua được <b>${T.n}</b> với giá ${usd(T.pr)}.`+(this.full(p)?' Đã đủ cặp đất, tiền thuê tăng thêm một nửa.':'');c=1}else if(me){t.m+=60;h=`Trả lời đúng nhưng chưa đủ tiền mua, đội ${nm} nhận $60.`;c=1}else h=`Đội ${nm} chưa mua được ${T.n}.`}
+  else if(why==='up'){if(me){s.own[p][1]++;h=`<b>${T.n}</b> được xây thêm một tầng. Tiền thuê giờ là ${usd(this.rent(p))}.`;c=1}else h=`Đội ${nm} chưa xây thêm được tầng nào.`}
+  else if(why==='rent'){const o=s.own[p][0],[g,x]=this.pay(i,o,me?Math.round(amt/2):amt);h=`Đội ${nm} trả ${usd(g)} tiền thuê cho đội ${this.name(o)}.`+x;c=me?1:0}
+  else if(why==='exam'){if(me){t.m+=150;h=`Thi đỗ. Đội ${nm} nhận $150.`;c=1}else{const[g,x]=this.pay(i,null,100);h=`Thi trượt. Đội ${nm} nộp ${usd(g)} vào quỹ học bổng.`+x;c=0}}
+  else if(me){t.m+=120;h=`Đội ${nm} nhận $120.`;c=1}else h=`Đội ${nm} chưa nhận được thưởng.`;
+  const side=s.teams.map((_,j)=>j).filter(j=>j!==i&&good(j));side.forEach(j=>s.teams[j].m+=SIDE);
+  s.hist.push([Q.q,Q.r,Q.c,Q.v,ok,n]);this.set('show',this.cfg.local?7000:6500,'after',{why,Q,r,h,me,side,ok,n,mine:this.cfg.local?this.ans.local:null})}
+ speak(){const L=this.D.speak.map((q,i)=>['s'+i,q]).filter(([,q])=>this.cfg.ex==='both'||q[0]===this.cfg.ex),f=([id])=>(this.seen[id]||0)+Math.random()*.9,[id,q]=L.sort((a,b)=>f(a)-f(b))[0];this.seen[id]=(this.seen[id]||0)+1;this.votes={};this.set('speak',50000,'vote',{sp:q})}
+ vote(){this.set('vote',this.cfg.local?null:12000,'tally',{sp:this.x.sp})}
+ tally(){const v=Object.values(this.votes),y=v.filter(Boolean).length;this.judge(!v.length||y*2>=v.length)}
+ judge(ok){if(this.s.ph!=='vote'&&this.s.ph!=='speak')return;const nm=this.name(this.s.turn);if(ok)this.t.m+=150;ok?this.note('Bài nói đạt',`Đội ${nm} nhận $150.`,3):this.note('Bài nói chưa đạt',`Lần sau đội ${nm} thử dùng các cụm từ gợi ý nhé.`)}
+ auto(){this.flyTo(this.x.L[rnd(this.x.L.length)])}
+ flyTo(p){this.t.pos=p;this.set('move',1000,'land',{jump:1})}
+ open(){const e=this.x.e,s=this.s,i=s.turn,t=this.t,nm=this.name(i),C=CH[e],N=(p)=>this.note(C.n,p,C.c);
+  if(e===0){t.m+=80;return N(`Đội ${nm} nhận $80.`)}
+  if(e===1){const[g,x]=this.pay(i,null,50);return N(`Đội ${nm} nộp ${usd(g)} vào quỹ học bổng.`+x)}
+  if(e===2)return this.step(3);
+  if(e===3){t.m+=150;return N(`Đội ${nm} nhận $150.`)}
+  if(e===4){t.sh++;return N('Lần sau vào đất đội khác sẽ không phải trả tiền.')}
+  if(e===5){let g=0;s.teams.forEach((x,j)=>{if(j!==i){const a=Math.min(40,x.m);x.m-=a;g+=a}});t.m+=g;return N(`Các đội khác tặng đội ${nm} tổng cộng ${usd(g)}.`)}
+  if(e===6){this.again=1;return N(`Đội ${nm} được mở hòm thêm một lần nữa.`)}
+  if(e===7){const L=Object.keys(s.own).filter(p=>s.own[p][0]===i&&s.own[p][1]<3);if(!L.length){t.m+=150;return N(`Chưa có đất để xây, đội ${nm} nhận $150 thay thế.`)}const p=L[rnd(L.length)];s.own[p][1]++;return N(`${this.T[p].n} được xây thêm một tầng.`)}
+  const R=s.teams.map((_,j)=>j).filter(j=>j!==i&&Object.values(s.own).some(o=>o[0]===j)).sort((a,b)=>this.worth(b)-this.worth(a))[0];
+  if(R==null){t.m+=300;return N(`Chưa đội nào có đất, đội ${nm} nhận $300 thay thế.`)}
+  const L=Object.keys(s.own).filter(p=>s.own[p][0]===R),p=L[rnd(L.length)];s.own[p][0]=i;N(`Đội ${nm} lấy ${this.T[p].n} của đội ${this.name(R)}.`)}
+ after(){const s=this.s;if(this.again){this.again=0;return this.turn()}s.turn=(s.turn+1)%s.teams.length;if(!s.turn){s.round++;if(s.left<=0)return this.finish()}this.turn()}
+ finish(){this.paused=false;this.set('end',null,null)}
+ pub(){const s=this.s,x={...this.x};if(x.Q&&s.ph==='ask')x.Q={q:x.Q.q,o:x.Q.o};const e=s.ph==='end';
+  return{ph:s.ph,key:s.key,turn:s.turn,round:s.round,cap:s.cap,pot:s.pot,left:Math.max(0,s.left),own:s.own,x,cfg:this.cfg,pz:this.paused?1:0,rem:this.paused?this.rem:this.due==null?null:Math.max(0,this.due-this.now()),tot:this.tot,cnt:this.count(),
+   teams:s.teams.map((t,i)=>({n:this.name(i),m:t.m,pos:t.pos,sh:t.sh,w:this.worth(i),l:Object.values(s.own).filter(o=>o[0]===i).length})),pl:this.H.players().map(p=>({id:p.id,n:p.n,tm:p.tm,on:p.on?1:0,...(e?{s:s.score[p.id]||[0,0]}:{})})),...(e?{hist:s.hist}:{})}}
+}
+return{Game,tiles,LAND,CH,NAMES,RENT,usd,rnd,shuf}})();
+if(typeof module!=='undefined')module.exports=TP;
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=window.TY_PHU,{usd,rnd,CH}=TP,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ===== Hình vẽ ===== */
+const P={edu:'M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500M22 9v6',env:'M5 19C3 9 10 4 20 4c1 10-5 17-15 15zM4 21l9-10',hea:'M12 20C5 15 3 11.500 3 8.500a4.500 4.500 0 0 1 9-1.500 4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500zM6 12h3l1.500-3 2.500 5 1-2h4',tec:'M5 5h14v10H5zM2 19h20',cit:'M4 21V9h7M11 21V3h9v18M2 21h20M14 7h3M14 11h3M14 15h3M7 13h1M7 17h1',med:'M3 10v5h4l9 5V5l-9 5zM19.500 9c1.500 2 1.500 5 0 7',tra:'M4 8h16v12H4zM9 8V4h6v4M9 8v12M15 8v12',off:'M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z',mee:'M3 4h13v9H9l-4 4v-4H3zM19 9h2v8h-1v4l-4-4h-5',hir:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-9 16-9 16 0z',mar:'M3 3h9l9 9-9 9-9-9zM7.500 7.500v.1',fin:'M4 4v16h17M8 16v-5M12.500 16V7M17 16v-8',con:'M5 3h10l4 4v14H5zM8 9h7M8 13h7M8 17.500c2-3 3 1.500 6-.5',shi:'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',
+start:'M5 21V4M5 4h13l-3 4 3 4H5',chest:'M3 10c0-7 18-7 18 0v10H3zM3 12h18M10 10h4v5h-4z',stage:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11c0 8 12 8 12 0M12 17v4M8 21h8',exam:'M5 3h14v18H5zM8 8h5M8 12h4M8 16h3M14 15l2 2 3-5',pot:'M9 3h6l-1.500 4h-3zM10.500 7C5 10 4 14 4 16.500 4 20 7 21 12 21s8-1 8-4.500C20 14 19 10 13.500 7M12 11v7M14 12.500c-4-1.500-5 1.500-2 2s2 3.500-2 2',fly:'M21 3c-2-1-4 1-6 3L4 5 3 7l8 4-4 4-3-1-1 1 4 2 2 4 1-1-1-3 4-4 4 8 2-1-1-11c2-2 4-4 3-6z',
+coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v10M15 9c-5-2-6 2-3 3s2 5-3 3',step:'M4 12h15M13 6l6 6-6 6',cap:'M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500',shield:'M12 3l8 3v6c0 5-3 8-8 10-5-2-8-5-8-10V6zM8 12l3 3 5-6',gift:'M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C9 2 5 5 7 8M12 8c3-6 7-3 5 0',again:'M20 11a8 8 0 1 0-2 6M20 4v7h-7',up:'M12 20V5M5 12l7-7 7 7',crown:'M3 7l5 5 4-8 4 8 5-5-2 13H5z',house:'M2 12L12 3l10 9v9H2z'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+const SY=['M14 24l10-11 3 3-10 11-4 1z','M13 14h12v8c0 5-12 5-12 0zM25 16c5 0 5 5 0 5','M12 22v-3c0-9 16-9 16 0v3M12 20v6M28 20v6','M13 17c0-7 14-7 14 0v10H13zM16 21h8','M18 23a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM22 21l6 6','M20 28a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM20 15v5l4 2'];
+const tok=i=>`<svg class="k${i}" viewBox="0 0 40 52" aria-hidden="true"><ellipse cx="20" cy="47" rx="15" ry="4.500" fill="#0004"/><path d="M12 30h16l5 15c0 5-26 5-26 0z" fill="var(--k)"/><path d="M21 30h7l5 15c0 3-6 4-12 4z" fill="#0003"/><circle cx="20" cy="19.500" r="16.500" fill="#fff"/><circle cx="20" cy="19.500" r="14.500" fill="var(--k)"/><path d="${SY[i]}" fill="none" stroke="var(--kt)" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const GC=['#ffe0ac','#ffd0da','#c9ecec','#e4d2f1','#cfdffb','#dcecc2','#efd6c3'],SC={start:['#1c8a55','#fff'],chest:['#ffc928'],stage:['#c6174d','#fff'],exam:['#294c7b','#fff'],pot:['#ffe08a'],fly:['#5aa7e0','#0f2440']};
+
+/* ===== Bàn cờ ===== */
+const XY=i=>i<9?[i,0]:i<12?[8,i-8]:i<21?[20-i,4]:[0,24-i];
+class Board{
+ constructor(el,T,ctr){this.el=el;this.T=T;this.at={};this.tm={};el.innerHTML=T.map((t,i)=>{const[x,y]=XY(i),s=SC[t.t];return`<button class="tile${s?' sp':''}" data-i="${i}" style="grid-area:${y+1}/${x+1};--g:${s?s[0]:GC[t.g]};${s&&s[1]?'--gt:'+s[1]:''}" aria-label="${esc(t.n)}"><div class="p">${ic(t.k||t.t)}</div><span>${esc(t.n)}</span>${t.pr?`<small>${usd(t.pr)}</small>`:''}<div class="hs"></div></button>`}).join('')+'<div class="ctr"></div>';this.ti=[...el.querySelectorAll('.tile')];this.c=el.querySelector('.ctr')}
+ put(i,p){const e=this.at[i],[x,y]=XY(p),n=e.n;e.p=p;e.el.style.left=(x+.27+.23*(i%3))/9*100+'%';e.el.style.top=(y+(n>3?.33+.24*(i/3|0):.56))/5*100+'%'}
+ up(S,onStep){this.ti.forEach((e,i)=>{const o=S.own[i],t=this.T[i];e.className='tile'+(SC[t.t]?' sp':'')+(o?' own k'+o[0]:'')+(S.teams[S.turn].pos===i&&S.ph!=='end'?' now':'');if(!t.pr)return;
+   const both=o&&TP.LAND.filter(q=>this.T[q].g===t.g).every(q=>S.own[q]&&S.own[q][0]===o[0]);if(both)e.classList.add('full');
+   e.querySelector('small').textContent=o?'Thuê '+usd(Math.round(t.pr*TP.RENT[o[1]]*(both?1.5:1)/10)*10):usd(t.pr);e.querySelector('.hs').innerHTML=o?Array(o[1]).fill(`<svg viewBox="0 0 24 24"><path d="${P.house}" fill="#fff" stroke="#1b2433" stroke-width="2"/></svg>`).join(''):''});
+  this.el.classList.toggle('n6',S.teams.length>3);S.teams.forEach((t,i)=>{if(!this.at[i]){const el=document.createElement('div');el.className='tok';el.innerHTML=tok(i);this.el.append(el);this.at[i]={el,n:S.teams.length};this.put(i,t.pos);return}
+   clearInterval(this.tm[i]);const e=this.at[i],d=(t.pos-e.p+24)%24;if(!d)return;if(d>6||S.x.jump||calm||S.ph!=='move')return this.put(i,t.pos);
+   this.tm[i]=setInterval(()=>{this.put(i,(e.p+1)%24);e.el.classList.remove('hop');void e.el.offsetWidth;e.el.classList.add('hop');onStep&&onStep();if(e.p===t.pos)clearInterval(this.tm[i])},240)})}
+}
+
+/* ===== Âm thanh, chỉ phát ở máy chiếu ===== */
+let AC,snd=true,tt=0;try{snd=localStorage.getItem('ts_typhu_snd')!=='0'}catch(e){}
+const wake=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}};
+const tone=(f,d,w=0,v=.12,ty='triangle')=>{if(!snd||!AC||me.phone)return;const t=AC.currentTime+w,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)};
+const tick=()=>{if(!AC||AC.currentTime-tt<.03)return;tt=AC.currentTime;tone(1500,.035,0,.08,'square');tone(320,.05,0,.16)};
+const good=()=>[523,659,784,1046].forEach((f,i)=>tone(f,.3,i*.09)),bad=()=>[330,262].forEach((f,i)=>tone(f,.3,i*.16));
+
+/* ===== Trạng thái giao diện ===== */
+let G=null,S=null,B=null,got=0,mineAns=null,mineKey=0,shown='',log=[],me={id:null,tm:null};
+const show=i=>['home','lobby','play','end'].forEach(x=>$(x).hidden=x!==i);
+let tmr;const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>e.hidden=true,3200)};
+const act=(a,v)=>{if(G)G.act(me.id,a,v);else if(NET)tx({t:'a',k:S.key,a,v})};
+const wide=()=>!me.phone&&innerWidth>=900&&innerHeight>=540;
+const layout=()=>{const w=wide();$('play').className=w?'big':'small';if(B){const p=$('panel')||Object.assign(document.createElement('div'),{id:'panel'});(w?B.c:$('slot')).append(p);if(!w&&S){B.c.innerHTML=`<div id="mid"></div>`;mid()}}};
+const mmss=n=>{n=Math.max(0,Math.ceil(n/1000));return(n/60|0)+':'+String(n%60).padStart(2,'0')};
+const leftMs=()=>S.left-(S.pz?0:Date.now()-got);
+const mid=()=>{if($('mid'))$('mid').textContent=B.T[S.teams[S.turn].pos].n};
+
+const WHY={buy:(T,x)=>`Trả lời đúng để mua ${T.n}, giá ${usd(T.pr)}`,up:T=>`Đất của đội mình. Trả lời đúng để xây thêm tầng cho ${T.n}`,rent:(T,x,o)=>`Đất của đội ${o}. Tiền thuê ${usd(x.amt)}, trả lời đúng thì giảm một nửa`,exam:()=>'Phòng thi. Đúng nhận $150, sai nộp $100',bonus:()=>'Trả lời đúng để nhận $120'};
+const strip=(cards,W)=>`<div class="win"><div class="strip">${cards.map((c,i)=>`<div class="sc r${c.c}"${i===W?' id="won"':''}>${c.k?`<em>${c.k}</em>`:ic(c.i)}<b>${esc(c.n)}</b></div>`).join('')}</div></div>`;
+const STEPC=[0,0,1,2,3,4];
+function panel(){const x=S.x,t=S.teams[S.turn],T=B.T[t.pos],mine=me.local||S.cap===me.id,own=me.local||me.tm===S.turn,cap=(S.pl.find(p=>p.id===S.cap)||{}).n,solo=cap&&cap===t.n;
+ const who=`<div class="who k${S.turn}">${tok(S.turn)}${esc(t.n)}</div>`,bar=S.rem!=null?'<div class="tb"><i id="tb"></i></div>':'';
+ const ans=mineKey===S.key?mineAns:null;let h='';
+ if(S.pz)return`<h2>Tạm dừng</h2><p>Ván chơi sẽ tiếp tục khi chủ phòng bấm Chơi tiếp.</p>`;
+ switch(S.ph){
+ case'wait':h='<h2>Đang chờ người chơi</h2><p>Chưa có bạn nào kết nối.</p>';break;
+ case'spin':h=who+(mine?`<h2>Tới lượt ${me.local?'đội '+esc(t.n):'bạn'}</h2><button class="go open" data-a="open">Mở hòm</button>`:`<h2>${solo?esc(cap):esc(cap||t.n)} đang mở hòm</h2><p>Chuẩn bị câu hỏi tiếp theo nhé.</p>`)+bar;break;
+ case'roll':case'chest':{const R=S.ph==='roll',c=[];for(let i=0;i<40;i++){if(R){const k=i===33?x.k:1+rnd(6);c.push({k,n:k+' bước',c:STEPC[k-1]})}else c.push(CH[i===33?x.e:rnd(CH.length)])}h=who+strip(c,33)+`<p class="why">${R?'Đang mở hòm số bước':'Hòm bí mật'}</p>`;break}
+ case'move':h=who+`<h2>${x.jump?'Bay tới ':'Đi tới '}${esc(T.n)}</h2>`+(x.ps?'<p class="nt">Đi qua ô Xuất phát, nhận <b>$150</b></p>':'');break;
+ case'ask':case'show':{const Q=x.Q,sh=S.ph==='show',a=sh&&me.local?x.mine:ans,play=me.local||me.tm!=null;
+  h=who+(sh?'':`<p class="why">${esc(own||me.tm==null?WHY[x.why](T,x,S.own[t.pos]?S.teams[S.own[t.pos][0]].n:''):'Trả lời đúng để đội bạn nhận $20')}</p>`)+
+   `<p class="q">${esc(Q.q).replace('___',`<u>${sh?esc(Q.r):'&nbsp;'}</u>`)}</p><div class="opts">${Q.o.map((o,i)=>`<button data-a="ans" data-v="${i}" ${sh||a!=null||!play?'disabled':''} class="${sh?(i===x.r?'yes':i===a?'bad':'dim'):a===i?'sel':a!=null?'dim':''}">${esc(o)}</button>`).join('')}</div>`+
+   (sh?`<p class="nt">${x.h}</p><p class="why">${Q.c?`${esc(Q.c)}: ${esc(Q.v)}`:'Chủ điểm: '+esc(Q.v)}${me.local?'':`. ${x.ok} trên ${x.n} bạn đúng`}${!me.local&&me.tm!=null&&me.tm!==S.turn&&x.side.includes(me.tm)?'. Đội bạn nhận $20':''}</p>`:`${me.local?'':'<p class="why" id="cnt"></p>'}`)+bar;break}
+ case'speak':case'vote':{const V=S.ph==='vote',judge=me.local||me.host||(V&&me.tm!=null&&me.tm!==S.turn),q=x.sp;
+  h=who+`<div class="say"><b>${esc(q[1])}</b><span>${esc(q[2])}</span><div class="chs">${q[3].split(', ').map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`+
+   (V?(judge&&ans==null?`<p class="why">Bài nói có đạt không?</p><div class="line"><button data-a="vote" data-v="1">Đạt</button><button data-a="vote" data-v="0">Chưa đạt</button></div>`:`<p class="why">${own?'Các đội khác đang chấm':'Đang chờ kết quả chấm'}</p>`):`<p class="why">${esc(cap&&!me.local?cap:'Một bạn trong đội')} nói khoảng 30 giây, dùng ít nhất một cụm từ gợi ý</p>${mine||me.host?'<button data-a="said">Nói xong</button>':''}`)+(V&&!me.local?'<p class="why" id="cnt"></p>':'')+bar;break}
+ case'fly':h=who+'<h2>Chọn nơi muốn bay tới</h2>'+(mine?`<div class="fly">${x.L.map(p=>`<button data-a="fly" data-v="${p}">${esc(B.T[p].n)} ${usd(B.T[p].pr)}</button>`).join('')}</div>`:`<p>${esc(cap||t.n)} đang chọn.</p>`)+bar;break;
+ case'note':h=who+`<h2>${esc(x.h)}</h2><p class="nt">${esc(x.p)}</p>`+bar}
+ return h}
+let raf;const spinTo=()=>{const w=$('won');if(!w)return;const box=w.closest('.win'),st=w.parentNode,W=box.clientWidth;st.style.setProperty('--w',Math.min(wide()?box.closest('#panel').clientHeight*.42:150,W*.32)+'px');
+ const step=w.offsetWidth+8,end=33+(Math.random()-.5)*.7,a=4,T=Math.max(1,(S.rem||0)-700),t0=performance.now();let n=4;cancelAnimationFrame(raf);
+ const f=now=>{const t=calm?1:Math.min(1,(now-t0)/T),p=a+(end-a)*(1-(1-t)**4);st.style.transform=`translateX(${W/2-(p+.5)*step}px)`;const k=Math.round(p);if(k!==n){n=k;tick()}if(t<1)raf=requestAnimationFrame(f);else w.classList.add('won')};f(t0)};
+const fit=()=>{const p=$('pin');if(!wide())return;let s=1;const H=()=>[...p.children].reduce((a,c)=>a+c.offsetHeight,0)+(p.children.length-1)*parseFloat(getComputedStyle(p).rowGap)+parseFloat(getComputedStyle(p).paddingTop)*2;while(H()>p.clientHeight&&s>.55)p.style.setProperty('--s',s-=.04)};
+function render(){if(!S)return;if(S.ph==='end')return ending();
+ if(!B||B.ex!==S.cfg.ex||B.n!==S.teams.length||$('play').hidden){show('play');B=new Board($('bd'),TP.tiles(S.cfg.ex,D));B.ex=S.cfg.ex;B.n=S.teams.length;shown='';top_();layout()}
+ B.up(S,tick);const k=[S.key,S.pz,mineKey===S.key?mineAns:'',me.tm,S.cap].join();
+ if(k!==shown){const nw=!shown.startsWith(S.key+',');shown=k;$('panel').innerHTML=`<div id="pin">${panel()}</div>`;fit();spinTo();
+  if(nw&&!S.pz){if(S.ph==='show'){(me.phone&&me.tm!==S.turn?mineAns===S.x.r&&mineKey===S.key-1:S.x.me)?good():bad();if(me.phone&&mineKey===S.key-1){const ok=mineAns===S.x.r;if(!ok)log.push(S.x.Q);const b=$('panel').querySelectorAll('.opts button')[mineAns];if(!ok&&b)b.className='bad';toast(ok?'Bạn trả lời đúng':'Bạn chưa đúng câu này')}}
+   if(S.ph==='note'&&S.x.c>=1)good();if(S.ph==='spin'&&S.cap===me.id&&me.phone&&navigator.vibrate)try{navigator.vibrate(200)}catch(e){}}}
+ $('tms').className=S.teams.length>4?'n5':'';$('tms').innerHTML=S.teams.map((t,i)=>`<div class="tm k${i}${i===S.turn?' on':''}">${tok(i)}<b>${esc(t.n)}${i===me.tm?' (đội bạn)':''}</b><strong>${usd(t.m)}</strong><small>Tài sản ${usd(t.w)}<span class="ld">, ${t.l} ô đất${t.sh?', '+t.sh+' thẻ miễn thuê':''}</span></small></div>`).join('');clock()}
+function clock(){if(!S||$('play').hidden)return;const l=leftMs();if($('clk'))$('clk').textContent=l>0?mmss(l):'Vòng cuối';if($('potv'))$('potv').textContent='Quỹ '+usd(S.pot);mid();
+ if($('cnt')&&S.cnt)$('cnt').textContent=`${S.cnt[0]} trên ${S.cnt[1]} bạn đã ${S.ph==='vote'?'chấm':'trả lời'}`;
+ if($('tb')&&S.rem!=null)$('tb').style.width=Math.max(0,Math.min(1,(S.rem-(Date.now()-got))/S.tot))*100+'%'}
+setInterval(clock,200);
+const take=s=>{S=s;got=Date.now();render()};
+const top_=()=>{const h=!!G;$('top').innerHTML=`<span class="lx">Tỉ Phú Mở Hòm</span><span class="lx" id="clk"></span><span class="lx" id="potv"></span><span class="sp"></span>`+(h?`${NET?`<button data-h="qr">Mã ${NET.code}</button>`:''}<button data-h="pz">${S.pz?'Chơi tiếp':'Tạm dừng'}</button><button data-h="sk">Bỏ qua</button><button data-h="sn">Âm thanh: ${snd?'bật':'tắt'}</button><button data-h="fs">Toàn màn hình</button><button data-h="fin">Kết thúc</button>`:'')};
+
+function ending(){if(!$('end').hidden)return;const R=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.w-a.w),mx=Math.max(1,R[0].w),pl=S.pl.filter(p=>p.s&&p.s[1]).sort((a,b)=>b.s[0]-a.s[0]||a.s[1]-b.s[1]);good();if(G)try{localStorage.removeItem(SAVE)}catch(e){}
+ const seen=new Map;(S.hist||[]).forEach(h=>{if(h[2]&&!seen.has(h[2]))seen.set(h[2],h)});const gr=(S.hist||[]).filter(h=>!h[2]);
+ $('end').innerHTML=`<h1 style="font-size:clamp(34px,6vw,60px)">${R[1]&&R[1].w===R[0].w?'Hai đội hoà nhau':'Đội '+esc(R[0].n)+' chiến thắng'}</h1>
+ <section><ol class="rk">${R.map(t=>`<li class="k${t.i}">${tok(t.i)}<div style="width:${Math.max(30,t.w/mx*100)}%"><span>${esc(t.n)}</span><span>${usd(t.w)}</span></div></li>`).join('')}</ol></section>
+ ${pl.length?`<section><h2>Trả lời đúng nhiều nhất</h2><table><tr><th>Bạn</th><th>Số câu đúng</th></tr>${pl.slice(0,me.phone?3:8).map(p=>`<tr><td>${esc(p.n)}</td><td>${p.s[0]} trên ${p.s[1]}</td></tr>`).join('')}</table></section>`:''}
+ ${log.length?`<section><h2>Câu bạn cần xem lại</h2><table><tr><th>Câu</th><th>Ghi nhớ</th></tr>${log.map(q=>`<tr><td>${esc(q.q).replace('___','<b>'+esc(q.r)+'</b>')}</td><td>${esc(q.v)}</td></tr>`).join('')}</table></section>`:''}
+ ${seen.size?`<section><h2>Cụm từ đã gặp</h2><table><tr><th>Cụm từ</th><th>Nghĩa</th><th>Đúng</th></tr>${[...seen.values()].map(h=>`<tr><td><b>${esc(h[2])}</b></td><td>${esc(h[3])}</td><td>${h[4]}/${h[5]}</td></tr>`).join('')}</table></section>`:''}
+ ${gr.length?`<section><h2>Ngữ pháp đã gặp</h2><table><tr><th>Câu</th><th>Chủ điểm</th><th>Đúng</th></tr>${gr.map(h=>`<tr><td>${esc(h[0]).replace('___','<b>'+esc(h[1])+'</b>')}</td><td>${esc(h[3])}</td><td>${h[4]}/${h[5]}</td></tr>`).join('')}</table></section>`:''}
+ <div class="line" style="justify-content:flex-start">${NET&&G?'<button class="go" data-h="re">Ván mới cùng phòng</button>':''}<button data-h="home">Về trang đầu</button></div>`;show('end');scrollTo(0,0)}
+
+/* ===== Chủ phòng ===== */
+const SAVE='ts_typhu_game',CFG='ts_typhu_cfg';let PL=[],NET=null,last=Date.now();
+const cfg=l=>({teams:+$('cT').value,min:+$('cM').value,ex:$('cE').value,ask:+$('cQ').value,gram:$('cG').checked,speak:$('cS').checked,local:!!l});
+const hooks={players:()=>PL,push(){if(!G)return;const s=G.pub();all({t:'s',s});take(s)},light(){const c=G.count();all({t:'n',c});if(S){S.cnt=c;clock()}},save(){try{localStorage.setItem(SAVE,JSON.stringify({cfg:G.cfg,st:G.s,code:NET&&NET.code,pl:PL.map(p=>({id:p.id,n:p.n,tm:p.tm,tok:p.tok})),at:Date.now()}))}catch(e){}}};
+setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(G)G.tick(Math.min(d,1000))},100);
+const begin=(c,st)=>{log=[];B=null;G=new TP.Game(c,D,hooks,st);$('end').hidden=true;G.begin()};
+const localGame=st=>{me={id:'local',tm:null,local:1};PL=[];begin(st?st.cfg:cfg(1),st&&st.st)};
+
+/* ===== Kết nối: PeerJS, chủ phòng là máy trung tâm ===== */
+const PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',QRJS='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',PFX='thestandard-ty-phu-',WEB='https://lehoanglh2305.github.io/thestandard/games/ty-phu.html',MAXP=40,DEAD=8000;
+const ICE={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]}};
+const load=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"][data-ok]`))return ok();const s=document.createElement('script');s.src=src;s.onload=()=>{s.dataset.ok=1;ok()};s.onerror=no;document.head.append(s)});
+const framed=(()=>{try{return top!==self}catch(e){return true}})();
+const stat=t=>{$('stat').textContent=t||'';$('stat2').textContent=t||''};
+const noNet=()=>{$('stat').innerHTML=`Trang này không cho các máy kết nối với nhau. Để chơi online, hãy mở <a href="${WEB}" target="_blank" rel="noopener">${WEB}</a>`;$('stat').scrollIntoView({block:'center'})};
+const send=(c,m)=>{try{if(c&&c.open)c.send(m)}catch(e){}},all=m=>PL.forEach(p=>send(p.c,m)),tx=m=>NET&&send(NET.conn,m);
+const code5=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rnd(32)]).join('');
+let WL=null;const awake=()=>{if(NET&&document.visibilityState==='visible'&&navigator.wakeLock&&!WL)navigator.wakeLock.request('screen').then(w=>{WL=w;w.addEventListener('release',()=>WL=null)}).catch(()=>{})};
+document.addEventListener('visibilitychange',()=>{awake();if(NET&&document.visibilityState==='visible'&&NET.peer.disconnected&&!NET.peer.destroyed)try{NET.peer.reconnect()}catch(e){}});
+async function hostRoom(sv,tries=0){if(framed&&!/^https?:\/\/(localhost|127\.)/.test(location.href)||!/^http/.test(location.protocol))return noNet();
+ stat('Đang tạo phòng...');try{await load(PEERJS)}catch(e){return stat('Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.')}
+ const code=sv?sv.code:code5(),peer=new Peer(PFX+code,ICE);NET={host:1,code,peer};me={id:'host',tm:null,host:1};if(!tries)PL=sv?sv.pl.filter(p=>p.id!=='host').map(p=>({...p,on:0})):[];
+ if(sv){const h=sv.pl.find(p=>p.id==='host');if(h&&!tries){PL.unshift({...h,on:1});me.tm=h.tm}}
+ let up=0;peer.on('open',()=>{if(up)return;up=1;stat('');awake();if(sv){begin(sv.cfg,sv.st);G.pause(1);top_()}else{G=null;lobby()}});
+ peer.on('disconnected',()=>setTimeout(()=>{if(NET&&NET.peer===peer&&peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}},1500));
+ peer.on('error',e=>{if(e.type==='unavailable-id'&&!up){peer.destroy();if(sv&&tries<20){stat('Đang mở lại phòng '+code+', chờ một chút...');return setTimeout(()=>hostRoom(sv,tries+1),4000)}if(sv)return stat('Chưa mở lại được phòng '+code+'. Đợi khoảng một phút rồi thử lại.');return hostRoom()}if(!up)stat('Không kết nối được với máy chủ ghép phòng. Kiểm tra mạng rồi thử lại.')});
+ peer.on('connection',c=>{c.on('data',m=>hostMsg(c,m));c.on('close',()=>{const p=PL.find(p=>p.c===c);if(p)gone(p)})})}
+const gone=p=>{p.c=null;p.on=0;if(!G){PL=PL.filter(x=>x!==p);lobby()}else if(G.s.ph!=='end')hooks.push()};
+const small_=()=>{const n=Array(NET.teams||+$('cT').value).fill(0);PL.forEach(p=>n[p.tm]++);return n.indexOf(Math.min(...n))};
+function hostMsg(c,m){if(!m||!NET)return;let p=PL.find(p=>p.c===c);if(p)p.seen=Date.now();
+ if(m.t==='hi'){const tk=String(m.tok||'').slice(0,20);p=tk&&PL.find(x=>x.tok===tk);
+  if(p){const o=p.c;p.c=c;if(o&&o!==c)try{o.close()}catch(e){}}else{if(PL.length>=MAXP){send(c,{t:'no',m:'Phòng đã đủ người.'});return}p={id:'p'+Math.random().toString(36).slice(2,8),tok:tk,tm:small_(),c};PL.push(p)}
+  p.n=String(m.n||'').trim().slice(0,16)||'Người chơi';p.on=1;p.seen=Date.now();send(c,{t:'you',id:p.id,tm:p.tm});G?hooks.push():lobby();return}
+ if(!p)return;if(m.t==='tm'&&!G&&m.v>=0&&m.v<NET.teams){p.tm=m.v|0;send(c,{t:'you',id:p.id,tm:p.tm});lobby()}
+ if(m.t==='a'&&G&&m.k===G.s.key)G.act(p.id,m.a,m.v)}
+setInterval(()=>{if(!NET)return;const n=Date.now();if(NET.host){PL.forEach(p=>{if(!p.c)return;if(n-p.seen>DEAD){const c=p.c;gone(p);try{c.close()}catch(e){}}else send(p.c,{t:'p'})})}
+ else{if(NET.conn&&NET.conn.open&&n-NET.seen<DEAD)tx({t:'p'});else if(NET.in&&n-NET.try>4000)dial()}},2000);
+
+/* ===== Phòng chờ ===== */
+const lob=()=>({t:'l',n:NET.teams,pl:PL.map(p=>({id:p.id,n:p.n,tm:p.tm}))});
+function lobby(){if(!NET.teams)NET.teams=+$('cT').value;const l=lob();all(l);drawLobby(l)}
+function drawLobby(l){show('lobby');const h=NET.host;$('rc').textContent=NET.code;$('rp').textContent=h?`${l.pl.length} bạn đã vào. Quét mã QR hoặc mở trang game rồi nhập mã phòng.`:'Chọn đội của bạn rồi chờ chủ phòng bắt đầu.';
+ $('lt').innerHTML=Array.from({length:l.n},(_,i)=>`<div class="lteam k${i}"><h3>${tok(i)}${TP.NAMES[i]}</h3><ul>${l.pl.filter(p=>p.tm===i).map(p=>`<li class="${p.id===me.id?'me':''}">${h?`<button data-p="${esc(p.id)}" title="Bấm để chuyển đội">${esc(p.n)}</button>`:`<button disabled>${esc(p.n)}</button>`}</li>`).join('')}</ul>${h||me.tm===i?'':`<button data-t="${i}">Vào đội này</button>`}</div>`).join('');
+ $('lctl').innerHTML=h?`<button class="go" data-h="st" ${new Set(l.pl.map(p=>p.tm)).size<2?'disabled style="opacity:.5"':''}>Bắt đầu ván</button><button data-h="ip">${me.tm==null?'Tôi cũng chơi':'Tôi chỉ chiếu màn hình'}</button><button data-h="lv">Đóng phòng</button><p style="flex-basis:100%">Cần ít nhất hai đội có người. Bấm vào tên một bạn để chuyển đội. Giữ máy này luôn mở trong suốt ván chơi.</p>`:'<button data-h="lv">Rời phòng</button>';
+ if(h&&$('qr').hidden)load(QRJS).then(()=>{const q=qrcode(0,'M');q.addData(location.origin+location.pathname+'?phong='+NET.code);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:6,margin:1,scalable:true});$('qr').hidden=false}).catch(()=>{})}
+
+/* ===== Người chơi ===== */
+const myTok=()=>{try{let t=sessionStorage.getItem('ts_typhu_tok');if(!t){t=Math.random().toString(36).slice(2,14);sessionStorage.setItem('ts_typhu_tok',t)}return t}catch(e){return window.__tk||(window.__tk=Math.random().toString(36).slice(2,14))}};
+async function joinRoom(){const code=$('code').value.trim().toUpperCase(),n=$('nm').value.trim();if(!n){$('nm').focus();return stat('Bạn hãy nhập tên trước.')}if(code.length!==5){$('code').focus();return stat('Mã phòng gồm 5 ký tự.')}
+ if(framed&&!/^https?:\/\/(localhost|127\.)/.test(location.href))return noNet();try{localStorage.setItem('ts_typhu_name',n)}catch(e){}
+ stat('Đang vào phòng '+code+'...');$('join').disabled=true;try{await load(PEERJS)}catch(e){$('join').disabled=false;return stat('Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.')}
+ const peer=new Peer(ICE);NET={code,peer,n,try:0,seen:0};me={id:null,tm:null,phone:1};G=null;log=[];
+ peer.on('open',()=>{if(!NET.conn)dial()});peer.on('disconnected',()=>setTimeout(()=>{if(NET&&NET.peer===peer&&!peer.destroyed&&peer.disconnected)try{peer.reconnect()}catch(e){}},1500));
+ peer.on('error',e=>{if(!NET||NET.peer!==peer||NET.in)return;stat(e.type==='peer-unavailable'?'Không tìm thấy phòng '+code+'. Kiểm tra lại mã.':'Chưa kết nối được. Hãy thử dùng chung Wi-Fi với chủ phòng, tắt VPN rồi thử lại.');leave(1)});
+ setTimeout(()=>{if(NET&&NET.peer===peer&&!NET.in){stat('Chưa vào được phòng. Hãy thử dùng chung Wi-Fi với chủ phòng rồi thử lại.');leave(1)}},20000)}
+function dial(){NET.try=Date.now();if(NET.in){$('info').hidden=false;$('info').textContent='Mất kết nối với chủ phòng. Đang vào lại...'}if(NET.peer.disconnected){try{NET.peer.reconnect()}catch(e){}}
+ const o=NET.conn,c=NET.conn=NET.peer.connect(PFX+NET.code,{reliable:true});if(o)try{o.close()}catch(e){}if(!c)return;
+ c.on('open',()=>{NET.seen=Date.now();c.send({t:'hi',n:NET.n,tok:myTok()})});c.on('data',m=>{if(NET&&NET.conn===c){NET.seen=Date.now();$('info').hidden=true;cliMsg(m)}})}
+function cliMsg(m){if(m.t==='you'){NET.in=1;me.id=m.id;me.tm=m.tm;stat('');awake();if(S)render()}
+ else if(m.t==='l'){S=null;B=null;drawLobby(m)}
+ else if(m.t==='s'){if(S&&S.ph==='end'&&m.s.ph!=='end'){log=[];B=null}take(m.s)}
+ else if(m.t==='n'){if(S){S.cnt=m.c;clock()}}
+ else if(m.t==='no'){stat(m.m);leave(1)}
+ else if(m.t==='bye'){leave();stat('Chủ phòng đã đóng phòng.')}}
+function leave(keep){if(NET){if(NET.host)all({t:'bye'});const p=NET.peer;setTimeout(()=>{try{p.destroy()}catch(e){}},300)}NET=null;G=null;S=null;B=null;PL=[];me={id:null,tm:null};$('qr').hidden=true;$('join').disabled=false;if(!keep)stat('');home()}
+function home(){show('home');let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE))}catch(e){}const ok=sv&&Date.now()-sv.at<6*36e5;$('resume').hidden=!ok;$('resume').onclick=()=>{wake();sv.code?hostRoom(sv):localGame(sv)}}
+
+/* ===== Nút bấm ===== */
+const ask=(h,p,y,f)=>{const d=$('dlg');d.innerHTML=`<h2>${h}</h2><p style="margin:10px 0 18px">${p}</p><div class="line"><button class="go" id="dy">${y}</button><button id="dn">Quay lại</button></div>`;d.showModal();$('dy').onclick=()=>{d.close();f()};$('dn').onclick=()=>d.close()};
+const H={st(){PL.forEach(p=>p.on=1);const c=cfg();c.teams=NET.teams;begin(c)},
+ ip(){if(me.tm==null){const n=$('nm').value.trim()||'Chủ phòng';me.tm=small_();PL.unshift({id:'host',n,tm:me.tm,on:1})}else{PL=PL.filter(p=>p.id!=='host');me.tm=null}lobby()},
+ lv(){leave()},home(){leave()},re(){G=null;S=null;B=null;PL=PL.filter(p=>p.on);lobby()},
+ qr(){const d=$('dlg');d.innerHTML=`<h2 style="font-size:52px;letter-spacing:.06em">${NET.code}</h2>${$('qr').innerHTML}<p style="margin:0 0 14px">Vào muộn vẫn chơi được, bạn sẽ được xếp vào đội ít người nhất.</p><button id="dn">Đóng</button>`;d.showModal();$('dn').onclick=()=>d.close()},
+ pz(){G.pause(!G.paused);top_();clock()},sk(){if(!G.paused&&G.next)G.go()},sn(){snd=!snd;wake();try{localStorage.setItem('ts_typhu_snd',snd?'1':'0')}catch(e){}top_();clock()},
+ fs(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Trình duyệt không cho mở toàn màn hình ở đây.'))},
+ fin(){ask('Kết thúc ván chơi?','Đội có tổng tài sản cao nhất lúc này sẽ thắng.','Kết thúc',()=>G.finish())}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(G)wake();const d=b.dataset;
+ if(d.h)return H[d.h]();if(d.t)return tx({t:'tm',v:+d.t});
+ if(d.p){const p=PL.find(p=>p.id===d.p);if(p){p.tm=(p.tm+1)%NET.teams;if(p.id==='host')me.tm=p.tm;send(p.c,{t:'you',id:p.id,tm:p.tm});lobby()}return}
+ if(d.a){if(me.host&&d.a==='vote')return G.judge(d.v==='1');if(me.host&&d.a==='said')return G.go();const v=d.v==null?null:+d.v;if(d.a==='ans'||d.a==='vote'){mineAns=v;mineKey=S.key}act(d.a,v);if(S)render();return}
+ if(b.classList.contains('tile')&&S){const i=+d.i,t=B.T[i],o=S.own[i];toast(t.pr?`${t.n}: giá ${usd(t.pr)}. ${o?'Đất của đội '+S.teams[o[0]].n+', '+(o[1]?'đã xây '+o[1]+' tầng':'chưa xây tầng nào')+'.':'Chưa có chủ.'}`:({start:'Đi qua ô này nhận $150.',chest:'Mở hòm bí mật để nhận quà hoặc gặp rủi ro.',stage:'Thử thách nói, đạt thì nhận $150.',exam:'Câu khó. Đúng nhận $150, sai nộp $100.',pot:'Nhận toàn bộ tiền trong quỹ, cộng thêm $50.',fly:'Bay tới một ô đất tuỳ chọn.'})[t.t])}});
+$('host').onclick=()=>{wake();hostRoom()};$('local').onclick=()=>{wake();localGame()};$('join').onclick=joinRoom;['nm','code'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')joinRoom()});
+['cT','cM','cE','cQ','cG','cS'].forEach(i=>{const e=$(i);try{const c=JSON.parse(localStorage.getItem(CFG)||'{}');if(i in c)e.type==='checkbox'?e.checked=c[i]:e.value=c[i]}catch(x){}
+ e.onchange=()=>{try{const c=JSON.parse(localStorage.getItem(CFG)||'{}');c[i]=e.type==='checkbox'?e.checked:e.value;localStorage.setItem(CFG,JSON.stringify(c))}catch(x){}}});
+addEventListener('resize',()=>{if(B&&!$('play').hidden){shown='';layout();render()}});
+addEventListener('beforeunload',e=>{if(NET&&NET.host&&G&&G.s.ph!=='end')e.preventDefault()});
+/* Hình minh hoạ ở trang đầu là chính bàn cờ của game */
+const pb=document.querySelector('#pic>div');pb.className='board';new Board(pb,TP.tiles('both',D)).up({ph:'',turn:0,x:{},own:{1:[1,1],4:[0,2],5:[0,1],9:[2,0],13:[3,3],14:[3,1],19:[1,0],23:[2,2]},teams:[{pos:3},{pos:10},{pos:16},{pos:22}]});
+pb.querySelector('.ctr').innerHTML=`<svg viewBox="0 0 200 130" style="width:52%"><ellipse cx="100" cy="116" rx="84" ry="10" fill="#0004"/><path d="M22 58h156v54H22z" fill="#c6174d"/><path d="M100 58h78v54h-78z" fill="#0002"/><path d="M22 58C22 8 178 8 178 58z" fill="#e23a6d"/><path d="M100 20c44 0 78 12 78 38h-78z" fill="#0002"/><path d="M16 52h168v14H16zM40 26l14-6v92H40zM146 20l14 6v86h-14z" fill="#ffc928"/><path d="M84 48h32v34H84z" fill="#fff3c4"/><circle cx="100" cy="61" r="5" fill="#1e3a60"/><path d="M97 63h6l2 12H95z" fill="#1e3a60"/></svg>`;
+try{$('nm').value=localStorage.getItem('ts_typhu_name')||''}catch(e){}
+const pre=(new URLSearchParams(location.search).get('phong')||'').toUpperCase().slice(0,5);if(pre){$('code').value=pre;$('hostc').hidden=true;$('pic').hidden=true}
+home();
+}
+</script>
+</body>
+</html>
