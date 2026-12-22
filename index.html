@@ -366,11 +366,6 @@ footer p{font-size:16px}
   }
   .route-map .plane{offset-path:path("M150 210 C 330 40, 690 40, 850 150");offset-rotate:auto;animation:fly 6s var(--easeOut) infinite}
   @keyframes fly{0%{offset-distance:0%;opacity:0}8%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
-  @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:.26s var(--easeOut) both vtOut}
-  ::view-transition-new(root){animation:.42s var(--easeSpring) both vtIn}
-  @keyframes vtOut{to{opacity:0;transform:translateY(-12px)}}
-  @keyframes vtIn{from{opacity:0;transform:translateY(24px)}}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -699,7 +694,7 @@ html.anim-paused .cover *{animation-play-state:paused!important}
 /* ===== Scroll effects and accent ===== */
 .hero .stamp::before{content:"";width:8px;height:8px;border-radius:50%;background:#f2c230;flex:none;animation:stampPulse 2.2s ease-in-out infinite}
 @keyframes stampPulse{0%,100%{box-shadow:0 0 0 0 rgb(242 194 48 / .6)}50%{box-shadow:0 0 0 7px rgb(242 194 48 / 0)}}
-html.anim-paused .hero .stamp::before{animation-play-state:paused}
+html.anim-paused .hero .stamp::before,html.anim-paused .route-map .plane{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.hero .stamp::before{animation:none}}
 @keyframes heroPar{to{transform:translate3d(0,60px,0)}}
 @supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
@@ -773,6 +768,45 @@ html.anim-paused .hero .stamp::before{animation-play-state:paused}
   .stat .n{font-size:34px}
   .stat small{font-size:13px}
 }
+/* ===== The print look in motion ===== */
+.section-head h2{line-height:1.12}
+/* course cards: on hover the card's own colour spreads from its corner as halftone dots */
+.card{isolation:isolate}
+.card.tilt>.glare{z-index:-1} /* the light falls on the paper, never on the words */
+.card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--cBg,var(--cobalt)) 0 2px,transparent 2.5px) 0 0/9px 9px;-webkit-mask:radial-gradient(circle at 0 0,#000,transparent 70%) 0 0/0 0 no-repeat;mask:radial-gradient(circle at 0 0,#000,transparent 70%) 0 0/0 0 no-repeat;opacity:.34;transition:-webkit-mask-size .6s var(--easeOut),mask-size .6s var(--easeOut)}
+.card .tab{transform-origin:0 0;transition:transform .45s var(--easeSpring)}
+.card:focus-visible::before{-webkit-mask-size:200px 200px;mask-size:200px 200px}
+@media (hover:hover){
+  .card:hover::before{-webkit-mask-size:200px 200px;mask-size:200px 200px}
+  .card:hover .tab{transform:scale(1.16)}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* nothing on the page starts until the intro clip has gone */
+  html.intro-on .stagger>*,html.intro-on .badges li,html.intro-on .fx-w>span{animation-play-state:paused}
+  @supports ((animation-timeline: view()) and (animation-range: entry)){
+    /* neighbours arrive one after another, not as one block */
+    @media (min-width:640px){
+      .course-grid .card:nth-child(2n){animation-range:entry 50px entry 270px}
+    }
+    @media (min-width:1100px){
+      .course-grid .card:nth-child(2){animation-range:entry 50px entry 270px}
+      .course-grid .card:nth-child(3){animation-range:entry 100px entry 320px}
+      .course-grid .card:nth-child(4){animation-range:entry 150px entry 370px}
+    }
+    @media (min-width:860px){.learn-grid .learn-card:nth-child(2){animation-range:entry 60px entry 320px}}
+    /* the portrait prints as it scrolls in, and its dot shadow slides out from behind it */
+    html:not(.anim-paused) .photo-frame.reveal{animation:none}
+    html:not(.anim-paused) .photo-frame img{animation:photoDots linear both;animation-timeline:view();animation-range:entry 8% entry 88%}
+    html:not(.anim-paused) .photo-frame::before{animation:photoShadow linear both;animation-timeline:view();animation-range:entry 55% cover 48%}
+  }
+}
+@property --dot{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes photoDots{
+  from{--dot:0px;transform:rotate(-5deg);-webkit-mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .7px)) 0 0/10px 10px;mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .7px)) 0 0/10px 10px}
+  to{--dot:7.4px;transform:rotate(-1.5deg);-webkit-mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .7px)) 0 0/10px 10px;mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .7px)) 0 0/10px 10px}
+}
+@keyframes photoShadow{from{transform:translate(-18px,-18px)}}
+
 /* intro clip: plays on every visit or reload of the home page, muted, skippable */
 html.intro-on,html.intro-on body{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .55s ease,visibility .55s}
@@ -969,9 +1003,10 @@ html.intro-on,html.intro-on body{overflow:hidden}
  ]
 }
 </script>
-<link rel="stylesheet" href="assets/footer.css?v=20261110a">
+<link rel="stylesheet" href="assets/footer.css?v=20261222a">
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
-<link rel="stylesheet" href="assets/fx.css?v=20261214b">
+<link rel="stylesheet" href="assets/fx.css?v=20261222a">
+<link rel="stylesheet" href="assets/motion.css?v=20261222a">
 </head>
 <body>
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="The Standard">
@@ -1003,7 +1038,8 @@ html.intro-on,html.intro-on body{overflow:hidden}
   var started = false;
   v.addEventListener('playing', function () { started = true; });
   v.addEventListener('ended', done);
-  v.addEventListener('error', done, true);
+  /* a <source> whose media query does not match also fires "error": only give up when the last one fails */
+  v.addEventListener('error', function (e) { if (e.target === v || e.target === v.querySelector('source:last-of-type')) done(); }, true);
   setTimeout(function () { if (!started) done(); }, 3500);
   setTimeout(done, 11000);
   var p = v.play(); if (p && p.catch) p.catch(done);
@@ -1110,9 +1146,9 @@ html.intro-on,html.intro-on body{overflow:hidden}
 
 <section id="services">
   <div class="inner">
-    <div class="section-head reveal">
-      <span class="stamp" data-vi="01 · Khóa học" data-en="01 · Courses">01 · Khóa học</span>
-      <h2 data-vi="Khóa học" data-en="Courses">Khóa học</h2>
+    <div class="section-head">
+      <span class="stamp reveal" data-vi="01 · Khóa học" data-en="01 · Courses">01 · Khóa học</span>
+      <h2 data-fx="reveal" data-vi="Khóa học" data-en="Courses">Khóa học</h2>
     </div>
     <div class="course-grid">
       <a class="card reveal c-ielts" href="#apply" data-fx="tilt">
@@ -1150,10 +1186,10 @@ html.intro-on,html.intro-on body{overflow:hidden}
 <section id="contact" class="how start">
   <div class="inner start-grid">
     <div class="start-copy">
-      <div class="section-head reveal">
-        <span class="stamp" data-vi="02 · Bắt đầu" data-en="02 · Get started">02 · Bắt đầu</span>
-        <h2 data-vi="Ba bước để bắt đầu" data-en="Three steps to start">Ba bước để bắt đầu</h2>
-        <p class="lead" data-vi="Nhận dạy 1 kèm 1 online và luyện thi, song song với công việc giảng viên đại học tại TP. Hồ Chí Minh." data-en="Available for 1 on 1 online tutoring and exam preparation, alongside university lecturing in Ho Chi Minh City.">Nhận dạy 1 kèm 1 online và luyện thi, song song với công việc giảng viên đại học tại TP. Hồ Chí Minh.</p>
+      <div class="section-head">
+        <span class="stamp reveal" data-vi="02 · Bắt đầu" data-en="02 · Get started">02 · Bắt đầu</span>
+        <h2 data-fx="reveal" data-vi="Ba bước để bắt đầu" data-en="Three steps to start">Ba bước để bắt đầu</h2>
+        <p class="lead reveal" data-vi="Nhận dạy 1 kèm 1 online và luyện thi, song song với công việc giảng viên đại học tại TP. Hồ Chí Minh." data-en="Available for 1 on 1 online tutoring and exam preparation, alongside university lecturing in Ho Chi Minh City.">Nhận dạy 1 kèm 1 online và luyện thi, song song với công việc giảng viên đại học tại TP. Hồ Chí Minh.</p>
       </div>
     <ol class="steps" id="how">
       <li class="step s1 reveal-lid">
@@ -1199,9 +1235,9 @@ html.intro-on,html.intro-on body{overflow:hidden}
 
 <section id="about">
   <div class="inner">
-    <div class="section-head reveal">
-      <span class="stamp" data-vi="03 · Giảng viên" data-en="03 · Your teacher">03 · Giảng viên</span>
-      <h2 data-vi="Giới thiệu" data-en="About">Giới thiệu</h2>
+    <div class="section-head">
+      <span class="stamp reveal" data-vi="03 · Giảng viên" data-en="03 · Your teacher">03 · Giảng viên</span>
+      <h2 data-fx="reveal" data-vi="Giới thiệu" data-en="About">Giới thiệu</h2>
     </div>
     <div class="about-grid">
       <div class="photo-frame reveal">
@@ -1425,9 +1461,9 @@ html.intro-on,html.intro-on body{overflow:hidden}
 
 <section id="learning">
   <div class="inner">
-    <div class="section-head reveal">
-      <span class="stamp" data-vi="04 · Học liệu miễn phí" data-en="04 · Free study tools">04 · Học liệu miễn phí</span>
-      <h2 data-vi="Góc học tập" data-en="Learning">Góc học tập</h2>
+    <div class="section-head">
+      <span class="stamp reveal" data-vi="04 · Học liệu miễn phí" data-en="04 · Free study tools">04 · Học liệu miễn phí</span>
+      <h2 data-fx="reveal" data-vi="Góc học tập" data-en="Learning">Góc học tập</h2>
     </div>
     <p class="learn-intro reveal" data-vi="Công cụ học miễn phí. Tiến độ và lựa chọn của bạn được lưu ngay trong trình duyệt." data-en="Free study tools. Your progress and choices are saved in your own browser.">Công cụ học miễn phí. Tiến độ và lựa chọn của bạn được lưu ngay trong trình duyệt.</p>
     <div class="learn-grid">
@@ -1566,6 +1602,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   var fA = document.createElement('canvas'), fB = document.createElement('canvas');
   var cA = fA.getContext('2d', {willReadFrequently: true}), cB = fB.getContext('2d', {willReadFrequently: true});
   var imgs = {}, W, H, DPR, step, rowStep, cols, rows, seeds, Q, Lay, t = 0, last = 0, running = false, visible = true;
+  var born = reduce ? 9 : 0, ptr = {x: 0, y: 0, tx: 0, ty: 0, on: 0, k: 0}, rings = [];
   function hash(a, b){ var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
   function sm(a, b, x){ x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
   function mixAt(t, on, off, dur){ return sm(on, on + dur, t) * (1 - sm(off, off + dur, t)); }
@@ -1609,6 +1646,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
     var dA = cA.getImageData(0, 0, cols, rows).data, dB = cB.getImageData(0, 0, cols, rows).data;
     var mL = mixAt(tt, 6.2, 14.6, 1.6), mR = mixAt(tt, 2.4, 10.4, 1.6);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+    var grow = born < 1.7, midX = W / 2, far = W * .62, PR = Math.min(170, W * .16), near = ptr.k > .01 || rings.length;
     var R = step * .46, tick = Math.floor(tt * 7), bL = bxOf(0), bR = bxOf(1), top = L.cy - L.hh / 2;
     for (var pass = 0; pass < 2; pass++) {
       ctx.fillStyle = pass ? '#6e2233' : '#0b2a6b'; ctx.beginPath();
@@ -1622,14 +1660,18 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
           if ((pass === 1) !== wine) continue;
           var d = useB ? dB : dA, lum = (.3 * d[p] + .59 * d[p + 1] + .11 * d[p + 2]) / 255;
           var v = Math.min(1, Math.max(0, useB ? (lum - .42) / .32 : (.4 - lum) / .3));
-          if (v <= 0) continue;
-          var x = (i + .5) * step, u = (x - (side ? bR : bL)) / L.hw, w = (y - top) / L.hh;
+          var x = (i + .5) * step, lift = 0;
+          if (near) lift = swell(x, y, PR);
+          if (v <= 0 && lift <= 0) continue;
+          var u = (x - (side ? bR : bL)) / L.hw, w = (y - top) / L.hh;
           v *= sm(.62, .4, Math.hypot((u - .5) * 1.05, (w - .5) * .95));
           var edge = Math.abs(s - m);
           if (m > .001 && m < .999 && edge < .12) v *= edge / .12 * (hash(i + tick, j) > .4 ? 1 : .3);
           v *= .86 + .14 * Math.sin(tt * 3.2 + s * 40);
+          v = Math.min(1, Math.max(0, v) + lift);
           var qx = Math.abs(x - Q.x) / Q.rx;
           v *= sm(1, 1.22, Math.pow(Math.pow(qx, 4) + Math.pow(qy, 4), .25));
+          if (grow) { var b0 = Math.abs(x - midX) / far * .85 + s * .3; v *= sm(b0, b0 + .4, born); }
           var q = 0;
           for (var n = LEVELS.length - 1; n >= 0; n--) if (v >= LEVELS[n] - .13) { q = LEVELS[n]; break; }
           if (q <= 0) continue;
@@ -1640,13 +1682,35 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
       ctx.fill();
     }
   }
-  function moving(){ return !reduce && visible && !root.classList.contains('anim-paused') && !document.hidden; }
+  /* how much a dot swells: a soft pool round the pointer, plus any ring travelling out from a press */
+  function swell(x, y, PR){
+    var a = 0, d;
+    if (ptr.k > .01) { d = Math.hypot(x - ptr.x, y - ptr.y) / PR; if (d < 1) a = (1 - d) * (1 - d) * .95 * ptr.k; }
+    for (var n = 0; n < rings.length; n++) {
+      d = Math.abs(Math.hypot(x - rings[n].x, y - rings[n].y) - rings[n].r) / 34;
+      if (d < 1) a = Math.max(a, (1 - d) * .8 * rings[n].a);
+    }
+    return a;
+  }
+  function advance(dt){
+    if (born < 1.7) born += dt;
+    var e = 1 - Math.pow(.001, dt); // the pool trails the pointer a little
+    ptr.x += (ptr.tx - ptr.x) * e; ptr.y += (ptr.ty - ptr.y) * e; ptr.k += (ptr.on - ptr.k) * e;
+    rings = rings.filter(function(q){ q.r += dt * 620; q.a = Math.max(0, 1 - q.r / 640); return q.a > .02; });
+  }
+  function moving(){ return !reduce && visible && !root.classList.contains('anim-paused') && !root.classList.contains('intro-on') && !document.hidden; }
   function loop(now){
     if (!moving()) { running = false; return; }
-    t += Math.min(.1, (now - last) / 1000); last = now; draw();
+    var dt = Math.min(.1, (now - last) / 1000); t += dt; last = now; advance(dt); draw();
     requestAnimationFrame(loop);
   }
   function kick(){ if (!running && moving()) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var at = function(e){ var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    hero.addEventListener('pointermove', function(e){ var p = at(e); ptr.tx = p[0]; ptr.ty = p[1]; if (!ptr.on && ptr.k < .05) { ptr.x = p[0]; ptr.y = p[1]; } ptr.on = 1; }, {passive: true});
+    hero.addEventListener('pointerleave', function(){ ptr.on = 0; });
+  }
+  hero.addEventListener('pointerdown', function(e){ if (!moving() || rings.length > 3) return; var r = cv.getBoundingClientRect(); rings.push({x: e.clientX - r.left, y: e.clientY - r.top, r: 0, a: 1}); }, {passive: true});
   var loaded = 0;
   Object.keys(SRC).forEach(function(key){
     var im = new Image(); im.decoding = 'async';
@@ -1657,7 +1721,10 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(resize, 120); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; kick(); }).observe(hero);
   document.addEventListener('visibilitychange', kick);
-  new MutationObserver(kick).observe(root, {attributes: true, attributeFilter: ['class']});
+  new MutationObserver(function(){
+    if (root.classList.contains('anim-paused')) { born = 9; ptr.on = ptr.k = 0; rings = []; draw(); } // paused: show the finished print
+    kick();
+  }).observe(root, {attributes: true, attributeFilter: ['class']});
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
   resize();
 })();
@@ -1914,5 +1981,6 @@ cover.addEventListener('pointerdown',function(e){
 })();
 </script>
 <script src="assets/fx.js?v=20261214b" defer></script>
+<script src="assets/motion.js?v=20261222a" defer></script>
 </body>
 </html>

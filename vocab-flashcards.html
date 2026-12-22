@@ -133,6 +133,21 @@ button,select,input{font:inherit;color:inherit}
 .link{font:600 16px/1.2 var(--font-sans);background:none;border:0;color:var(--cobalt);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 4px}
 @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .scene{animation:fadeup .45s var(--easeOut) both}
+/* a real deck: the answered card is dealt off to one side while the card behind it steps forward */
+#stage{position:relative}
+.scene.dealt-in{animation:stepup .42s var(--easeOut) both}
+.scene.dealt-back{animation:none}
+.ghost{position:absolute;inset:0;z-index:3;pointer-events:none;perspective:1400px;animation:dealL .5s cubic-bezier(.4,0,.7,.7) both}
+.ghost .card{transition:none;height:100%}
+.ghost.right{animation-name:dealR}
+@keyframes stepup{from{transform:translateY(10px) scale(.965)}to{transform:none}}
+@keyframes dealL{65%{opacity:1}to{opacity:0;transform:translate(-92%,5%) rotate(-12deg)}}
+@keyframes dealR{65%{opacity:1}to{opacity:0;transform:translate(92%,5%) rotate(12deg)}}
+.ghost::after{content:attr(data-say);position:absolute;top:24px;padding:8px 18px;border:3px solid currentColor;border-radius:12px;font:800 24px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;background:var(--paper)}
+.ghost[data-say=""]::after{display:none}
+.ghost.right::after{left:24px;color:var(--ok);transform:rotate(-9deg)}
+.ghost.left::after{right:24px;color:var(--mocha);transform:rotate(9deg)}
+html,body{overflow-x:clip}
 
 .panel{background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusLg);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
 .panel .label{margin:0}
@@ -193,12 +208,12 @@ td.formal{font-weight:600;color:var(--cocoa)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/footer.css?v=20261110a">
-<link rel="stylesheet" href="assets/fx.css?v=20261214b">
+<link rel="stylesheet" href="assets/footer.css?v=20261222a">
+<link rel="stylesheet" href="assets/fx.css?v=20261222a">
 <script src="assets/theme.js?v=20261115a"></script>
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
 <link rel="stylesheet" href="assets/nav.css?v=20261214d">
-<link rel="stylesheet" href="assets/motion.css?v=20261221a">
+<link rel="stylesheet" href="assets/motion.css?v=20261222a">
 </head>
 <body>
 <header class="tsn">
@@ -379,6 +394,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
 </footer>
 <script src="assets/footer.js?v=20261115a" defer></script>
 <script src="assets/fx.js?v=20261214b" defer></script>
+<script src="assets/motion.js?v=20261222a" defer></script>
 <script src="assets/vocab-flashcards-deck.js?v=20261216a"></script>
 <script>
 var DECKALL = window.DECK || [];
@@ -505,7 +521,26 @@ function flip(){
   faces[0].setAttribute("aria-hidden", String(state.flipped)); faces[1].setAttribute("aria-hidden", String(!state.flipped));
   fxText($("flipBtn"), state.flipped ? "Show word" : "Show meaning");
 }
-function go(d){ if (!state.deck.length) return; state.i = (state.i + d + state.deck.length) % state.deck.length; state.flipped = false; render(); }
+/* how: "right" for Got it, "left" for Still learning and Next, "back" for Previous */
+function deal(how, say, change){
+  var t = fx(), stage = $("stage"), old = stage.querySelector(".scene"), ghost = null;
+  if (how !== "stay" && old && !(t && t.reduced()) && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    [].forEach.call(stage.querySelectorAll(".ghost"), function(g){ g.remove(); });
+    ghost = document.createElement("div"); ghost.className = "ghost " + how; ghost.setAttribute("aria-hidden", "true"); ghost.setAttribute("data-say", say || "");
+    ghost.style.height = old.offsetHeight + "px"; ghost.style.bottom = "auto";
+    if (how !== "back") { var c = old.querySelector(".card").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("tabindex"); c.removeAttribute("role"); ghost.appendChild(c); }
+  }
+  change();
+  var now = stage.querySelector(".scene");
+  if (!ghost || !now) return;
+  if (how === "back") { now.classList.add("dealt-back"); now.animate([{opacity:0, transform:"translate(-40%,4%) rotate(-8deg)"}, {opacity:1, transform:"none"}], {duration:380, easing:"cubic-bezier(.2,0,0,1)"}); return; }
+  now.classList.add("dealt-in"); stage.appendChild(ghost);
+  ghost.addEventListener("animationend", function(){ ghost.remove(); });
+}
+function go(d, how, say){
+  if (!state.deck.length) return;
+  deal(state.deck.length < 2 ? "stay" : how || (d < 0 ? "back" : "left"), say, function(){ state.i = (state.i + d + state.deck.length) % state.deck.length; state.flipped = false; render(); });
+}
 function knownCount(){ return DECKALL.filter(function(c){ return marks[kid(c)] === "known"; }).length; }
 function celebrate(c){
   var t = fx(); if (!t) return;
@@ -520,8 +555,8 @@ function mark(v){
   if (!state.deck.length) return;
   var c = state.deck[state.i]; marks[kid(c)] = v; save();
   if (v === "known") celebrate(c);
-  if (state.part === "L" && !state.q && v === "known") { state.deck.splice(state.i, 1); if (state.i >= state.deck.length) state.i = 0; state.flipped = false; renderSubs(); render(); }
-  else go(1);
+  if (state.part === "L" && !state.q && v === "known") deal("right", "Got it", function(){ state.deck.splice(state.i, 1); if (state.i >= state.deck.length) state.i = 0; state.flipped = false; renderSubs(); render(); });
+  else go(1, v === "known" ? "right" : "left", v === "known" ? "Got it" : "Still learning");
 }
 $("prevBtn").addEventListener("click", function(){ go(-1); });
 $("nextBtn").addEventListener("click", function(){ go(1); });
@@ -773,6 +808,6 @@ build();
   if(mq.addEventListener)mq.addEventListener('change',off);else if(mq.addListener)mq.addListener(off);
 })();
 </script>
-<script src="assets/nav.js?v=20261221b" defer></script>
+<script src="assets/nav.js?v=20261222a" defer></script>
 </body>
 </html>
