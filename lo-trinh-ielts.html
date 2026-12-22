@@ -138,7 +138,8 @@ select{appearance:none;-webkit-appearance:none;background:var(--cream) url("data
 .s2{background:var(--grammar);color:var(--cocoa)}
 .s3{background:var(--cobalt);color:var(--cream)}
 .s4{background:var(--review);color:var(--reviewInk)}
-@keyframes grow{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.s2{animation-delay:.28s}.s3{animation-delay:.56s}.s4{animation-delay:.84s}
 .vline{position:absolute;top:30px;height:62px;width:0;transition:left .6s var(--easeOut)}
 .gate{border-left:2px dashed var(--cocoa)}
 .flag{border-left:2px solid var(--review)}
@@ -276,12 +277,12 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
   .tsn-toggle,.tsn-panel{display:none!important}
 }
 </style>
-<link rel="stylesheet" href="assets/footer.css?v=20261110a">
+<link rel="stylesheet" href="assets/footer.css?v=20261222a">
 <script src="assets/theme.js?v=20261115a"></script>
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
-<link rel="stylesheet" href="assets/fx.css?v=20261214b">
+<link rel="stylesheet" href="assets/fx.css?v=20261222a">
 <link rel="stylesheet" href="assets/nav.css?v=20261214d">
-<link rel="stylesheet" href="assets/motion.css?v=20261221a">
+<link rel="stylesheet" href="assets/motion.css?v=20261222a">
 </head>
 <body>
 <header class="tsn">
@@ -809,7 +810,7 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
 })();
 </script>
 <script src="assets/fx.js?v=20261214b" defer></script>
-<script src="assets/nav.js?v=20261221b" defer></script>
-<script src="assets/motion.js?v=20261221a" defer></script>
+<script src="assets/nav.js?v=20261222a" defer></script>
+<script src="assets/motion.js?v=20261222a" defer></script>
 </body>
 </html>
