@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vocab Flashcards · The Standard</title>
-<meta name="description" content="Vocab Flashcards của The Standard: 4664 từ và cụm từ IELTS với thẻ lật, luyện viết chính tả và thử thách gõ nhanh. Từ vựng lấy từ Kho từ vựng của trang IELTS Writing và danh sách từ của English Vocabulary in Use Advanced.">
+<meta name="description" content="Vocab Flashcards của The Standard: 4664 từ và cụm từ IELTS với thẻ lật, lịch ôn mỗi ngày, phát âm, bài tập, luyện chính tả và thử thách gõ nhanh. Từ vựng lấy từ Kho từ vựng của trang IELTS Writing và danh sách từ của English Vocabulary in Use Advanced.">
 <link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/vocab-flashcards.html">
 <meta property="og:site_name" content="The Standard">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/vocab-flashcards.html">
 <meta property="og:title" content="Vocab Flashcards · The Standard">
-<meta property="og:description" content="4664 từ và cụm từ IELTS: thẻ lật, luyện viết chính tả và thử thách gõ nhanh.">
+<meta property="og:description" content="4664 từ và cụm từ IELTS: thẻ lật, lịch ôn mỗi ngày, phát âm, bài tập và luyện chính tả.">
 <meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og-home.jpg">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
@@ -82,8 +82,8 @@ button,select,input{font:inherit;color:inherit}
 .eyebrow{font:700 14px/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--mocha)}
 .ftop h1{font:800 clamp(40px,6vw,64px)/1 var(--font-display);color:var(--cocoa);letter-spacing:.005em}
 .ftop p{color:var(--mocha);font-size:18px;line-height:1.5}
-.progress{display:flex;align-items:center;gap:12px;font:600 16px/1.2 var(--font-sans);color:var(--cocoa)}
-.bar{flex:1;height:12px;border-radius:999px;background:var(--paper);border:1px solid var(--sand);overflow:hidden}
+.progress{flex-wrap:wrap;display:flex;align-items:center;gap:12px;font:600 16px/1.2 var(--font-sans);color:var(--cocoa)}
+.bar{flex:1 1 120px;height:12px;border-radius:999px;background:var(--paper);border:1px solid var(--sand);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--cobalt);border-radius:999px;transition:width .45s var(--easeOut)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fpill{font:600 16px/1 var(--font-sans);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--sand);background:var(--paper);color:var(--cocoa);cursor:pointer;transition:background-color .25s,border-color .25s,transform .15s}
@@ -94,7 +94,7 @@ button,select,input{font:inherit;color:inherit}
 .filters select,.filters input{font:400 18px var(--font-sans);color:var(--cocoa);min-height:44px;padding:0 12px;border:1.5px solid var(--sand);border-radius:var(--radiusSm);background:var(--paper);min-width:0;flex:1 1 200px}
 .filters select:focus,.filters input:focus{outline:3px solid var(--cobalt);outline-offset:1px}
 
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusMd);padding:6px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusMd);padding:6px}
 .mode{font:600 17px/1.1 var(--font-sans);min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--cocoa);cursor:pointer;padding:0 6px}
 .mode[aria-selected="true"]{background:var(--cocoa);color:var(--cream)}
 
@@ -198,7 +198,34 @@ td.formal{font-weight:600;color:var(--cocoa)}
 .scene.fx-stack{margin-bottom:24px}
 @media (max-width:899px){.fx-goo{display:none}}
 
+/* today panel, class links and exercises */
+.today{background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusLg);padding:20px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.today h2{font:800 28px/1.1 var(--font-display)}
+.today .bar{background:var(--cream);flex:none}
+.todayhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.setrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:600 16px/1.2 var(--font-sans);color:var(--cocoa)}
+.setrow select{font:400 16px var(--font-sans);color:var(--cocoa);min-height:44px;padding:0 8px;border:1.5px solid var(--sand);border-radius:var(--radiusSm);background:var(--paper)}
+.setrow .note{font-weight:400;color:var(--mocha)}
+.copybox{width:100%;font:400 16px/1.5 var(--font-sans);color:var(--cocoa);background:var(--paper);padding:10px;border:1.5px solid var(--sand);border-radius:var(--radiusSm);min-height:70px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:2px solid var(--sand);border-radius:var(--radiusMd);background:var(--paper);font:400 18px/1.4 var(--font-sans);color:var(--cocoa);text-align:left;cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--cocoa);background:var(--cream)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--okBg) 30%,var(--paper))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.opt .key{flex:none;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;background:var(--cream);border:1px solid var(--sand);font:700 17px/1 var(--font-display)}
+.match{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.match>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.match .opt{flex:1;overflow-wrap:anywhere}
+.qword{margin:0;font:800 clamp(32px,8vw,44px)/1.1 var(--font-display);overflow-wrap:anywhere}
+.panel mark{background:var(--cobalt);color:var(--cream);border-radius:6px;padding:0 6px;font-weight:600}
+
 @media (max-width:520px){
+  .modes{grid-template-columns:repeat(2,1fr)}
+  .today{padding:18px 16px}
+  .stat{padding:10px 6px}
+  .stat b{font-size:26px}
+  .stat span{letter-spacing:.04em}
   .face{padding:22px 16px;min-height:460px}
   .back ul{font-size:18px}
   .meaning{font-size:19px}
@@ -232,21 +259,44 @@ td.formal{font-weight:600;color:var(--cocoa)}
 <header class="ftop">
   <span class="eyebrow">IELTS vocabulary</span>
   <h1 data-fx="reveal">Vocab Flashcards</h1>
-  <p>Tap a card to flip it. <span id="total" class="num" data-fx="pop">4664</span> cards in 9 sets. Parts 1 to 7 come from the Kho từ vựng on the <a href="writing.html">IELTS Writing</a> page. Part 8 lists the words of English Vocabulary in Use Advanced by unit, with our own short meanings.</p>
+  <p>Tap a card to flip it. <span id="total" class="num" data-fx="pop">4664</span> cards in 9 sets. Parts 1 to 7 come from the Kho từ vựng on the <a href="writing.html">IELTS Writing</a> page. Part 8 lists the words of English Vocabulary in Use Advanced by unit, with our own short meanings and examples.</p>
 </header>
+<section class="today" aria-label="Today">
+  <div class="todayhead"><h2>Today</h2>
+    <div class="setrow"><label for="goalSel">New words a day</label><select id="goalSel"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="tdNew">0 / 10</b><span>New words</span></div>
+    <div class="stat"><b id="tdDue">0</b><span>To review</span></div>
+    <div class="stat"><b id="tdStreak">0</b><span>Day streak</span></div>
+  </div>
+  <div class="bar" style="flex:none"><i id="tdBar"></i></div>
+  <div class="actions" style="margin-top:0">
+    <button class="fbtn secondary" id="newBtn" type="button">Learn new words</button>
+    <button class="fbtn primary" id="reviewBtn" type="button">Review today</button>
+  </div>
+  <p class="hint" style="margin:0">Words you know come back after 1, 3, 7, 14 and 30 days. New words come from the set you choose below.</p>
+</section>
 <section aria-label="Deck settings" style="display:flex;flex-direction:column;gap:14px">
-  <div class="progress"><span id="progressText" class="num">Known 0 of 4664</span><div class="bar"><i id="progressBar"></i></div></div>
+  <div class="progress"><span id="progressText" class="num">Known 0 of 19</span><div class="bar"><i id="progressBar"></i></div><span id="progressAll" class="num" style="font-weight:400;color:var(--mocha)"></span></div>
   <div class="pills" id="pills" role="group" aria-label="Choose a set"></div>
   <div class="filters">
     <label for="subSel">Group</label><select id="subSel"></select>
     <label for="q" class="vh">Search</label><span class="fx-field" style="flex:1 1 200px;min-width:0"><input id="q" type="search" placeholder="Search a word"><button type="button" class="fx-clear" id="qClear" aria-label="Clear search" hidden>&times;</button></span>
   </div>
+  <div class="setrow">
+    <button class="link" id="linkBtn" type="button">Copy a link to this set</button>
+    <span id="accWrap"><label for="accSel">Accent</label> <select id="accSel"><option value="en-GB">British</option><option value="en-US">American</option></select></span>
+    <span id="copyNote" role="status" style="font-weight:400;color:var(--mocha)"></span>
+  </div>
+  <label for="copyBox" class="vh">Text to copy</label><textarea class="copybox" id="copyBox" readonly hidden></textarea>
 </section>
 
 <div class="modes" role="tablist" aria-label="Practice mode">
   <button class="mode" role="tab" id="m-cards" aria-selected="true" type="button">Flashcards</button>
   <button class="mode" role="tab" id="m-spell" aria-selected="false" type="button">Spelling</button>
   <button class="mode" role="tab" id="m-speed" aria-selected="false" type="button">Speed challenge</button>
+  <button class="mode" role="tab" id="m-practice" aria-selected="false" type="button">Exercises</button>
 </div>
 <section aria-label="Flashcard" id="sec-cards">
   <div class="counter"><span id="groupName">All words</span><span id="counter" class="num">1 / 4664</span></div>
@@ -257,6 +307,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
   </div>
   <div class="actions">
     <button class="fbtn primary" id="flipBtn" type="button">Show meaning</button>
+    <button class="fbtn secondary" id="sayBtn" type="button" style="flex:0 1 110px">Listen</button>
     <button class="fx-like" id="likeBtn" type="button" aria-pressed="false" aria-label="Save this word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.35-9.5-9C.9 8.5 2.8 4.5 6.5 4.5c2.1 0 3.7 1.1 5.5 3.3 1.8-2.2 3.4-3.3 5.5-3.3 3.7 0 5.6 4 4 7.5C19 16.65 12 21 12 21z"/></svg></button>
   </div>
   <div class="nav">
@@ -267,9 +318,17 @@ td.formal{font-weight:600;color:var(--cocoa)}
 
 <section aria-label="Spelling practice" id="sec-spell" hidden>
   <div class="counter"><span id="spGroup">Spelling</span><span id="spCounter" class="num">1 / 1</span></div>
+<div class="pills" role="group" aria-label="Spelling type" style="margin-bottom:10px">
+    <button class="fpill" id="spModeClue" type="button" aria-pressed="true">Read the clue</button>
+    <button class="fpill" id="spModeEar" type="button" aria-pressed="false">Listen and type</button>
+  </div>
   <div class="panel" id="spPanel">
     <p class="label">Type the word or phrase that fits</p>
     <div class="hintline"><span class="badge" id="spPos">noun</span><span id="spLen"></span></div>
+    <div class="actions" id="spPlay" style="margin-top:0" hidden>
+      <button class="fbtn soft" id="spSay" type="button">Play again</button>
+      <button class="fbtn secondary" id="spSlow" type="button">Play slowly</button>
+    </div>
     <p class="clue" id="spClue"></p>
     <p class="cloze" id="spEx"></p>
     <div class="letters" id="spLetters" aria-live="polite"></div>
@@ -324,11 +383,30 @@ td.formal{font-weight:600;color:var(--cocoa)}
   </div>
 </section>
 
+<section aria-label="Exercises" id="sec-practice" hidden>
+  <div class="pills" role="group" aria-label="Exercise type" style="margin-bottom:10px">
+    <button class="fpill" type="button" data-pt="meaning" aria-pressed="true">Choose the meaning</button>
+    <button class="fpill" type="button" data-pt="gap" aria-pressed="false">Fill the gap</button>
+    <button class="fpill" type="button" data-pt="match" aria-pressed="false">Match collocations</button>
+    <button class="fpill" type="button" data-pt="upgrade" aria-pressed="false">Upgrade the word</button>
+  </div>
+  <div class="counter"><span id="prGroup">Practice</span><span id="prCounter"></span></div>
+  <div class="panel">
+    <div id="prBody" style="display:flex;flex-direction:column;gap:16px"></div>
+    <p class="fb" id="prNote" aria-live="polite"></p>
+    <div id="prEnd" hidden>
+      <div class="fres"><h2 id="prScore"></h2></div>
+      <div id="prMissWrap" style="margin-top:12px"><p class="label">Practise these again</p><ul class="missed" id="prMissed"></ul></div>
+      <div class="actions"><button class="fbtn secondary" id="prCopy" type="button">Copy my result</button><button class="fbtn primary" id="prAgain" type="button">New round</button></div>
+    </div>
+  </div>
+</section>
+
 <details id="allList">
   <summary>See all cards in this set (<span id="total2" class="num">0</span>)</summary>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>Word or phrase</th><th>Basic form</th><th>Type</th><th>Status</th></tr></thead>
+      <thead><tr><th>Word or phrase</th><th>Meaning</th><th>Status</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
   </div>
@@ -395,7 +473,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
 <script src="assets/footer.js?v=20261115a" defer></script>
 <script src="assets/fx.js?v=20261214b" defer></script>
 <script src="assets/motion.js?v=20261222a" defer></script>
-<script src="assets/vocab-flashcards-deck.js?v=20261216a"></script>
+<script src="assets/vocab-flashcards-deck.js?v=20261222a"></script>
 <script>
 var DECKALL = window.DECK || [];
 var PARTS = [
@@ -411,50 +489,155 @@ var PARTS = [
  {id:"L", label:"Still learning", name:"Words still learning"},
  {id:"S", label:"Saved", name:"Saved words"}
 ];
-var KEY = "ielts-formal-words-v1";
-var FAVKEY = "ielts-flash-saved-v1", favs = {};
-try { favs = JSON.parse(localStorage.getItem(FAVKEY) || "{}") || {}; } catch (e) { favs = {}; }
-function saveFav(){ try { localStorage.setItem(FAVKEY, JSON.stringify(favs)); } catch (e) {} }
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function plainText(s){ return String(s).replace(/[’‘]/g,"'").replace(/[–—]/g,"-").replace(/™/g,""); }
+function kid(c){ return c.p === "F" ? c.w : c.p + "|" + c.s + "|" + c.w; }
+function shuffled(a){ var b=a.slice(); for (var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+function load(k, d){ try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } }
+function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+var FAVKEY = "ielts-flash-saved-v1", favs = load(FAVKEY, {});
+function saveFav(){ store(FAVKEY, favs); }
 function fx(){ return window.TSFX; }
 function fxText(node, t){ if (fx()) fx().swap(node, t); else node.textContent = t; }
-var marks = {};
-try { marks = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { marks = {}; }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} }
-function kid(c){ return c.p === "F" ? c.w : c.p + "|" + c.s + "|" + c.w; }
 
-var state = {part:"F", sub:"", q:"", shuffle:false, deck:[], i:0, flipped:false};
-var $ = function(id){ return document.getElementById(id); };
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function shuffled(a){ var b=a.slice(); for (var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+/* d is the word as people type it: no (n.) or (v.) label. wk groups the same word across parts. */
+var SAME = {};
+DECKALL.forEach(function(c){
+  c.d = plainText(c.w).replace(/\s*\((?:n\.|v\.|adj\.)[^)]*\)/g, "").trim();
+  c.wk = c.d.toLowerCase();
+  (SAME[c.wk] = SAME[c.wk] || []).push(c);
+});
+
+/* ===== Progress and review plan ===== */
+var KEY = "ielts-formal-words-v1", SRSKEY = "ielts-srs-v1", DAYKEY = "ielts-day-v1", SETKEY = "ielts-settings-v1";
+var STEPS = [1, 3, 7, 14, 30];
+var marks = load(KEY, {}), srs = load(SRSKEY, {}), day = load(DAYKEY, {}), opts = load(SETKEY, {});
+if (!opts.goal) opts.goal = 10;
+if (!opts.accent) opts.accent = "en-GB";
+function today(){ var n = new Date(); return Math.floor((n.getTime() - n.getTimezoneOffset() * 60000) / 86400000); }
+function save(){ store(KEY, marks); store(SRSKEY, srs); store(DAYKEY, day); store(SETKEY, opts); }
+function rollDay(){
+  var t = today();
+  if (day.d !== t) day = {d:t, fresh:0, rev:0, streak:day.last === t - 1 ? (day.streak || 0) : 0, last:day.last};
+}
+(function migrate(){
+  Object.keys(favs).forEach(function(k){ if (/life in the fast line$/.test(k)) { favs[k.replace("fast line", "fast lane")] = 1; delete favs[k]; saveFav(); } });
+  Object.keys(marks).forEach(function(k){ if (/life in the fast line$/.test(k)) { marks[k.replace("fast line", "fast lane")] = marks[k]; delete marks[k]; } });
+  var t = today(), n = 0;
+  Object.keys(SAME).forEach(function(wk){
+    var list = SAME[wk], m = null;
+    list.forEach(function(c){ var v = marks[kid(c)]; if (v === "learning" || (v && !m)) m = v; });
+    if (!m) return;
+    list.forEach(function(c){ marks[kid(c)] = m; });
+    if (!srs[wk]) srs[wk] = m === "known" ? [0, t + 1 + (n++ % 7)] : [-1, t];
+  });
+  rollDay(); save();
+})();
+function isDue(c){ var s = srs[c.wk]; return !!s && s[1] <= today(); }
+function setMark(c, v){
+  rollDay();
+  var t = today(), s = srs[c.wk], due = s && s[1] <= t;
+  if (!s) day.fresh++; else if (due) day.rev++;
+  if (day.last !== t) { day.last = t; day.streak = (day.streak || 0) + 1; }
+  if (v === "known") {
+    if (!s) srs[c.wk] = [0, t + STEPS[0]];
+    else if (due || s[0] < 0) { var st = Math.min(s[0] + 1, STEPS.length - 1); srs[c.wk] = [st, t + STEPS[st]]; }
+  } else srs[c.wk] = [-1, t + 1];
+  SAME[c.wk].forEach(function(x){ marks[kid(x)] = v; });
+  save(); renderToday();
+}
+function dueList(){ return Object.keys(SAME).filter(function(wk){ return isDue(SAME[wk][0]); }).map(function(wk){ return SAME[wk][0]; }); }
+function nextReview(c){
+  var s = srs[c.wk]; if (!s) return "";
+  var n = s[1] - today();
+  return n <= 0 ? "Review due today" : n === 1 ? "Next review tomorrow" : "Next review in " + n + " days";
+}
+function renderToday(){
+  rollDay();
+  var due = dueList().length, g = opts.goal;
+  $("tdNew").textContent = day.fresh + " / " + g;
+  $("tdDue").textContent = due;
+  $("tdStreak").textContent = day.last >= today() - 1 ? day.streak || 0 : 0;
+  $("tdBar").style.width = Math.min(100, day.fresh / g * 100) + "%";
+  $("reviewBtn").textContent = due ? "Review today (" + due + ")" : "Nothing to review";
+  $("reviewBtn").disabled = !due;
+  $("newBtn").textContent = day.fresh >= g ? "Learn " + g + " more" : "Learn new words (" + (g - day.fresh) + ")";
+}
+
+/* ===== Sound ===== */
+var canSpeak = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+function speak(c, slow){
+  if (!canSpeak) return;
+  try {
+    var u = new SpeechSynthesisUtterance(c.d.replace(/[()]/g, "").replace(/\//g, " or ").replace(/\.{3}|…/g, ""));
+    u.lang = opts.accent; u.rate = slow ? 0.6 : 0.9;
+    var v = speechSynthesis.getVoices().filter(function(x){ return x.lang.replace("_", "-") === opts.accent; })[0];
+    if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ===== Sets, groups and class links ===== */
+var state = {part:"F", sub:"", q:"", shuffle:false, deck:[], i:0, flipped:false, session:null};
 function inPart(c){ return state.part === "L" ? marks[kid(c)] === "learning" : state.part === "S" ? !!favs[kid(c)] : c.p === state.part; }
 function groupsOf(c){ return c.ss || [c.s]; }
 function inSub(c, s){ return groupsOf(c).indexOf(s) >= 0; }
-function subsOf(){ var seen = {}, out = []; DECKALL.forEach(function(c){ if (inPart(c)) groupsOf(c).forEach(function(s){ if (!seen[s]) { seen[s] = 1; out.push(s); } }); }); var num = function(s){ var m = /^Unit (\d+)\./.exec(s); return m ? +m[1] : 0; }; if (out.length && num(out[0])) out.sort(function(a,b){ return num(a) - num(b); }); return out; }
+function unitNo(s){ var m = /^Unit (\d+)\./.exec(s); return m ? +m[1] : 0; }
+function subsOf(){
+  var seen = {}, out = [];
+  DECKALL.forEach(function(c){ if (inPart(c)) groupsOf(c).forEach(function(s){ if (!seen[s]) { seen[s] = {n:0, k:0}; out.push(s); } seen[s].n++; if (marks[kid(c)] === "known") seen[s].k++; }); });
+  if (out.length && unitNo(out[0])) out.sort(function(a,b){ return unitNo(a) - unitNo(b); });
+  return {list:out, stat:seen};
+}
+function slug(s){ return unitNo(s) ? "unit-" + unitNo(s) : s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function setHash(){ return "p" + state.part.toLowerCase() + (state.sub ? "-" + slug(state.sub) : "") + (mode !== "cards" ? "-do-" + mode : ""); }
+function readHash(){
+  var m = /^#p([a-z0-9])(?:-(?!do-)(.+?))?(?:-do-(spell|speed|practice))?$/.exec(location.hash || "");
+  if (!m) return false;
+  var id = m[1].toUpperCase();
+  if (id === "L" || id === "S" || !PARTS.some(function(p){ return p.id === id; })) return false;
+  state.part = id; state.sub = ""; state.q = ""; state.session = null;
+  if (m[2]) state.sub = subsOf().list.filter(function(s){ return slug(s) === m[2]; })[0] || "";
+  return m[3] || "cards";
+}
+function classLink(){
+  var own = /^https?:$/.test(location.protocol) && /github\.io$/.test(location.hostname);
+  return (own ? location.origin + location.pathname : "https://lehoanglh2305.github.io/thestandard/vocab-flashcards.html") + "#" + setHash();
+}
+function copyText(text, note, at){
+  var box = $("copyBox"), say = at || $("copyNote"); if (at) at.className = "fb ok";
+  (at ? at : $("copyNote").parentNode).insertAdjacentElement("afterend", box);
+  var done = function(){ say.textContent = note; box.hidden = true; };
+  var fail = function(){ say.textContent = "Copy the text below:"; box.hidden = false; box.value = text; box.focus(); box.select(); };
+  try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
+}
 function renderSubs(){
-  var sel = $("subSel"), subs = subsOf();
-  sel.innerHTML = '<option value="">All groups (' + subs.length + ')</option>' + subs.map(function(s){
-    var n = DECKALL.filter(function(c){ return inPart(c) && inSub(c, s); }).length;
-    return '<option value="' + esc(s) + '"' + (s === state.sub ? " selected" : "") + '>' + esc(s) + ' (' + n + ')</option>';
+  var sel = $("subSel"), r = subsOf();
+  sel.innerHTML = '<option value="">All groups (' + r.list.length + ')</option>' + r.list.map(function(s){
+    return '<option value="' + esc(s) + '"' + (s === state.sub ? " selected" : "") + '>' + esc(s) + ' (' + (r.stat[s].k ? r.stat[s].k + ' of ' : '') + r.stat[s].n + ')</option>';
   }).join("");
-  sel.disabled = subs.length < 2;
+  sel.disabled = r.list.length < 2;
 }
 function build(){
-  var q = state.q.trim().toLowerCase();
-  var list = DECKALL.filter(function(c){
-    if (q) return (c.w + " " + c.pl).toLowerCase().indexOf(q) >= 0;
+  var q = plainText(state.q).trim().toLowerCase(), list;
+  if (state.session) list = state.session.list.slice();
+  else list = DECKALL.filter(function(c){
+    if (q) return (plainText(c.w) + " " + c.pl).toLowerCase().indexOf(q) >= 0;
     return inPart(c) && (!state.sub || inSub(c, state.sub));
   });
-  if (state.shuffle) list = shuffled(list);
+  if (state.shuffle && !state.session) list = shuffled(list);
   state.deck = list; state.i = 0; state.flipped = false;
-  renderSubs(); render();
+  renderSubs(); renderPills(); render();
 }
 function renderPills(){
   var box = $("pills"); box.innerHTML = "";
   PARTS.forEach(function(m){
     var b = document.createElement("button");
     b.type = "button"; b.className = "fpill"; b.textContent = m.label;
-    b.setAttribute("aria-pressed", String(!state.q && state.part === m.id));
-    b.addEventListener("click", function(){ state.part = m.id; state.sub = ""; state.q = ""; $("q").value = ""; build(); });
+    b.setAttribute("aria-pressed", String(!state.q && !state.session && state.part === m.id));
+    b.addEventListener("click", function(){ state.part = m.id; state.sub = ""; state.q = ""; state.session = null; $("q").value = ""; build(); });
     box.appendChild(b);
   });
   var s = document.createElement("button");
@@ -463,36 +646,45 @@ function renderPills(){
   s.addEventListener("click", function(){ state.shuffle = !state.shuffle; build(); });
   box.appendChild(s);
 }
+function setName(){
+  if (state.session) return state.session.kind === "review" ? "Review today" : "New words today";
+  if (state.q) return "Search: " + state.q;
+  var part = PARTS.filter(function(p){ return p.id === state.part; })[0];
+  return part.name + (state.sub ? ", " + state.sub : "");
+}
 function sizeClass(w){ return w.length > 34 ? " sm" : w.length > 16 ? " md" : ""; }
 function li(t){ return "<li>" + esc(t) + "</li>"; }
 function render(){
-  renderPills();
-  var knownAll = DECKALL.filter(function(c){ return marks[kid(c)] === "known"; }).length;
-  $("progressText").textContent = "Known " + knownAll + " of " + DECKALL.length;
-  $("progressBar").style.width = (knownAll / DECKALL.length * 100) + "%";
-  var part = PARTS.filter(function(p){ return p.id === state.part; })[0];
-  $("groupName").textContent = state.q ? 'Search: ' + state.q : (part.name + (state.sub ? ", " + state.sub : ""));
+  var scope = state.session || state.q ? state.deck : DECKALL.filter(function(c){ return inPart(c) && (!state.sub || inSub(c, state.sub)); });
+  var known = scope.filter(function(c){ return marks[kid(c)] === "known"; }).length;
+  var all = 0; DECKALL.forEach(function(c){ if (marks[kid(c)] === "known") all++; });
+  $("progressText").textContent = state.session ? state.deck.length + " left in this round" : "Known " + known + " of " + scope.length + " in this set";
+  $("progressAll").textContent = all + " of " + DECKALL.length + " in all sets";
+  $("progressBar").style.width = (state.session ? (1 - state.deck.length / Math.max(1, state.session.size)) : known / Math.max(1, scope.length)) * 100 + "%";
+  $("groupName").textContent = setName();
 
   var stage = $("stage"), has = state.deck.length > 0;
-  ["prevBtn","nextBtn","flipBtn","learnBtn","knownBtn"].forEach(function(id){ $(id).disabled = !has; });
+  ["prevBtn","nextBtn","flipBtn","learnBtn","knownBtn","sayBtn"].forEach(function(id){ $(id).disabled = !has; });
   if (!has) {
     $("counter").textContent = "0 / 0";
-    stage.innerHTML = state.q ? '<div class="empty"><h2>No match</h2><p>Try a shorter word, or clear the search box.</p></div>'
-      : state.part === "S" ? '<div class="empty"><h2>No saved words yet</h2><p>Tap the heart under a card to save it here.</p></div>'
-      : '<div class="empty"><h2>No cards here yet</h2><p>Mark a card as Still learning and it will show up here.</p></div>';
+    stage.innerHTML = '<div class="empty">' + (state.session ? '<h2>Round finished</h2><p>' + (state.session.kind === "review" ? 'You have reviewed every word that was due.' : 'These words will come back for review tomorrow.') + '</p>'
+      : state.q ? '<h2>No match</h2><p>Try a shorter word, or clear the search box.</p>'
+      : state.part === "S" ? '<h2>No saved words yet</h2><p>Tap the heart under a card to save it here.</p>'
+      : '<h2>No cards here yet</h2><p>Mark a card as Still learning and it will show up here.</p>') + '</div>';
   } else {
-    var c = state.deck[state.i];
+    var c = state.deck[state.i], also = SAME[c.wk].filter(function(x){ return x.p !== c.p; }).map(function(x){ return x.p === "F" ? "Formal words" : "Part " + x.p; }).filter(function(x,i,a){ return a.indexOf(x) === i; });
     $("counter").textContent = (state.i + 1) + " / " + state.deck.length;
-    var back = '<div class="backtop"><span class="backword' + (c.w.length > 34 ? " sm" : "") + '">' + esc(c.w) + '</span>' +
+    var back = '<div class="backtop"><span class="backword' + (c.d.length > 34 ? " sm" : "") + '">' + esc(c.d) + '</span>' +
         (c.pl ? '<span class="plain">' + esc(c.pll) + ': ' + esc(c.pl) + '</span>' : '') + '</div>' +
         (c.m ? '<p class="meaning">' + esc(c.m) + '</p>' : '') +
         (c.ex.length ? '<div><p class="label">' + (c.ex.length > 1 ? 'Examples' : 'Example') + '</p><ul>' + c.ex.map(li).join("") + '</ul></div>' : '') +
-        (c.col.length ? '<div><p class="label">' + (c.p === "2" ? 'Topic collocations' : 'Collocations and patterns') + '</p><div class="cols">' + c.col.map(function(x){ return '<span class="badge">' + esc(x) + '</span>'; }).join("") + '</div></div>' : '') +
-        (c.tip ? '<p class="tip"><b>Tip:</b> ' + esc(c.tip) + '</p>' : '');
+        (c.col.length ? '<div><p class="label">Collocations and patterns</p><div class="cols">' + c.col.map(function(x){ return '<span class="badge">' + esc(x) + '</span>'; }).join("") + '</div></div>' : '') +
+        (c.tip ? '<p class="tip"><b>Tip:</b> ' + esc(c.tip) + '</p>' : '') +
+        '<p class="hint" style="margin:0">' + esc([nextReview(c), also.length ? "Also in " + also.join(", ") + " (progress is shared)" : ""].filter(Boolean).join(". ")) + '</p>';
     stage.innerHTML =
-      '<div class="scene fx-stack"><div class="card' + (state.flipped ? " flipped" : "") + '" id="card" role="button" tabindex="0" aria-label="Flashcard for ' + esc(c.w) + '. Press to flip.">' +
+      '<div class="scene fx-stack"><div class="card' + (state.flipped ? " flipped" : "") + '" id="card" role="button" tabindex="0" aria-label="Flashcard for ' + esc(c.d) + '. Press to flip.">' +
         '<div class="face front" aria-hidden="' + state.flipped + '">' +
-          '<div class="word' + sizeClass(c.w) + '">' + esc(c.w) + '</div>' +
+          '<div class="word' + sizeClass(c.d) + '">' + esc(c.d) + '</div>' +
           (c.pos ? '<span class="badge">' + esc(c.pos) + '</span>' : '') +
           '<div class="hint">' + esc(c.s) + '</div>' +
         '</div>' +
@@ -502,14 +694,14 @@ function render(){
   }
   fxText($("flipBtn"), state.flipped ? "Show word" : "Show meaning");
   syncLike(); syncClear();
-  renderTable();
+  $("total2").textContent = state.deck.length;
+  if ($("allList").open) renderTable(); else $("tbody").innerHTML = "";
 }
 function renderTable(){
-  $("total2").textContent = state.deck.length;
   $("tbody").innerHTML = state.deck.map(function(c){
     var s = marks[kid(c)];
     var st = s === "known" ? '<span class="st known">Known</span>' : s === "learning" ? '<span class="st learning">Still learning</span>' : '<span class="st new">New</span>';
-    return '<tr><td class="formal">' + esc(c.w) + '</td><td>' + esc(c.pl) + '</td><td>' + esc(c.pos) + '</td><td>' + st + '</td></tr>';
+    return '<tr><td class="formal">' + esc(c.d) + '</td><td>' + esc(c.m || c.pl) + '</td><td>' + st + '</td></tr>';
   }).join("");
 }
 function flip(){
@@ -553,19 +745,55 @@ function celebrate(c){
 }
 function mark(v){
   if (!state.deck.length) return;
-  var c = state.deck[state.i]; marks[kid(c)] = v; save();
+  var c = state.deck[state.i];
+  setMark(c, v);
   if (v === "known") celebrate(c);
-  if (state.part === "L" && !state.q && v === "known") deal("right", "Got it", function(){ state.deck.splice(state.i, 1); if (state.i >= state.deck.length) state.i = 0; state.flipped = false; renderSubs(); render(); });
-  else go(1, v === "known" ? "right" : "left", v === "known" ? "Got it" : "Still learning");
+  var way = v === "known" ? "right" : "left", say = v === "known" ? "Got it" : "Still learning";
+  if (state.session) deal(way, say, function(){
+    state.deck.splice(state.i, 1);
+    if (v === "learning") { if (!c.again) { state.deck.push(c); c.again = 1; } else c.again = 0; }
+    if (state.i >= state.deck.length) state.i = 0;
+    renderSubs(); render();
+  });
+  else if (state.part === "L" && !state.q && v === "known") deal(way, say, function(){ state.deck.splice(state.i, 1); if (state.i >= state.deck.length) state.i = 0; renderSubs(); render(); });
+  else { renderSubs(); go(1, way, say); }
 }
+function startSession(kind){
+  var list;
+  if (kind === "review") list = shuffled(dueList());
+  else {
+    rollDay();
+    var n = day.fresh >= opts.goal ? opts.goal : opts.goal - day.fresh, seen = {};
+    var fresh = function(c){ if (srs[c.wk] || seen[c.wk]) return false; seen[c.wk] = 1; return true; };
+    list = DECKALL.filter(function(c){ return state.part !== "L" && state.part !== "S" && inPart(c) && (!state.sub || inSub(c, state.sub)) && fresh(c); });
+    if (list.length < n) list = list.concat(DECKALL.filter(fresh));
+    list = list.slice(0, n);
+  }
+  DECKALL.forEach(function(c){ c.again = 0; });
+  state.session = {kind:kind, list:list, size:list.length}; state.q = ""; $("q").value = "";
+  if (mode !== "cards") setMode("cards");
+  build(); $("sec-cards").scrollIntoView({block:"start"});
+}
+$("reviewBtn").addEventListener("click", function(){ startSession("review"); });
+$("newBtn").addEventListener("click", function(){ startSession("new"); });
+$("goalSel").value = String(opts.goal);
+$("goalSel").addEventListener("change", function(e){ opts.goal = +e.target.value; save(); renderToday(); });
+$("accSel").value = opts.accent;
+$("accSel").addEventListener("change", function(e){ opts.accent = e.target.value; save(); });
+$("sayBtn").addEventListener("click", function(){ if (state.deck.length) speak(state.deck[state.i]); });
+if (!canSpeak) { $("sayBtn").hidden = true; $("accWrap").hidden = true; }
+$("linkBtn").addEventListener("click", function(){
+  if (state.session || state.q || state.part === "L" || state.part === "S") { $("copyNote").textContent = "Choose a part or a group first, then copy its link."; return; }
+  copyText(classLink(), "Link copied. It opens " + setName() + (mode === "cards" ? "." : " in this practice mode."));
+});
 $("prevBtn").addEventListener("click", function(){ go(-1); });
 $("nextBtn").addEventListener("click", function(){ go(1); });
 $("flipBtn").addEventListener("click", flip);
 $("knownBtn").addEventListener("click", function(){ mark("known"); });
 $("learnBtn").addEventListener("click", function(){ mark("learning"); });
 $("resetBtn").addEventListener("click", function(){
-  var prev = marks; marks = {}; save(); build();
-  if (fx()) fx().toast("Progress reset", {ms:7000, action:{label:"Undo", fn:function(){ marks = prev; save(); build(); }}});
+  var prev = [marks, srs, day]; marks = {}; srs = {}; day = {}; rollDay(); save(); renderToday(); build();
+  if (fx()) fx().toast("Progress reset", {ms:7000, action:{label:"Undo", fn:function(){ marks = prev[0]; srs = prev[1]; day = prev[2]; save(); renderToday(); build(); }}});
 });
 function syncLike(){
   var b = $("likeBtn"), c = state.deck[state.i];
@@ -587,10 +815,11 @@ $("q").addEventListener("input", syncClear);
 $("gShuffle").addEventListener("click", function(){ state.shuffle = !state.shuffle; build(); if (fx()) fx().toast(state.shuffle ? "Shuffle on" : "Shuffle off", {ms:1600}); });
 $("gSearch").addEventListener("click", function(){ var q = $("q"); q.scrollIntoView({behavior: (fx() && fx().reduced()) ? "auto" : "smooth", block:"center"}); setTimeout(function(){ q.focus({preventScroll:true}); }, 300); });
 $("gTop").addEventListener("click", function(){ window.scrollTo({top:0, behavior: (fx() && fx().reduced()) ? "auto" : "smooth"}); });
-$("subSel").addEventListener("change", function(e){ state.sub = e.target.value; build(); });
-var qt; $("q").addEventListener("input", function(e){ clearTimeout(qt); qt = setTimeout(function(){ state.q = e.target.value; build(); }, 200); });
+$("allList").addEventListener("toggle", function(){ if ($("allList").open) renderTable(); });
+$("subSel").addEventListener("change", function(e){ state.sub = e.target.value; state.session = null; state.q = ""; $("q").value = ""; build(); });
+var qt; $("q").addEventListener("input", function(e){ clearTimeout(qt); qt = setTimeout(function(){ state.q = e.target.value; state.session = null; build(); }, 200); });
 document.addEventListener("keydown", function(e){
-  var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "SELECT")) return; if (typeof mode !== "undefined" && mode !== "cards") return;
+  var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA")) return; if (mode !== "cards") return;
   var onCard = t && t.id === "card", onBody = t === document.body;
   if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
   else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
@@ -599,32 +828,55 @@ document.addEventListener("keydown", function(e){
 
 /* ===== Practice modes ===== */
 var mode = "cards";
-function norm(s){ return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?]+$/,""); }
-function alts(w){ var a = w.split(/,\s+|\s+or\s+|\s*\/\s*/).map(norm).filter(Boolean); a.unshift(norm(w)); return a; }
-function spellable(c){ return c.w.indexOf("...") < 0 && c.w.length <= 40; }
+function norm(s){ return plainText(s).toLowerCase().replace(/\s+/g," ").trim().replace(/[.!?]+$/,""); }
+function alts(w){
+  var a = [w]; w.split(/,\s+|\s+or\s+|\s*\/\s*/).forEach(function(x){ a.push(x); });
+  a.slice().forEach(function(x){ if (/\(/.test(x)) { a.push(x.replace(/\s*\([^)]*\)\s*/g, " ")); a.push(x.replace(/[()]/g, "")); } });
+  return a.map(norm).filter(function(x, i, b){ return x && b.indexOf(x) === i; });
+}
+function spellable(c){ return !/\.{3}|…|></.test(c.w) && c.d.length <= 40 && c.pos !== "affix"; }
 function rxEsc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+var BE = "(?:be|am|is|are|was|were|been|being)", WHO = "(?:my|your|his|her|its|our|their|the)", ANY = "(?:[a-z']+ ){0,2}[a-z']+";
+var IRR = {go:"go|goes|going|gone|went", have:"have|has|had|having", get:"get|gets|got|getting", give:"give|gives|gave|given|giving", take:"take|takes|took|taken|taking", make:"make|makes|made|making", break:"break|breaks|broke|broken|breaking", keep:"keep|keeps|kept|keeping", come:"come|comes|came|coming", bring:"bring|brings|brought", catch:"catch|catches|caught", fall:"fall|falls|fell|fallen", feel:"feel|feels|felt", find:"find|finds|found", fly:"fly|flies|flew", creep:"creep|crept", dig:"dig|dug", do:"do|does|did|done|doing", hold:"hold|holds|held", know:"know|knows|knew|known", lay:"lay|lays|laid", lead:"lead|leads|led", leave:"leave|leaves|left|leaving", light:"light|lights|lit", meet:"meet|meets|met", pay:"pay|pays|paid", reap:"reap|reaps|reaped", ring:"ring|rang|rung", run:"run|runs|ran|running", see:"see|sees|saw|seen", shoot:"shoot|shot", spend:"spend|spent", stand:"stand|stands|stood", tear:"tear|tears|tore|torn", throw:"throw|throws|threw|thrown", wind:"wind|winds|winding|wound", bury:"bury|buried|buries", draw:"draw|draws|drew|drawn", shed:"shed|sheds|shedding", learn:"learn|learned|learnt", put:"put|puts|putting", set:"set|sets|setting", tie:"tie|ties|tied", lie:"lie|lies|lied"};
+function flexRx(w){
+  return w.replace(/\([^)]*\)/g, " ").trim().split(/\s+/).map(function(t, i, a){
+    var x = t.toLowerCase();
+    if (x === "be") return BE;
+    if (/^(your|someone's|somebody's|his|her)$/.test(x)) return "(?:" + WHO + "|" + ANY + ")";
+    if (/^(someone|somebody|something|somebody\/something)$/.test(x)) return ANY;
+    if (IRR[x]) return "(?:" + IRR[x] + ")";
+    if (x.length < 3 || /^(the|and|for|with|from|off|out|not)$/.test(x)) return rxEsc(x);
+    var stem = x.replace(/[ey]$/, "");
+    return rxEsc(stem.length < 3 ? x : stem) + "[a-z]{0,4}";
+  }).join("\\s+");
+}
 function mask(text, c){
-  var parts = c.w.split(/,\s+|\s+or\s+|\s*\/\s*/).concat([c.w]).filter(function(x){ return x.length > 1; }).sort(function(a,b){ return b.length - a.length; });
-  var out = text;
-  parts.forEach(function(p){ out = out.replace(new RegExp(rxEsc(p), "gi"), "_____"); });
+  var out = plainText(text), hit = false;
+  alts(c.d).filter(function(x){ return x.length > 1; }).sort(function(a,b){ return b.length - a.length; }).forEach(function(p){
+    var n = out.replace(new RegExp("(^|[^a-z_])" + rxEsc(p) + "(?![a-z])", "gi"), "$1_____"); if (n !== out) { hit = true; out = n; }
+  });
+  if (!hit) alts(c.d).forEach(function(p){ if (!hit) { var n = out.replace(new RegExp("(^|[^a-z_])" + flexRx(p) + "(?![a-z])", "i"), "$1_____"); if (n !== out) { hit = true; out = n; } } });
   return out;
 }
 function setMode(m){
   mode = m;
-  [["cards","m-cards","sec-cards"],["spell","m-spell","sec-spell"],["speed","m-speed","sec-speed"]].forEach(function(x){
+  [["cards","m-cards","sec-cards"],["spell","m-spell","sec-spell"],["speed","m-speed","sec-speed"],["practice","m-practice","sec-practice"]].forEach(function(x){
     $(x[1]).setAttribute("aria-selected", String(x[0] === m)); $(x[2]).hidden = x[0] !== m;
   });
   $("allList").hidden = m !== "cards";
   if (m !== "speed") stopSpeed(false);
   if (m === "spell") startSpell();
   if (m === "speed") resetSpeed();
+  if (m === "practice") startPractice();
 }
 $("m-cards").addEventListener("click", function(){ setMode("cards"); });
 $("m-spell").addEventListener("click", function(){ setMode("spell"); });
 $("m-speed").addEventListener("click", function(){ setMode("speed"); });
+$("m-practice").addEventListener("click", function(){ setMode("practice"); });
 
 /* Spelling */
-var sp = {list:[], i:0, shown:0, tries:0, right:0, done:0, locked:false};
+function spReveal(){ $("spClue").hidden = false; $("spEx").hidden = !$("spEx").textContent; }
+var sp = {listen:false, list:[], i:0, shown:0, tries:0, right:0, done:0, locked:false};
 function startSpell(){
   sp.list = shuffled(state.deck.filter(spellable)); sp.i = 0; sp.right = 0; sp.done = 0;
   $("spGroup").textContent = "Spelling: " + $("groupName").textContent;
@@ -642,13 +894,15 @@ function showSpell(){
   var c = sp.list[sp.i]; sp.shown = 0; sp.tries = 0; sp.locked = false;
   $("spCounter").textContent = (sp.i + 1) + " / " + sp.list.length;
   $("spPos").textContent = c.pos || "word"; $("spPos").hidden = !c.pos;
-  var a = c.w.split(/,\s+|\s+or\s+|\s*\/\s*/);
-  $("spLen").textContent = a.length > 1 ? "Any one of " + a.length + " answers is fine" : c.w.length + " characters" + (c.w.indexOf(" ") >= 0 ? ", " + c.w.split(" ").length + " words" : "");
+  var a = c.d.split(/,\s+|\s+or\s+|\s*\/\s*/);
+  $("spLen").textContent = a.length > 1 ? "Any one of " + a.length + " answers is fine" : c.d.length + " characters" + (c.d.indexOf(" ") >= 0 ? ", " + c.d.split(" ").length + " words" : "");
   var clue = c.m ? mask(c.m, c) : "";
   if (c.pl) clue = (c.pll === "avoid" ? "Correct this: " : "Better word for: ") + c.pl + (clue ? ". " + clue : "");
   $("spClue").textContent = clue || "Type the word.";
   var ex = c.ex.length ? mask(c.ex[0], c) : "";
-  $("spEx").textContent = ex; $("spEx").hidden = !ex || ex === c.ex[0];
+  ex = ex === plainText(c.ex[0] || "") ? "" : ex;
+  $("spEx").textContent = ex; $("spEx").hidden = !ex || sp.listen; $("spClue").hidden = sp.listen;
+  if (sp.listen) setTimeout(function(){ if (mode === "spell" && sp.list[sp.i] === c) speak(c); }, 250);
   $("spLetters").textContent = ""; $("spFb").textContent = ""; $("spFb").className = "fb";
   var inp = $("spInput"); inp.value = ""; inp.className = "typein"; inp.placeholder = "Type, then press Enter";
   fxText($("spCheck"), "Check");
@@ -656,13 +910,13 @@ function showSpell(){
   try { inp.focus({preventScroll:true}); } catch (e) {}
 }
 function spLettersShow(){
-  var w = sp.list[sp.i].w, out = "";
+  var w = sp.list[sp.i].d, out = "";
   for (var k = 0; k < w.length; k++) out += (k < sp.shown || w[k] === " " || w[k] === ",") ? w[k] : "_";
   $("spLetters").textContent = out;
 }
 $("spHint").addEventListener("click", function(){
   if (!sp.list.length || sp.locked) return;
-  var w = sp.list[sp.i].w; sp.shown = Math.min(w.length, sp.shown + 1);
+  var w = sp.list[sp.i].d; sp.shown = Math.min(w.length, sp.shown + 1);
   while (sp.shown < w.length && w[sp.shown - 1] === " ") sp.shown++;
   spLettersShow(); $("spInput").focus();
 });
@@ -670,24 +924,26 @@ function spNext(){ sp.i++; if (sp.i >= sp.list.length) { sp.list = shuffled(sp.l
 function spCheck(){
   if (!sp.list.length) return;
   var c = sp.list[sp.i], inp = $("spInput"), fb = $("spFb"), v = norm(inp.value);
-  if (sp.locked) { if (v === norm(c.w)) { spNext(); } else { inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); fb.textContent = "Copy the answer exactly to continue: " + c.w; } return; }
+  if (sp.locked) { if (alts(c.d).indexOf(v) >= 0) { spNext(); } else { inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); fb.textContent = "Copy the answer exactly to continue: " + c.d; } return; }
   if (!v) return;
-  if (alts(c.w).indexOf(v) >= 0) {
+  if (alts(c.d).indexOf(v) >= 0) {
     sp.done++; if (sp.tries === 0 && sp.shown === 0) sp.right++;
-    inp.className = "typein ok pop"; fb.className = "fb ok"; fb.textContent = "Correct. " + c.w;
+    inp.className = "typein ok pop"; fb.className = "fb ok"; fb.textContent = "Correct. " + c.d; spReveal();
+    if (sp.tries === 0 && sp.shown === 0) setMark(c, "known");
     $("spScore").textContent = "Right first time: " + sp.right + " of " + sp.done;
     sp.locked = true; inp.blur();
     if (fx()) fx().check(inp.parentNode);
-    setTimeout(function(){ if (sp.list[sp.i] === c) spNext(); }, 900);
+    setTimeout(function(){ if (sp.list[sp.i] === c) spNext(); }, sp.listen ? 2200 : 900);
     return;
   }
   sp.tries++;
-  marks[kid(c)] = "learning"; save();
+  setMark(c, "learning");
   inp.className = "typein bad"; void inp.offsetWidth; inp.classList.add("shake");
   fb.className = "fb bad";
   if (sp.tries >= 3) {
+    spReveal();
     sp.done++; sp.locked = true;
-    fb.innerHTML = 'The answer is <span class="answer">' + esc(c.w) + '</span>. Type it once to continue.';
+    fb.innerHTML = 'The answer is <span class="answer">' + esc(c.d) + '</span>. Type it once to continue.';
     inp.value = ""; inp.placeholder = "Type the answer"; fxText($("spCheck"), "Continue");
   } else {
     fb.textContent = "Not quite. " + (3 - sp.tries) + (3 - sp.tries === 1 ? " try" : " tries") + " left. Use Show a letter if you are stuck.";
@@ -695,14 +951,20 @@ function spCheck(){
 }
 $("spCheck").addEventListener("click", function(){ if (sp.locked && $("spFb").className === "fb ok") return; spCheck(); });
 $("spInput").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); if (sp.locked && $("spFb").className === "fb ok") return; spCheck(); } });
-$("spSkip").addEventListener("click", function(){ if (!sp.list.length) return; var c = sp.list[sp.i]; marks[kid(c)] = "learning"; save(); sp.done++; spNext(); });
+$("spSkip").addEventListener("click", function(){ if (!sp.list.length) return; var c = sp.list[sp.i]; setMark(c, "learning"); sp.done++; spNext(); });
+function setListen(on){ sp.listen = on; $("spModeClue").setAttribute("aria-pressed", String(!on)); $("spModeEar").setAttribute("aria-pressed", String(on)); $("spPlay").hidden = !on; showSpell(); }
+$("spModeClue").addEventListener("click", function(){ setListen(false); });
+$("spModeEar").addEventListener("click", function(){ setListen(true); });
+$("spSay").addEventListener("click", function(){ if (sp.list.length) speak(sp.list[sp.i]); });
+$("spSlow").addEventListener("click", function(){ if (sp.list.length) speak(sp.list[sp.i], true); });
+if (!canSpeak) $("spModeEar").hidden = true;
 
 /* Speed challenge */
 var BESTKEY = "ielts-speed-best-v1", best = {};
 try { best = JSON.parse(localStorage.getItem(BESTKEY) || "{}") || {}; } catch (e) { best = {}; }
 var spd = {dur:60, left:60, timer:null, pool:[], cur:null, score:0, chars:0, typed:0, errs:0, missed:[], running:false};
 function speedKey(){ return state.q ? "search" : state.part + "|" + state.sub + "|" + spd.dur; }
-function speedPool(){ return state.deck.filter(function(c){ return c.w.indexOf("...") < 0 && c.w.length <= 24; }); }
+function speedPool(){ return state.deck.filter(function(c){ return spellable(c) && c.d.length <= 24; }); }
 function resetSpeed(){
   stopSpeed(false);
   spd.pool = speedPool();
@@ -727,7 +989,7 @@ function pickWord(){
   spd.cur = c; drawTarget("");
 }
 function drawTarget(v){
-  var w = spd.cur.w, ok = 0, nv = v.replace(/[’‘]/g,"'"), nw = w.replace(/[’‘]/g,"'");
+  var w = spd.cur.d, ok = 0, nv = v.replace(/[’‘]/g,"'"), nw = w.replace(/[’‘]/g,"'");
   while (ok < nv.length && ok < nw.length && nv[ok].toLowerCase() === nw[ok].toLowerCase()) ok++;
   var bad = nv.length > ok;
   $("spdTarget").innerHTML = '<span class="done">' + esc(w.slice(0, ok)) + '</span>' + (bad ? '<span class="err">' + esc(w.slice(ok, ok + 1) || " ") + '</span>' + esc(w.slice(ok + 1)) : esc(w.slice(ok)));
@@ -753,7 +1015,7 @@ function stopSpeed(show){
   if (spd.timer) { clearInterval(spd.timer); spd.timer = null; }
   if (!spd.running) return; spd.running = false;
   if (!show) return;
-  if (spd.cur && $("spdInput").value) spd.missed.push(spd.cur.w);
+  if (spd.cur && $("spdInput").value) spd.missed.push(spd.cur.d);
   var used = (spd.dur - Math.max(spd.left, 0)) / 60, wpm = used > 0 ? Math.round(spd.chars / 5 / used) : 0;
   var acc = spd.typed ? Math.round((spd.typed - spd.errs) / spd.typed * 100) : 100;
   var k = speedKey(), prev = best[k], isBest = !prev || spd.score > prev.score;
@@ -776,22 +1038,150 @@ $("spdInput").addEventListener("input", function(e){
   var inp = e.target, v = inp.value;
   if (e.inputType && e.inputType.indexOf("insert") === 0) spd.typed++;
   var bad = drawTarget(v);
-  if (bad && e.inputType && e.inputType.indexOf("insert") === 0) { spd.errs++; if (spd.missed.indexOf(spd.cur.w) < 0) spd.missed.push(spd.cur.w); }
+  if (bad && e.inputType && e.inputType.indexOf("insert") === 0) { spd.errs++; if (spd.missed.indexOf(spd.cur.d) < 0) spd.missed.push(spd.cur.d); }
   inp.classList.toggle("bad", bad);
-  if (norm(v) === norm(spd.cur.w)) {
-    spd.score++; spd.chars += spd.cur.w.length + 1;
+  if (norm(v) === norm(spd.cur.d)) {
+    spd.score++; spd.chars += spd.cur.d.length + 1;
     $("spdScore").textContent = spd.score;
     var s = $("spdScore"); s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop");
     inp.value = ""; inp.classList.remove("bad"); pickWord();
   }
 });
 
+/* ===== Word practice: meaning, gap, match, upgrade ===== */
+var pr = {want:"meaning", type:"meaning", qs:[], i:0, right:0, missed:[], pick:null, left:0};
+function hasWord(text, w){ return new RegExp("(^|[^a-z])" + rxEsc(w) + "(?![a-z])", "i").test(plainText(text)); }
+function blank(text, w){ return plainText(text).replace(new RegExp("(^|[^a-z])" + rxEsc(w) + "(?![a-z])", "gi"), "$1_____"); }
+function keyWords(s){ return (s.toLowerCase().match(/[a-z]{5,}/g) || []).filter(function(x){ return !/^(someone|something|which|their|there|about|without|people|person|thing|informal|formal|being|because|other|using|things|often|ladder|topic|level|academic|sublist|pattern)$/.test(x); }); }
+function clashes(a, b){
+  if (a.wk === b.wk || a.wk.slice(0, 5) === b.wk.slice(0, 5) || a.m === b.m) return true;
+  var ka = keyWords(a.m + " " + a.d), kb = keyWords(b.m + " " + b.d);
+  return ka.some(function(x){ return kb.some(function(y){ return x.slice(0, 5) === y.slice(0, 5); }); });
+}
+function hasMeaning(c){ return "F78".indexOf(c.p) >= 0 && c.pos !== "affix" && c.m.length > 8; }
+function canGap(c){ return c.ex.length && c.pos !== "affix" && c.d.length <= 32 && c.d.indexOf("...") < 0 && c.p !== "3" && hasWord(c.ex[0], c.d) && c.ex[0].length > c.d.length + 8; }
+function pairOf(c){ return canGap(c) && c.col.filter(function(x){ return hasWord(x, c.d) && x.length > c.d.length + 2; })[0]; }
+function upWord(c){ if (!c.pl || /^be /i.test(c.pl) || c.d.length > 30 || c.pll === "avoid" || c.pl.toLowerCase() === c.wk || !c.ex.length) return ""; return alts(c.d).filter(function(a){ return hasWord(c.ex[0], a); }).sort(function(a,b){ return b.length - a.length; })[0] || ""; }
+var FITS = {meaning:hasMeaning, gap:canGap, match:pairOf, upgrade:upWord};
+function kindOf(c){ return /ly$/.test(c.wk) && c.d.indexOf(" ") < 0 ? "adv" : /^to /i.test(c.m) ? "verb" : /^(a|an|the) /i.test(c.m) ? "noun" : c.p === "1" || c.p === "2" ? "p" + c.p : "adj"; }
+function optText(c){ return c.p === "7" ? c.d[0].toLowerCase() + c.d.slice(1) : c.d; }
+function wrongFor(c, test){
+  var near = shuffled(state.deck), far = shuffled(DECKALL), out = [], loose = false, kind = c.d.indexOf(" ") >= 0;
+  var take = function(x){ if (out.length < 3 && test(x) && (pr.type === "meaning" || loose || kindOf(x) === kindOf(c)) && (x.d.indexOf(" ") >= 0) === kind && !clashes(c, x) && !out.some(function(o){ return clashes(o, x); })) out.push(x); };
+  if (pr.type === "meaning") near.forEach(take);
+  for (var i = 0; i < far.length && out.length < 3; i++) if (pr.type === "meaning" || !groupsOf(far[i]).some(function(s){ return inSub(c, s); })) take(far[i]);
+  if (out.length < 3) { loose = true; far.forEach(take); }
+  return out;
+}
+function startPractice(){
+  pr.type = pr.want === "meaning" && !state.deck.some(hasMeaning) && state.deck.some(canGap) ? "gap" : pr.want;
+  var fit = FITS[pr.type], seen = {}, uniq = function(c){ return fit(c) && !seen[c.wk] && (seen[c.wk] = 1); };
+  pr.pool = state.deck.filter(uniq); pr.i = 0; pr.right = 0; pr.missed = []; pr.pick = null; pr.done = false;
+  pr.qs = shuffled(pr.pool).slice(0, pr.type === "match" ? 5 : 10);
+  document.querySelectorAll("[data-pt]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-pt") === pr.type)); });
+  $("prGroup").textContent = "Practice: " + setName();
+  $("prEnd").hidden = true; $("prBody").hidden = false; $("prNote").textContent = "";
+  if (pr.qs.length < (pr.type === "match" ? 3 : 1)) {
+    $("prCounter").textContent = "";
+    $("prBody").innerHTML = '<p class="clue">' + (pr.type === "upgrade" ? "This exercise needs words with a basic form. Choose Formal words or Part 1." : pr.type === "meaning" ? "This exercise works with Formal words, Part 7 and Part 8." : "There are not enough words in this set. Choose another set or group.") + '</p>';
+    return;
+  }
+  if (pr.type === "match") showMatch(); else showQ();
+}
+function showQ(){
+  var c = pr.qs[pr.i], h = "";
+  pr.locked = false; $("prNote").textContent = "";
+  $("prCounter").textContent = (pr.i + 1) + " / " + pr.qs.length;
+  if (pr.type === "upgrade") {
+    var w = upWord(c), parts = blank(c.ex[0], w).replace(/\b([Aa])n? (?=_____)/g, function(m, a){ return a + (/^[aeiou]/i.test(c.pl) ? "n " : " "); }).split("_____");
+    h = '<p class="label">Replace the marked word with a stronger one</p><p class="clue" style="font-weight:400">' + parts.map(esc).join('<mark>' + esc(c.pl) + '</mark>') + '</p>' +
+      '<div class="hintline"><span>Starts with ' + esc(w[0]) + ', ' + w.length + ' characters</span></div>' +
+      '<label class="vh" for="upIn">Stronger word</label><input class="typein" id="upIn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the stronger word">' +
+      '<div class="actions" style="margin-top:0"><button class="fbtn primary" type="button" id="upGo">Check</button></div>';
+    $("prBody").innerHTML = h;
+    var check = function(){
+      if (pr.locked) { nextQ(); return; }
+      var v = norm($("upIn").value); if (!v) return;
+      var ok = alts(c.d).indexOf(v) >= 0;
+      $("upIn").className = "typein " + (ok ? "ok" : "bad"); $("upIn").readOnly = true; $("upGo").textContent = "Next";
+      settle(c, ok, "The sentence is: " + c.ex[0]);
+    };
+    $("upGo").addEventListener("click", check);
+    $("upIn").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); check(); } });
+    try { $("upIn").focus({preventScroll:true}); } catch (e) {}
+    return;
+  }
+  var list = shuffled(wrongFor(c, pr.type === "meaning" ? hasMeaning : canGap).concat([c]));
+  h = pr.type === "meaning" ? '<p class="label">Choose the meaning</p><p class="qword">' + esc(c.d) + '</p>' : '<p class="label">Choose the word that fits</p><p class="clue">' + esc(blank(c.ex[0], c.d)) + '</p>';
+  h += '<div class="opts">' + list.map(function(x, i){ return '<button type="button" class="opt" data-i="' + i + '"><span class="key">' + "ABCD"[i] + '</span><span>' + esc(pr.type === "meaning" ? mask(x.m, x) : optText(x)) + '</span></button>'; }).join("") + '</div>' +
+    '<div class="actions" style="margin-top:0"><button class="fbtn primary" type="button" id="qNext" disabled>Next</button></div>';
+  $("prBody").innerHTML = h;
+  $("qNext").addEventListener("click", nextQ);
+  $("prBody").querySelectorAll(".opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      if (pr.locked) return;
+      var ok = list[+b.getAttribute("data-i")] === c;
+      $("prBody").querySelectorAll(".opt").forEach(function(o){ if (list[+o.getAttribute("data-i")] === c) o.classList.add("right"); o.setAttribute("aria-disabled", "true"); });
+      if (!ok) b.classList.add("wrong");
+      settle(c, ok, pr.type === "meaning" ? "Example: " + c.ex[0] : c.d + ": " + c.m);
+      $("qNext").disabled = false; $("qNext").focus();
+    });
+  });
+}
+function settle(c, ok, more){
+  pr.locked = true;
+  if (ok) pr.right++; else { pr.missed.push(c); setMark(c, "learning"); }
+  $("prNote").className = "fb " + (ok ? "ok" : "bad");
+  $("prNote").textContent = (ok ? "Correct. " : "Not quite. ") + more;
+}
+function nextQ(){ pr.i++; if (pr.i >= pr.qs.length) endPractice(pr.qs.length); else showQ(); }
+function showMatch(){
+  var words = shuffled(pr.qs), err = {};
+  pr.left = pr.qs.length; pr.pick = null; $("prCounter").textContent = pr.left + " pairs";
+  $("prBody").innerHTML = '<p class="label">Tap a phrase, then tap its missing word</p><div class="match"><div>' +
+    pr.qs.map(function(c, i){ return '<button type="button" class="opt" data-l="' + i + '" aria-pressed="false">' + esc(blank(pairOf(c), c.d)) + '</button>'; }).join("") + '</div><div>' +
+    words.map(function(c, i){ return '<button type="button" class="opt" data-r="' + i + '">' + esc(c.d) + '</button>'; }).join("") + '</div></div>';
+  var L = $("prBody").querySelectorAll("[data-l]"), R = $("prBody").querySelectorAll("[data-r]");
+  L.forEach(function(b){ b.addEventListener("click", function(){ if (b.classList.contains("right")) return; L.forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); pr.pick = b; }); });
+  R.forEach(function(b){ b.addEventListener("click", function(){
+    if (b.classList.contains("right")) return;
+    if (!pr.pick) { $("prNote").className = "fb"; $("prNote").textContent = "Tap a phrase on the left first."; return; }
+    var c = pr.qs[+pr.pick.getAttribute("data-l")], w = words[+b.getAttribute("data-r")];
+    if (c === w) {
+      [pr.pick, b].forEach(function(x){ x.classList.add("right"); x.setAttribute("aria-disabled", "true"); });
+      pr.pick.setAttribute("aria-pressed", "false"); pr.pick.textContent = pairOf(c); pr.pick = null;
+      $("prNote").className = "fb ok"; $("prNote").textContent = "Correct. " + c.ex[0];
+      if (!err[c.wk]) pr.right++;
+      if (--pr.left === 0) setTimeout(function(){ if (mode === "practice" && pr.type === "match" && pr.left === 0) endPractice(pr.qs.length); }, 1200);
+    } else {
+      if (!err[c.wk]) { err[c.wk] = 1; pr.missed.push(c); setMark(c, "learning"); }
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      $("prNote").className = "fb bad"; $("prNote").textContent = "Those two do not go together. Try another word.";
+    }
+  }); });
+}
+function endPractice(n){
+  pr.done = true; $("prBody").hidden = true; $("prEnd").hidden = false; $("prNote").textContent = ""; $("prCounter").textContent = "";
+  $("prScore").textContent = pr.right + " of " + n + " correct";
+  $("prMissWrap").hidden = !pr.missed.length;
+  $("prMissed").innerHTML = pr.missed.map(function(c){ return "<li><b>" + esc(c.d) + "</b>: " + esc(c.ex[0]) + "</li>"; }).join("");
+}
+document.querySelectorAll("[data-pt]").forEach(function(b){ b.addEventListener("click", function(){ pr.want = b.getAttribute("data-pt"); startPractice(); }); });
+$("prAgain").addEventListener("click", startPractice);
+$("prCopy").addEventListener("click", function(){
+  var names = {meaning:"Choose the meaning", gap:"Fill the gap", match:"Match collocations", upgrade:"Upgrade the word"};
+  copyText(setName() + ". " + names[pr.type] + ": " + $("prScore").textContent + "." + (pr.missed.length ? " Words to review: " + pr.missed.map(function(c){ return c.d; }).join(", ") + "." : ""), "Result copied. Paste it into your class chat.", $("prNote"));
+});
+
 /* keep modes in step with the chosen set */
 var _build = build;
-build = function(){ _build(); if (mode === "spell") startSpell(); if (mode === "speed") resetSpeed(); };
+build = function(){ _build(); if (mode === "spell") startSpell(); if (mode === "speed") resetSpeed(); if (mode === "practice") startPractice(); };
+function openHash(){ var m = readHash(); if (!m) return false; build(); setMode(m); return true; }
+window.addEventListener("hashchange", openHash);
 
 $("total").textContent = DECKALL.length;
-build();
+renderToday();
+if (!openHash()) build();
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });</script>
 <script>
