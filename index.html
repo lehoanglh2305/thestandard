@@ -219,7 +219,7 @@ html.anim-paused .hero-show img{animation-play-state:paused!important}
 .timeline{position:relative;padding-left:32px}
 .timeline::before,.timeline-fill{content:"";position:absolute;left:9px;top:8px;width:3px;border-radius:3px}
 .timeline::before{bottom:8px;background:var(--sand)}
-.timeline-fill{height:0;background:var(--cobalt);transition:height .2s linear}
+.timeline-fill{bottom:8px;background:var(--cobalt);transform:scaleY(0);transform-origin:50% 0;transition:transform .2s linear}
 .role{position:relative;background:var(--paper);border:1px solid var(--sand);border-radius:var(--radiusMd);padding:20px 22px;margin-bottom:16px}
 .role::before{content:"";position:absolute;left:-30px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--cobalt)}
 .role-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
@@ -700,10 +700,12 @@ html.anim-paused .cover *{animation-play-state:paused!important}
 .landed .section-head h2,.landed .contact-copy h2,.landed .enrol-title,.landed .part-title{text-decoration-color:var(--cobalt)}
 
 /* ===== Scroll effects and accent ===== */
-.hero .stamp::before{content:"";width:8px;height:8px;border-radius:50%;background:#f2c230;flex:none;animation:stampPulse 2.2s ease-in-out infinite}
-@keyframes stampPulse{0%,100%{box-shadow:0 0 0 0 rgb(242 194 48 / .6)}50%{box-shadow:0 0 0 7px rgb(242 194 48 / 0)}}
-html.anim-paused .hero .stamp::before,html.anim-paused .route-map .plane{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.hero .stamp::before{animation:none}}
+.hero .stamp{position:relative}
+.hero .stamp::before{content:"";width:8px;height:8px;border-radius:50%;background:#f2c230;flex:none}
+.hero .stamp::after{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#f2c230;opacity:0;animation:stampPulse 2.2s ease-in-out infinite}
+@keyframes stampPulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:0;transform:scale(2.75)}}
+html.anim-paused .hero .stamp::after,html.anim-paused .route-map .plane{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.hero .stamp::after{animation:none}}
 @keyframes heroPar{to{transform:translate3d(0,60px,0)}}
 @supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
   .hero-show{animation:heroPar linear both;animation-timeline:scroll(root);animation-range:0 90vh}
@@ -1017,7 +1019,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 <link rel="stylesheet" href="assets/footer.css?v=20261222b">
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
 <link rel="stylesheet" href="assets/fx.css?v=20261222a">
-<link rel="stylesheet" href="assets/motion.css?v=20261222a">
+<link rel="stylesheet" href="assets/motion.css?v=20261223a">
 </head>
 <body>
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="The Standard">
@@ -1601,71 +1603,128 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   });
 });
 
-/* ---------- Dot halftone hero: three scenes printed as dots. Two hands reach for each other under the copy, then a rider and a domed hall stand either side of it ---------- */
+/* ---------- Dot halftone hero: three scenes printed as dots. Two hands reach for each other under the copy, then a rider and a domed hall stand either side of it.
+   The graphics chip works out and prints every dot (WebGL), so the page itself stays free; without WebGL one still print of the hands is drawn ---------- */
 (function(){
   var cv = document.getElementById('heroDots'); if (!cv || !cv.getContext) return;
   var hero = document.getElementById('home'), copy = hero.querySelector('.hero-copy'), root = document.documentElement;
-  var ctx = cv.getContext('2d');
-  var SRC = {h: 'assets/hero-hands.webp', o: 'assets/contact-overlook.webp', d: 'assets/eng-cobalt-dome-m.webp'};
-  var CUT = {A: ['o', 185, 200, 160, 178], B: ['d', 228, 276, 156, 173]};
   /* hero-hands.webp: the two arms of Michelangelo's The Creation of Adam (public domain), cut from the file
      'Adam's Creation Sistine Chapel ceiling' by Michelangelo JBU33cut.jpg on Wikimedia Commons */
+  var SRC = {h: 'assets/hero-hands.webp', s: 'assets/hero-scenes.webp'};
   /* each hand in the sheet: x, y, width, height, then the fingertip that reaches */
   var HAND = [[0, 0, 801, 194, 798, 75], [809, 0, 743, 228, 2, 148]];
-  var LOOP = 30, LEVELS = [0, .26, .52, .78, 1];
+  /* the rider and the domed hall in hero-scenes.webp, each with a quarter more picture on every side */
+  var CUT = {A: [0, 0, 240, 267], B: [250, 0, 320, 354]};
+  var LOOP = 30, SWAP = 1.6, TOUCH = [3.5, 7.9], CODE = {H: 0, A: 1, B: 2};
   /* what each side shows, and from when: H hands, A rider, B domed hall */
-  var PLAN = [[[0, 'H'], [10, 'A'], [17, 'B'], [27, 'H']], [[0, 'H'], [10.4, 'B'], [19.4, 'A'], [27.4, 'H']]], SWAP = 1.6, TOUCH = [3.5, 7.9];
+  var PLAN = [[[0, 'H'], [10, 'A'], [17, 'B'], [27, 'H']], [[0, 'H'], [10.4, 'B'], [19.4, 'A'], [27.4, 'H']]];
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var F = {}; ['H', 'A', 'B'].forEach(function(n){ var c = document.createElement('canvas'); F[n] = {c: c, x: c.getContext('2d', {willReadFrequently: true}), d: null}; });
-  var imgs = {}, noHands = false, W, H, DPR, step, rowStep, cols, rows, seeds, quiet, ring0, Lay, t = reduce ? 5 : 0, last = 0, running = false, visible = true;
-  var born = reduce ? 9 : 0, ptr = {x: 0, y: 0, tx: 0, ty: 0, on: 0, k: 0}, rings = [];
-  function hash(a, b){ var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
+  var imgs = {}, noHands = false, W, H, DPR, step, rowStep, Lay, count = 0, t = reduce ? 5 : 0, last = 0, running = false, visible = true;
+  var born = reduce ? 9 : 0, ptr = {x: 0, y: 0, tx: 0, ty: 0, on: 0, k: 0}, rings = [], gl, U, box;
   function sm(a, b, x){ x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+
+  var VERT = [
+    'precision highp float;',
+    'attribute vec4 a;', // column, row, how clear of the copy, how far inside the medallion
+    'uniform vec2 wh, cell; uniform float dpr, t, tick, born, pr, half_;',
+    'uniform vec4 z0, z1, hb0, hb1, sb0, sb1, ptr, spark, ring[4], uv[4]; uniform vec2 sc;',
+    'uniform sampler2D pic; varying float vr, vs; varying vec3 vc;',
+    'float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }',
+    'float lum(vec2 p, vec4 b, float bare){ if (p.x <= 0. || p.y <= 0. || p.x >= 1. || p.y >= 1.) return bare; return dot(texture2D(pic, b.xy + p * b.zw).rgb, vec3(.3, .59, .11)); }',
+    'void main(){',
+    '  vec2 P = (a.xy + .5) * cell; float right = step(half_, a.x);',
+    /* now and then a row slips sideways, like a misfed print */
+    '  float slip = hash(vec2(a.y, tick)) > .965 ? floor((hash(vec2(tick, a.y)) - .5) * 8. + .5) : 0.;',
+    '  vec2 c = vec2(a.x - slip, a.y), Q = (c + .5) * cell;',
+    '  float s = .55 * hash(c) + .45 * hash(vec2(a.y * 3.1, 7.7));',
+    '  vec4 z = mix(z0, z1, right); float kind = s < z.z ? z.x : z.y, v;',
+    '  if (kind < .5) v = (.93 - min(lum((Q - hb0.xy) / hb0.zw, uv[0], 1.), lum((Q - hb1.xy) / hb1.zw, uv[1], 1.))) / .62;',
+    '  else {',
+    '    vec4 b = mix(sb0, sb1, right); vec2 q = (Q - b.xy) / (b.zw * mix(sc.x, sc.y, right)) + .5;',
+    '    v = kind < 1.5 ? (.4 - lum(q, uv[2], 1.)) / .3 : (lum(q, uv[3], 0.) - .42) / .32;',
+    '    v = clamp(v, 0., 1.) * a.w;',
+    '  }',
+    '  v = clamp(v, 0., 1.);',
+    '  float e = abs(s - z.z); if (z.z > .001 && z.z < .999 && e < .12) v *= e / .12 * (hash(vec2(a.x + tick, a.y)) > .4 ? 1. : .3);',
+    '  v *= .88 + .12 * sin(t * 3.2 + s * 40.);',
+    /* a soft pool round the pointer, any ring travelling out from a press, and the red spark between the fingertips */
+    '  float lift = max(0., 1. - distance(P, ptr.xy) / pr); lift *= lift * .95 * ptr.z;',
+    '  for (int n = 0; n < 4; n++) lift = max(lift, (1. - abs(distance(P, ring[n].xy) - ring[n].z) / 34.) * .8 * ring[n].w);',
+    '  float ds = length((P - vec2(wh.x * .5, spark.x)) * vec2(1., 1.15)), red = 0.;',
+    '  if (spark.y > 0.) red = max(max(0., 1. - ds / (spark.z * .34)) * 1.1, max(0., 1. - abs(ds - spark.w) / 12.) * .42) * spark.y;',
+    '  v = min(1., v + lift + red) * a.z;',
+    '  float b0 = abs(P.x - wh.x * .5) / (wh.x * .62) * .85 + s * .3; if (born < 1.7) v *= smoothstep(b0, b0 + .4, born);',
+    /* five dot sizes, as a printer has, with a short glide from one to the next */
+    '  float l = v * 3.846, f = floor(l), g = f + smoothstep(.3, .7, l - f);',
+    '  float r = v < .1 ? 0. : g < 1. ? .38 * smoothstep(.1, .2, v) : g < 2. ? mix(.38, .52, g - 1.) : min(1., .52 + (g - 2.) * .25);',
+    '  vr = cell.x * .5 * r * dpr; vs = 2. * vr + 2.;',
+    '  vc = mix(vec3(.043, .165, .42), vec3(.431, .133, .2), max(smoothstep(.06, .18, red), slip != 0. && hash(vec2(a.x, tick)) > .55 ? 1. : 0.));',
+    '  gl_PointSize = vs; gl_Position = r <= 0. ? vec4(2., 2., 0., 1.) : vec4(P.x / wh.x * 2. - 1., 1. - P.y / wh.y * 2., 0., 1.);',
+    '}'].join('\n');
+  var FRAG = 'precision mediump float; varying float vr, vs; varying vec3 vc; void main(){ float k = clamp(vr + .5 - length((gl_PointCoord - .5) * vs), 0., 1.); gl_FragColor = vec4(vc * k, k); }';
+
+  function boot(){
+    try { gl = cv.getContext('webgl', {alpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false}); } catch (err) { gl = null; }
+    if (gl && !gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)) gl = null;
+    if (!gl) return;
+    var pr = gl.createProgram(); [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function(p){ var s = gl.createShader(p[0]); gl.shaderSource(s, p[1]); gl.compileShader(s); gl.attachShader(pr, s); });
+    gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; return; }
+    gl.useProgram(pr); U = {};
+    ['wh', 'cell', 'dpr', 't', 'tick', 'born', 'pr', 'half_', 'z0', 'z1', 'hb0', 'hb1', 'sb0', 'sb1', 'ptr', 'spark', 'ring', 'uv', 'sc'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function(p){ gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+  }
   /* where a line of the copy rests inside the hero, whatever entrance it is still playing */
   function spot(e){
     var x = 0, y = 0, n = e; while (n && n !== hero) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
     return [x, y, x + e.offsetWidth, y + e.offsetHeight];
   }
+  function bxOf(side){ var L = Lay; return side ? W - L.hw * (L.portrait ? .78 : 1) - W * .02 : W * .02 - (L.portrait ? L.hw * .22 : 0); }
   function resize(){
-    DPR = Math.min(2, window.devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
+    DPR = Math.min(W < 1024 ? 3 : 2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    step = W < 1024 ? Math.max(2.9, W / 210) : Math.max(3.7, W / 370); rowStep = step * 1.2;
-    cols = Math.ceil(W / step); rows = Math.ceil(H / rowStep);
-    for (var n in F) { F[n].c.width = cols; F[n].c.height = rows; }
+    var fine = DPR > 1.4; /* sharper screens can hold a finer print */
+    step = W < 1024 ? Math.max(fine ? 2.6 : 2.9, W / 210) : fine ? Math.max(3.3, W / 420) : Math.max(3.7, W / 370); rowStep = step * 1.2;
+    var cols = Math.ceil(W / step), rows = Math.ceil(H / rowStep);
     var portrait = W < 1024 || H > W, hw, hh, cy, low = spot(copy)[3], sc = portrait ? Math.max(.92, W / 560) : W / 1340;
     if (portrait) {
       var top = low + 8, avail = Math.max(120, H - top - 8);
       hh = Math.min(W * .62 * 178 / 160, avail); hw = hh * 160 / 178; cy = top + avail / 2;
     } else { hw = Math.min(W * .34, H * .62); hh = hw * 178 / 160; cy = H * .6; }
-    Lay = {hw: hw, hh: hh, cy: cy, portrait: portrait, low: low, sc: sc, meet: low + Math.max(32 + 72 * sc, portrait ? (H - low) * .44 : 0)};
+    Lay = {hw: hw, hh: hh, cy: cy, portrait: portrait, sc: sc, meet: low + Math.max(32 + 72 * sc, portrait ? (H - low) * .44 : 0)};
+    if (!gl) { draw(); return; }
     /* quiet zone: no dots print on or right beside a line of the copy */
-    var keep = [].map.call(copy.children, spot);
-    seeds = new Float32Array(cols * rows); quiet = new Float32Array(cols * rows); ring0 = new Float32Array(cols * rows);
+    var keep = [].map.call(copy.children, spot), data = new Float32Array(cols * rows * 4), n = 0;
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
-      var k = j * cols + i, x = (i + .5) * step, y = (j + .5) * rowStep, far = 1e3;
-      seeds[k] = .55 * hash(i, j) + .45 * hash(j * 3.1, 7.7);
+      var x = (i + .5) * step, y = (j + .5) * rowStep, far = 1e3;
       for (var n1 = 0; n1 < keep.length; n1++) { var b = keep[n1]; far = Math.min(far, Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3]))); }
-      quiet[k] = sm(12, 30, far);
+      if (far <= 12) continue;
       var u = (x - bxOf(x < W / 2 ? 0 : 1)) / hw, w = (y - cy + hh / 2) / hh;
-      ring0[k] = sm(.62, .4, Math.hypot((u - .5) * 1.05, (w - .5) * .95));
+      data[n++] = i; data[n++] = j; data[n++] = sm(12, 30, far); data[n++] = sm(.62, .4, Math.hypot((u - .5) * 1.05, (w - .5) * .95));
     }
-    draw();
+    count = n / 4;
+    gl.viewport(0, 0, cv.width, cv.height); gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n), gl.STATIC_DRAW);
+    gl.uniform2f(U.wh, W, H); gl.uniform2f(U.cell, step, rowStep); gl.uniform1f(U.dpr, DPR); gl.uniform1f(U.pr, Math.min(170, W * .16)); gl.uniform1f(U.half_, cols / 2);
+    sheet(); draw();
   }
-  function bxOf(side){ var L = Lay; return side ? W - L.hw * (L.portrait ? .78 : 1) - W * .02 : W * .02 - (L.portrait ? L.hw * .22 : 0); }
-  function drawSide(c, name, side, tt){
-    var k = CUT[name], img = imgs[k[0]]; if (!img) return;
-    var L = Lay, ph = side ? Math.PI : 0, a = 2 * Math.PI * tt / 20;
-    var reach = (.022 * Math.sin(a + ph) + .008 * Math.sin(2 * a + 1.3 + ph)) * W;
-    var lift = .014 * Math.sin(a * 2 + .7 + ph) * H, sc = 1 + .05 * Math.sin(a + .9 + ph);
-    var bx = bxOf(side) + (side ? -reach : reach);
-    c.save(); c.scale(cols / W, rows / H);
-    c.translate(bx + L.hw / 2, L.cy + lift); c.scale(sc * (side ? -1 : 1), sc);
-    c.imageSmoothingQuality = 'high';
-    /* a little more of the picture on every side, so its cut edge never drifts into view */
-    var mx = k[3] * .25, my = k[4] * .25;
-    c.drawImage(img, k[1] - mx, k[2] - my, k[3] + 2 * mx, k[4] + 2 * my, -L.hw * .75, -L.hh * .75, L.hw * 1.5, L.hh * 1.5);
-    c.restore();
+  /* every picture, shrunk once to about the size of the dots, on one sheet for the graphics chip */
+  function sheet(){
+    if (!gl || !Lay || !(imgs.h || imgs.s)) return;
+    var px = 1.4 / step, py = 1.4 / rowStep, L = Lay, c = document.createElement('canvas'), x = c.getContext('2d');
+    var parts = [[imgs.h, HAND[0], HAND[0][2] * L.sc, HAND[0][3] * L.sc, '#fff'], [imgs.h, HAND[1], HAND[1][2] * L.sc, HAND[1][3] * L.sc, '#fff'], [imgs.s, CUT.A, L.hw * 1.5, L.hh * 1.5, '#fff'], [imgs.s, CUT.B, L.hw * 1.5, L.hh * 1.5, '#000']], y = 0;
+    parts.forEach(function(p){ p.w = Math.max(8, Math.round(p[2] * px)); p.h = Math.max(8, Math.round(p[3] * py)); p.y = y; y += p.h + 4; });
+    c.width = Math.max.apply(null, parts.map(function(p){ return p.w; })) + 4; c.height = y; x.imageSmoothingQuality = 'high';
+    box = new Float32Array(16);
+    parts.forEach(function(p, n){
+      x.fillStyle = p[4]; x.fillRect(0, p.y, c.width, p.h + 4);
+      if (p[0]) x.drawImage(p[0], p[1][0], p[1][1], p[1][2], p[1][3], 1, p.y + 1, p.w, p.h);
+      box.set([1 / c.width, (p.y + 1) / c.height, p.w / c.width, p.h / c.height], n * 4);
+    });
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.uniform4fv(U.uv, box);
   }
   /* the space between the fingertips: open, closing to a hair twice, then easing back */
   function gapAt(tt){
@@ -1673,75 +1732,50 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
     var k = sm(.3, TOUCH[0], tt) * (1 - .3 * sm(TOUCH[0] + 1, TOUCH[0] + 2.4, tt)) + .3 * sm(TOUCH[1] - 1.8, TOUCH[1], tt);
     return open + (near - open) * k * (1 - sm(10, 12, tt));
   }
-  function drawHand(c, side, tt){
-    var h = HAND[side], img = imgs.h, sc = Lay.sc, gap = gapAt(tt) / 2;
-    var bob = Math.sin(tt * 1.1 + side * 2) * H * .004, tip = W / 2 + (side ? gap : -gap), x = tip - h[4] * sc, y = Lay.meet + bob - h[5] * sc;
-    c.drawImage(img, h[0], h[1], h[2], h[3], x, y, h[2] * sc, h[3] * sc);
-  }
-  function field(name, tt){
-    var f = F[name], c = f.x; c.fillStyle = name === 'B' ? '#000' : '#fff'; c.fillRect(0, 0, cols, rows);
-    if (name === 'H') {
-      c.save(); c.scale(cols / W, rows / H); c.imageSmoothingQuality = 'high'; drawHand(c, 0, tt); drawHand(c, 1, tt); c.restore();
-    } else { drawSide(c, name, 0, tt); drawSide(c, name, 1, tt); }
-    f.d = c.getImageData(0, 0, cols, rows).data;
+  function handBox(side, tt){
+    var h = HAND[side], sc = Lay.sc, gap = gapAt(tt) / 2, tip = W / 2 + (side ? gap : -gap);
+    return [tip - h[4] * sc, Lay.meet + Math.sin(tt * 1.1 + side * 2) * H * .004 - h[5] * sc, h[2] * sc, h[3] * sc];
   }
   /* the hands open the show; without their picture the other two scenes carry it */
-  function ready(){ return imgs.h || noHands && imgs.o && imgs.d; }
+  function ready(){ return imgs.h || noHands && imgs.s; }
   function stage(side, tt){
     var p = PLAN[side], n = p.length - 1; while (n > 0 && tt < p[n][0]) n--;
     var now = p[n][1], was = n ? p[n - 1][1] : now;
     if (!imgs.h) { if (now === 'H') now = 'A'; if (was === 'H') was = 'A'; }
-    return {now: now, was: was, m: now === was ? 1 : sm(p[n][0], p[n][0] + SWAP, tt)};
+    if (!imgs.s) now = was = 'H';
+    return [CODE[now], CODE[was], now === was ? 1 : sm(p[n][0], p[n][0] + SWAP, tt), 0];
   }
   function draw(){
     if (!W || !Lay || !ready()) return;
-    var tt = ((t % LOOP) + LOOP) % LOOP, st = [stage(0, tt), stage(1, tt)], need = {};
-    st.forEach(function(z){ need[z.now] = 1; if (z.m < 1) need[z.was] = 1; });
-    for (var n in need) field(n, tt);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-    var grow = born < 1.7, midX = W / 2, far = W * .62, PR = Math.min(170, W * .16), near = ptr.k > .01 || rings.length;
-    var R = step * .5, tick = Math.floor(tt * 7), half = cols / 2, my = Lay.meet;
+    if (!gl) { still(); return; }
+    var tt = ((t % LOOP) + LOOP) % LOOP, L = Lay, a = 2 * Math.PI * tt / 20, sc = [], q;
+    gl.uniform1f(U.t, tt); gl.uniform1f(U.tick, Math.floor(tt * 7)); gl.uniform1f(U.born, born);
+    [0, 1].forEach(function(side){
+      var ph = side ? Math.PI : 0, reach = (.022 * Math.sin(a + ph) + .008 * Math.sin(2 * a + 1.3 + ph)) * W;
+      sc[side] = 1 + .05 * Math.sin(a + .9 + ph);
+      gl.uniform4fv(U['z' + side], stage(side, tt)); gl.uniform4fv(U['hb' + side], handBox(side, tt));
+      gl.uniform4f(U['sb' + side], bxOf(side) + (side ? -reach : reach) + L.hw / 2, L.cy + .014 * Math.sin(a * 2 + .7 + ph) * H, L.hw * (side ? -1.5 : 1.5), L.hh * 1.5);
+    });
+    gl.uniform2f(U.sc, sc[0], sc[1]); gl.uniform4f(U.ptr, ptr.x, ptr.y, ptr.k, 0);
     /* the spark: when the fingertips all but meet, dots flare in wine red and a ring runs out */
-    var sp = -1; if (!reduce && imgs.h) TOUCH.forEach(function(q){ if (tt >= q - .15 && tt < q + 1.5) sp = tt - q + .15; });
-    var spR = Math.min(120, W * .13), spK = sp < 0 ? 0 : sm(0, .18, sp) * (1 - sm(.5, 1.5, sp)), spO = sp * spR * 1.7;
-    var navy = new Path2D(), wine = new Path2D();
-    for (var j = 0; j < rows; j++) {
-      var shift = hash(j, tick) > .965 ? Math.round((hash(tick, j) - .5) * 8) : 0, y = (j + .5) * rowStep;
-      for (var i = 0; i < cols; i++) {
-        var si = Math.min(cols - 1, Math.max(0, i - shift)), k = j * cols + si, k0 = j * cols + i, qz = quiet[k0];
-        if (qz <= 0) continue;
-        var z = st[i < half ? 0 : 1], s = seeds[k], name = s < z.m ? z.now : z.was, x = (i + .5) * step, lift = near ? swell(x, y, PR) : 0, red = 0;
-        if (spK > 0) {
-          var ds = Math.hypot(x - midX, (y - my) * 1.15);
-          if (ds < spO + 30) { red = Math.max(ds < spR * .34 ? (1 - ds / (spR * .34)) * spK * 1.1 : 0, Math.abs(ds - spO) < 12 ? (1 - Math.abs(ds - spO) / 12) * .42 * spK : 0); }
-        }
-        var d = F[name].d, p = k * 4, lum = (.3 * d[p] + .59 * d[p + 1] + .11 * d[p + 2]) / 255;
-        var v = Math.min(1, Math.max(0, name === 'H' ? (.93 - lum) / .62 : name === 'B' ? (lum - .42) / .32 : (.4 - lum) / .3));
-        if (v <= 0 && lift <= 0 && red <= .05) continue;
-        if (name !== 'H') v *= ring0[k0];
-        var edge = Math.abs(s - z.m);
-        if (z.m > .001 && z.m < .999 && edge < .12) v *= edge / .12 * (hash(i + tick, j) > .4 ? 1 : .3);
-        v *= .88 + .12 * Math.sin(tt * 3.2 + s * 40);
-        v = Math.min(1, Math.max(0, v) + lift + red) * qz;
-        if (grow) { var b0 = Math.abs(x - midX) / far * .85 + s * .3; v *= sm(b0, b0 + .4, born); }
-        var q = 0;
-        for (var l = LEVELS.length - 1; l >= 0; l--) if (v >= LEVELS[l] - .13) { q = LEVELS[l]; break; }
-        if (q <= 0) continue;
-        var r = R * (q < .3 ? .38 : q), P = red > .12 || shift !== 0 && hash(i, tick) > .55 ? wine : navy;
-        P.moveTo(x + r, y); P.arc(x, y, r, 0, 6.2832);
-      }
-    }
-    ctx.fillStyle = '#0b2a6b'; ctx.fill(navy); ctx.fillStyle = '#6e2233'; ctx.fill(wine);
+    var sp = -1; if (!reduce && imgs.h) TOUCH.forEach(function(k){ if (tt >= k - .15 && tt < k + 1.5) sp = tt - k + .15; });
+    var spR = Math.min(120, W * .13); gl.uniform4f(U.spark, L.meet, sp < 0 ? 0 : sm(0, .18, sp) * (1 - sm(.5, 1.5, sp)), spR, sp * spR * 1.7);
+    var rg = new Float32Array(16); rings.forEach(function(r, n){ if (n < 4) rg.set([r.x, r.y, r.r, r.a], n * 4); }); gl.uniform4fv(U.ring, rg);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, count);
   }
-  /* how much a dot swells: a soft pool round the pointer, plus any ring travelling out from a press */
-  function swell(x, y, PR){
-    var a = 0, d;
-    if (ptr.k > .01) { d = Math.hypot(x - ptr.x, y - ptr.y) / PR; if (d < 1) a = (1 - d) * (1 - d) * .95 * ptr.k; }
-    for (var n = 0; n < rings.length; n++) {
-      d = Math.abs(Math.hypot(x - rings[n].x, y - rings[n].y) - rings[n].r) / 34;
-      if (d < 1) a = Math.max(a, (1 - d) * .8 * rings[n].a);
+  /* no WebGL: one still print of the two hands */
+  function still(){
+    var x = cv.getContext('2d'), cols = Math.ceil(W / step), rows = Math.ceil(H / rowStep), c = document.createElement('canvas'), f = c.getContext('2d');
+    if (!x || !imgs.h) return;
+    c.width = cols; c.height = rows; f.fillStyle = '#fff'; f.fillRect(0, 0, cols, rows); f.scale(cols / W, rows / H); f.imageSmoothingQuality = 'high';
+    HAND.forEach(function(h, n){ var b = handBox(n, 5); f.drawImage(imgs.h, h[0], h[1], h[2], h[3], b[0], b[1], b[2], b[3]); });
+    var d = f.getImageData(0, 0, cols, rows).data, keep = [].map.call(copy.children, spot);
+    x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H); x.fillStyle = '#0b2a6b';
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+      var p = (j * cols + i) * 4, v = Math.min(1, (.93 - (.3 * d[p] + .59 * d[p + 1] + .11 * d[p + 2]) / 255) / .62), X = (i + .5) * step, Y = (j + .5) * rowStep;
+      if (v < .13 || keep.some(function(b){ return X > b[0] - 14 && X < b[2] + 14 && Y > b[1] - 14 && Y < b[3] + 14; })) continue;
+      x.beginPath(); x.arc(X, Y, step * .5 * Math.max(.38, v), 0, 6.2832); x.fill();
     }
-    return a;
   }
   function advance(dt){
     if (born < 1.7) born += dt;
@@ -1749,10 +1783,10 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
     ptr.x += (ptr.tx - ptr.x) * e; ptr.y += (ptr.ty - ptr.y) * e; ptr.k += (ptr.on - ptr.k) * e;
     rings = rings.filter(function(q){ q.r += dt * 620; q.a = Math.max(0, 1 - q.r / 640); return q.a > .02; });
   }
-  function moving(){ return !reduce && visible && !root.classList.contains('anim-paused') && !root.classList.contains('intro-on') && !document.hidden; }
+  function moving(){ return gl && !reduce && visible && !root.classList.contains('anim-paused') && !root.classList.contains('intro-on') && !document.hidden; }
   function loop(now){
     if (!moving()) { running = false; return; }
-    if (now - last > 30) { var dt = Math.min(.1, (now - last) / 1000); last = now; if (ready()) { t += dt; advance(dt); draw(); } } // about 30 drawings a second is enough for a slow scene
+    if (now - last > 10) { var dt = Math.min(.1, (now - last) / 1000); last = now; if (ready()) { t += dt; advance(dt); draw(); } } // screens faster than 100 pictures a second get every other one
     requestAnimationFrame(loop);
   }
   function kick(){ if (!running && moving()) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
@@ -1764,7 +1798,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   hero.addEventListener('pointerdown', function(e){ if (!moving() || rings.length > 3) return; var r = cv.getBoundingClientRect(); rings.push({x: e.clientX - r.left, y: e.clientY - r.top, r: 0, a: 1}); }, {passive: true});
   Object.keys(SRC).forEach(function(key){
     var im = new Image(); im.decoding = 'async';
-    im.onload = function(){ imgs[key] = im; draw(); kick(); };
+    im.onload = function(){ imgs[key] = im; sheet(); draw(); kick(); };
     im.onerror = function(){ if (!im.dataset.retry) { im.dataset.retry = '1'; im.src = SRC[key] + '?r=' + Date.now(); } else if (key === 'h') { noHands = true; draw(); } };
     im.src = SRC[key];
   });
@@ -1776,8 +1810,10 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
     if (root.classList.contains('anim-paused')) { born = 9; ptr.on = ptr.k = 0; rings = []; draw(); } // paused: show the finished print
     kick();
   }).observe(root, {attributes: true, attributeFilter: ['class']});
+  cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); gl = null; running = false; });
+  cv.addEventListener('webglcontextrestored', function(){ boot(); resize(); kick(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
-  resize();
+  boot(); resize();
 })();
 /* ---------- Pause or play the hero animation (WCAG 2.2.2) ---------- */
 var art = document.getElementById('heroArt'), animBtn = document.getElementById('animToggle');
@@ -1850,15 +1886,15 @@ if ('IntersectionObserver' in window){
 var nav = document.getElementById('nav'), bar = document.getElementById('scrollProgress');
 var tl = document.getElementById('timeline'), fill = document.getElementById('timelineFill'), toTop = document.getElementById('toTop');
 var cssProgress = window.CSS && CSS.supports && CSS.supports('(animation-timeline: scroll()) and (animation-range: entry)') && !reduce;
-var ticking = false;
+var ticking = false, fillK = -1;
 function onFrame(){
   ticking = false;
-  var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+  /* read everything first, then write, so the browser lays the page out once */
+  var y = window.scrollY, h = cssProgress ? 0 : document.documentElement.scrollHeight - window.innerHeight;
+  var r = tl.getBoundingClientRect(), len = r.height - 16, k = len > 0 ? Math.max(0, Math.min(1, (window.innerHeight * 0.6 - r.top) / len)) : 0;
   nav.classList.toggle('scrolled', y > 8);
   if(!cssProgress) bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
-  var r = tl.getBoundingClientRect(), mid = window.innerHeight * 0.6;
-  var px = Math.max(0, Math.min(r.height - 16, mid - r.top));
-  fill.style.height = px + 'px';
+  if(k !== fillK){ fillK = k; fill.style.transform = 'scaleY(' + k.toFixed(4) + ')'; }
   toTop.classList.toggle('show', y > window.innerHeight * 1.2);
 }
 window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onFrame); } }, { passive: true });
@@ -2031,7 +2067,7 @@ cover.addEventListener('pointerdown',function(e){
   });
 })();
 </script>
-<script src="assets/fx.js?v=20261214b" defer></script>
-<script src="assets/motion.js?v=20261222a" defer></script>
+<script src="assets/fx.js?v=20261223a" defer></script>
+<script src="assets/motion.js?v=20261223a" defer></script>
 </body>
 </html>

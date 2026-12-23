@@ -60,6 +60,9 @@ html.anim-paused::view-transition-group(*), html.anim-paused::view-transition-ol
   }
 }
 
+/* ---------- endless animations rest while off screen (motion.js sets the class) ---------- */
+.mo-rest, .mo-rest::before, .mo-rest::after, svg.mo-rest * { animation-play-state: paused !important; }
+
 /* ---------- reveal on scroll ---------- */
 .mo .mo-r { opacity: 0; transform: translateY(14px); }
 .mo .mo-r.mo-v {
