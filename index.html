@@ -1613,6 +1613,11 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   var born = reduce ? 9 : 0, ptr = {x: 0, y: 0, tx: 0, ty: 0, on: 0, k: 0}, rings = [];
   function hash(a, b){ var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
   function sm(a, b, x){ x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  /* where a line of the copy rests inside the hero, whatever entrance it is still playing */
+  function spot(e){
+    var x = 0, y = 0, n = e; while (n && n !== hero) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return [x, y, x + e.offsetWidth, y + e.offsetHeight];
+  }
   function resize(){
     DPR = Math.min(2, window.devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
@@ -1620,15 +1625,14 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
     step = W < 1024 ? Math.max(2.9, W / 210) : Math.max(3.7, W / 370); rowStep = step * 1.2;
     cols = Math.ceil(W / step); rows = Math.ceil(H / rowStep);
     for (var n in F) { F[n].c.width = cols; F[n].c.height = rows; }
-    var hr = hero.getBoundingClientRect(), cr = copy.getBoundingClientRect();
-    var portrait = W < 1024 || H > W, hw, hh, cy, low = cr.bottom - hr.top, sc = portrait ? Math.max(.92, W / 560) : W / 1340;
+    var portrait = W < 1024 || H > W, hw, hh, cy, low = spot(copy)[3], sc = portrait ? Math.max(.92, W / 560) : W / 1340;
     if (portrait) {
       var top = low + 8, avail = Math.max(120, H - top - 8);
       hh = Math.min(W * .62 * 178 / 160, avail); hw = hh * 160 / 178; cy = top + avail / 2;
     } else { hw = Math.min(W * .34, H * .62); hh = hw * 178 / 160; cy = H * .6; }
     Lay = {hw: hw, hh: hh, cy: cy, portrait: portrait, low: low, sc: sc, meet: low + Math.max(32 + 72 * sc, portrait ? (H - low) * .44 : 0)};
     /* quiet zone: no dots print on or right beside a line of the copy */
-    var keep = [].map.call(copy.children, function(e){ var b = e.getBoundingClientRect(); return [b.left - hr.left, b.top - hr.top, b.right - hr.left, b.bottom - hr.top]; });
+    var keep = [].map.call(copy.children, spot);
     seeds = new Float32Array(cols * rows); quiet = new Float32Array(cols * rows); ring0 = new Float32Array(cols * rows);
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
       var k = j * cols + i, x = (i + .5) * step, y = (j + .5) * rowStep, far = 1e3;
@@ -1756,7 +1760,8 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
     im.onerror = function(){ if (!im.dataset.retry) { im.dataset.retry = '1'; im.src = SRC[key] + '?r=' + Date.now(); } else if (key === 'h') { noHands = true; draw(); } };
     im.src = SRC[key];
   });
-  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(resize, 120); });
+  var rt, again = function(){ clearTimeout(rt); rt = setTimeout(resize, 120); }; window.addEventListener('resize', again);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(again); [].forEach.call(copy.children, function(e){ ro.observe(e); }); } // fonts arriving or a change of language move the lines the dots keep clear of
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; kick(); }).observe(hero);
   document.addEventListener('visibilitychange', kick);
   new MutationObserver(function(){
