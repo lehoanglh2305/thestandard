@@ -113,6 +113,7 @@ body.ff .lives{display:none}
 @keyframes last{to{box-shadow:inset 0 0 0 4px var(--red),inset 0 0 46px rgb(198 23 77/.75)}}
 .w.low{animation:warn .5s ease-in-out infinite alternate}
 @keyframes warn{to{box-shadow:0 0 0 3px var(--red),0 4px 0 rgb(0 0 0/.25)}}
+.emolayer{position:absolute;inset:0;pointer-events:none}.emolayer .tse-pop{z-index:0}.endowl{height:150px;margin:0 0 14px;text-align:center}
 .boom{position:absolute;z-index:2;pointer-events:none;font-family:var(--display);font-weight:800;font-size:24px;color:var(--gold);text-shadow:0 2px 0 rgb(0 0 0/.35);animation:boom .7s ease-out forwards}
 @keyframes boom{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-40px) scale(1.25)}}
 .banner{position:absolute;z-index:3;left:50%;top:38%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:800;font-size:56px;color:var(--gold);text-shadow:0 3px 0 rgb(0 0 0/.4);pointer-events:none;white-space:nowrap;animation:ban 1.4s ease-out forwards}
@@ -181,6 +182,7 @@ body.ff .lives{display:none}
           <h3>Bắt đầu từ</h3>
           <div class="chips" id="startLv" role="radiogroup" aria-label="Bắt đầu từ cấp"></div>
           <label class="toggle"><input type="checkbox" id="weakT"> Ưu tiên từ có phím tôi hay gõ sai</label>
+          <label class="toggle"><input type="checkbox" id="owlT"> Cú mèo cổ vũ và trêu khi chơi</label>
         </div>
         <div class="sec">
           <h3>Free Fall: đo tốc độ gõ</h3>
@@ -231,6 +233,7 @@ body.ff .lives{display:none}
     </div>
     <div id="field" aria-live="off">
       <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="emolayer" id="emoLayer"></div>
       <i class="fev" id="fev"></i>
       <div class="pausebox" id="pauseBox" hidden><div><h2>TẠM DỪNG</h2><p style="margin:6px 0 16px">Bấm Tiếp tục hoặc phím Esc.</p><button class="btn" id="resumeBtn" style="background:var(--gold);color:var(--navy)">Tiếp tục</button> <button class="btn ghost" id="ffEndBtn" hidden style="margin-left:6px;color:#fff;border-color:#fff">Xem kết quả</button></div></div>
     </div>
@@ -243,6 +246,7 @@ body.ff .lives{display:none}
   <section class="screen" id="sEnd"><div class="card res" id="endBox"></div></section>
 </div>
 
+<script src="emote.js?v=20261224a"></script>
 <script src="mua-chu-data.js?v=20261220a"></script>
 <script src="mua-chu-tenses.js?v=20261220a"></script>
 <script src="mua-chu-preps.js?v=20261220b"></script>
@@ -337,6 +341,7 @@ function drawHome() {
   if (S.ff !== 'off' && !$('#goBtn').disabled) $('#goBtn').textContent = 'Bắt đầu đo tốc độ';
   drawFF();
   $('#weakT').checked = !!S.weak; $('#weakT').onchange = e => { S.weak = e.target.checked; save(); };
+  $('#owlT').checked = S.owl !== false; $('#owlT').onchange = e => { S.owl = e.target.checked; save(); };
   $('#bestBox').innerHTML = tm || pm ? `<div class="stat"><b>${tm ? S.bestT : S.bestP}</b><span>điểm cao nhất, ${tm ? '12 thì' : 'giới từ'}</span></div><div class="stat"><b>${tm ? S.bestWpmT : S.bestWpmP}</b><span>WPM cao nhất, ${tm ? '12 thì' : 'giới từ'}</span></div><div class="stat"><b>${S.bestLv}</b><span>cấp cao nhất</span></div>` : `<div class="stat"><b>${S.best}</b><span>điểm cao nhất</span></div><div class="stat"><b>${S.bestWpm}</b><span>WPM cao nhất</span></div><div class="stat"><b>${S.bestLv}</b><span>cấp cao nhất</span></div>`;
   $('#weakBox').innerHTML = keysHtml(weakList(S.keys));
   const hero = $('#hero'); hero.querySelectorAll('.drop').forEach(d => d.remove());
@@ -483,16 +488,16 @@ function start(lv) {
   stop();
   const mode = curMode();
   const ff = S.ff !== 'off' ? S.ff : '';
-  G = { ff, dur: { t30: 30, t60: 60, t120: 120 }[ff] || 0, t0: -1, missed: 0, mode, pool: mode === 't' ? tensePool() : mode === 'p' ? prepPool() : [], bag: [], dropped: [], lv: lv || S.start, startLv: lv || S.start, score: 0, lives: 5, killed: 0, lvKills: 0, sinceP: 0, fevN: 0, fever: 0, ice: 0, calm: 0, boss: 0, beat: 0, recSaid: false, combo: 0, bestCombo: 0, words: [], tgt: null, t: 0, next: .4, active: 0, typeT: 0, lastKey: 0, ok: 0, bad: 0, chars: 0, keys: {}, weak: S.weak, weakKeys: weakList(S.keys, 5).map(x => x.k), paused: false, over: false, last: performance.now() };
+  G = { ff, dur: { t30: 30, t60: 60, t120: 120 }[ff] || 0, t0: -1, missed: 0, mode, pool: mode === 't' ? tensePool() : mode === 'p' ? prepPool() : [], bag: [], dropped: [], lv: lv || S.start, startLv: lv || S.start, score: 0, lives: 5, killed: 0, lvKills: 0, sinceP: 0, fevN: 0, fever: 0, ice: 0, calm: 0, boss: 0, beat: 0, recSaid: false, owlT: -9, combo: 0, bestCombo: 0, words: [], tgt: null, t: 0, next: .4, active: 0, typeT: 0, lastKey: 0, ok: 0, bad: 0, chars: 0, keys: {}, weak: S.weak, weakKeys: weakList(S.keys, 5).map(x => x.k), paused: false, over: false, last: performance.now() };
   $('#field').querySelectorAll('.w,.boom,.banner').forEach(e => e.remove());
   document.body.classList.toggle('ff', !!G.ff); $('#field').classList.remove('fever', 'ice', 'last'); $('#fev').style.transform = 'scaleX(0)';
   $('#hScoreL').textContent = G.ff ? (G.mode === 'w' ? 'Từ' : 'Câu') : 'Điểm'; $('#hLvL').textContent = G.ff ? (G.dur ? 'Còn' : 'Giờ') : 'Cấp';
   $('#ffEndBtn').hidden = !G.ff;
   $('#inp').value = ''; show('#sPlay'); hud(); fit(); banner(G.ff ? (G.dur ? 'GÕ ĐỂ BẮT ĐẦU' : 'THEO NHỊP GÕ') : 'CẤP ' + G.lv);
   setTimeout(() => $('#inp').focus({ preventScroll: true }), 30);
-  SKY.clear(); requestAnimationFrame(loop);
+  owl([0, 4]); SKY.clear(); requestAnimationFrame(loop);
 }
-function stop() { if (G) G.over = true; G = null; $('#pauseBox').hidden = true; document.body.classList.toggle('ff', false); }
+function stop() { EMOS.reset(); if (G) G.over = true; G = null; $('#pauseBox').hidden = true; document.body.classList.toggle('ff', false); }
 function setPause(p) { if (!G || G.over) return; G.paused = p; $('#pauseBox').hidden = !p; if (!p) { G.last = performance.now(); $('#inp').focus({ preventScroll: true }); requestAnimationFrame(loop); } }
 $('#pauseBtn').onclick = () => setPause(!G.paused);
 $('#resumeBtn').onclick = () => setPause(false);
@@ -556,13 +561,21 @@ function reward(w) {
   const best = S[{ w: 'best', t: 'bestT', p: 'bestP' }[G.mode]];
   if (best > 0 && G.score > best && !G.recSaid && !say) { G.recSaid = true; say = 'KỶ LỤC MỚI!'; }
   if (say) banner(say);
+  if (w.boss) owl([2, 9], 1, 0); else if (say.startsWith('KỶ')) owl([5], 1, 0); else if (G.fever === FEVS) owl([4, 9], 1, 2); else if (say.startsWith('CẤP')) owl([1, 4]); else if (G.combo && G.combo % 10 === 0) owl([1, 2, 9]);
+}
+/* the owl watches the game: it cheers, and it laughs at you when a word gets through. Words are always drawn over it */
+const EMOS = TSEmote.mount({ layer: $('#emoLayer'), sound: () => S.sound, send() {} });
+function owl(list, chance = 1, gap = 5) {
+  if (!G || G.ff || S.owl === false || G.t - G.owlT < gap || Math.random() > chance) return;
+  G.owlT = G.t; const h = $('#field').clientHeight, size = Math.max(80, Math.min(150, h * .3));
+  EMOS.show(TSEmote.pick(list), { key: 'owl', x: Math.round(size * .72) + 'px', y: `calc(100% - ${Math.round(size * .66)}px)`, size, c: '#E0457B' });
 }
 function banner(t) { const f = $('#field'); f.querySelectorAll('.banner').forEach(b => b.remove()); const b = document.createElement('div'); b.className = 'banner'; b.textContent = t; f.appendChild(b); setTimeout(() => b.remove(), 1450); }
 function miss(w) {
   G.words = G.words.filter(x => x !== w); if (G.tgt === w) { G.tgt = null; good = ''; $('#inp').value = ''; }
   SKY.crash(w.x + w.el.offsetWidth / 2); w.el.remove(); if (G.ff) G.missed++; else G.lives--; G.combo = 0; SFX.lose(); if (w.lb) G.dropped.push(w);
   shakeField();
-  if (!G.ff) { G.calm = 3; G.fevN = 0; if (w.boss) { G.boss = 0; G.next = 1.2; if (G.lives > 0) banner('TRÙM THOÁT RỒI!'); } else if (G.lives === 1) banner('TIM CUỐI CÙNG!'); }
+  if (!G.ff) { G.calm = 3; G.fevN = 0; if (w.boss) { G.boss = 0; G.next = 1.2; if (G.lives > 0) banner('TRÙM THOÁT RỒI!'); } else if (G.lives === 1) banner('TIM CUỐI CÙNG!'); if (G.lives > 0) owl(w.boss ? [6, 9, 10] : G.lives === 1 ? [4, 11] : [6, 7, 10, 3], .8, 4); }
   hud(); if (G.lives <= 0) end();
 }
 const wpm = () => G.typeT > 1 && G.chars >= 5 ? Math.round(G.chars / 5 / (G.typeT / 60)) : 0;
@@ -627,7 +640,7 @@ function endFF(g) {
 function end() {
   const g = G; g.over = true;
   Object.entries(g.keys).forEach(([k, v]) => { const a = S.keys[k] || (S.keys[k] = { t: 0, m: 0 }); a.t += v.t; a.m += v.m; if (a.t > 400) { a.t = Math.round(a.t / 2); a.m = Math.round(a.m / 2); } });
-  if (g.ff) return endFF(g);
+  EMOS.reset(); if (g.ff) return endFF(g);
   const W = wpm(), A = acc();
   const tm = g.mode !== 'w', bS = { w: 'best', t: 'bestT', p: 'bestP' }[g.mode], bW = { w: 'bestWpm', t: 'bestWpmT', p: 'bestWpmP' }[g.mode];
   const rec = { score: g.score > S[bS], wpm: W > S[bW] && g.chars >= 25 };
@@ -643,6 +656,7 @@ function end() {
     <div class="row"><button class="btn" id="againBtn">Chơi lại</button>${weakNow.some(x => x.m > 0) ? '<button class="btn ghost" id="weakBtn">Luyện phím yếu</button>' : ''}<button class="btn ghost" id="homeBtn2">Màn hình đầu</button></div>`;
   G = null; good = '';
   show('#sEnd');
+  if (S.owl !== false) { const d = document.createElement('div'); d.className = 'endowl'; d.append(TSEmote.node(rec.score || rec.wpm ? 5 : g.score && g.score >= S[bS] * .6 ? 1 : 11, { loop: true, size: 126, c: '#E0457B' })); $('#endBox h2').before(d); }
   $('#againBtn').onclick = () => start(g.startLv);
   if ($('#weakBtn')) $('#weakBtn').onclick = () => { S.weak = true; save(); start(g.startLv); };
   $('#homeBtn2').onclick = () => { drawHome(); show('#sHome'); };
