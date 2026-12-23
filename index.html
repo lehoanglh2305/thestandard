@@ -110,7 +110,15 @@ p{margin:0}
 @media (min-width:1024px){
   .nav-links{display:flex}
   .nav-apply{display:inline-flex;min-height:44px}
+  .nav-links a,.nav-apply{white-space:nowrap}
   .nav-toggle{display:none}
+}
+/* tablets on their side and small laptops: tighter spacing, so every item keeps to one line */
+@media (min-width:1024px) and (max-width:1139px){
+  .nav-row{gap:12px}
+  .nav-links{gap:0}
+  .nav-links a{padding:0 9px}
+  .nav-apply{padding-inline:18px}
 }
 
 /* ===== Sections ===== */
