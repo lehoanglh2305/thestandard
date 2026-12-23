@@ -821,6 +821,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 
 /* ===== Dot halftone hero (Dec 2026): paper ground, navy ink, two printed medallions either side of the copy that dissolve between a rider and a domed hall ===== */
 .hero{background:#f6f2e9;color:#0b2a6b;padding-bottom:clamp(150px,14vw,220px)}
+.hero{-webkit-user-select:none;user-select:none} /* the hero answers clicks with a ripple: quick clicks must not highlight the title */
 .hero-art{position:absolute;inset:0;margin:0;pointer-events:none}
 .hero-dots{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-show{animation:none!important}
