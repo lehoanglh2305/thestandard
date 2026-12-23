@@ -49,7 +49,7 @@
   }
 
   /* 4. Confetti */
-  var cv, cx, parts = [], raf = 0;
+  var cv, cx, parts = [], raf = 0, lastC = 0;
   function ensureCanvas() {
     if (cv) return;
     cv = el("canvas", "fx-confetti"); cv.setAttribute("aria-hidden", "true");
@@ -80,13 +80,16 @@
       parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4,
         w: 5 + Math.random() * 6, h: 3 + Math.random() * 5, c: cols[i % cols.length], life: 0, max: 70 + Math.random() * 40 });
     }
-    if (!raf) raf = requestAnimationFrame(stepConfetti);
+    if (!raf) { lastC = 0; raf = requestAnimationFrame(stepConfetti); }
   }
-  function stepConfetti() {
+  /* moves by the clock, not by the frame: the same speed on 60, 90 and 120 Hz screens */
+  function stepConfetti(now) {
+    var k = lastC ? Math.min(3, (now - lastC) / 16.667) : 1; lastC = now;
+    var fx = Math.pow(0.985, k), fy = Math.pow(0.99, k);
     cx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     parts = parts.filter(function (p) { return p.life < p.max && p.y < window.innerHeight + 30; });
     parts.forEach(function (p) {
-      p.life++; p.vy += 0.32; p.vx *= 0.985; p.vy *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      p.life += k; p.vy += 0.32 * k; p.vx *= fx; p.vy *= fy; p.x += p.vx * k; p.y += p.vy * k; p.r += p.vr * k;
       cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = Math.min(1, (p.max - p.life) / 20);
       cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
     });

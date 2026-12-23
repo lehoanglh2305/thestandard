@@ -169,8 +169,32 @@
     });
   }
 
+  /* endless animations rest while they are off screen, so they cost nothing there.
+     We watch the box around each one: a plane that flies out of its own frame must not count as gone. */
+  function restOffscreen() {
+    if (!document.getAnimations) return;
+    var known = new Set(), byBox = new Map();
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { byBox.get(en.target).forEach(function (el) { el.classList.toggle("mo-rest", !en.isIntersecting); }); });
+    }, { rootMargin: "80px" });
+    function find() {
+      document.getAnimations().forEach(function (a) {
+        var ef = a.effect, el = ef && ef.target;
+        if (!el || !ef.getTiming || ef.getTiming().iterations !== Infinity) return;
+        el = el.ownerSVGElement || el; // parts of a drawing rest together
+        if (known.has(el) || !el.parentElement) return;
+        known.add(el);
+        var box = el.parentElement, list = byBox.get(box);
+        if (list) { list.push(el); rio.unobserve(box); } else byBox.set(box, [el]);
+        rio.observe(box);
+      });
+    }
+    find(); setTimeout(find, 2500);
+  }
+
   function start() {
     scan(); themeRoller(); monthBar();
+    setTimeout(restOffscreen, 300);
     if (isRoad) growBar();
     if (isLesson) { readingBar(); quizFeedback(); }
     touchGames();
