@@ -32,7 +32,8 @@ ul.tn-bar .tn-home{display:none}
 
 /* ---------- Route map / Self study header below 1180px: the list is the phone dropdown ---------- */
 @media (max-width:1179px){
-  .sitenav ul.tn-bar{gap:2px}
+  .sitenav ul.tn-bar{gap:2px;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+  .sitenav ul.tn-bar:not(.open){display:none}
   .sitenav ul.tn-bar > li{width:100%}
   ul.tn-bar .tn-home{display:block}
   ul.tn-bar .tn-home .tn-top, ul.tn-bar .tn-solo .tn-top{width:100%;justify-content:flex-start;border-radius:12px;padding:12px 14px;min-height:48px}
