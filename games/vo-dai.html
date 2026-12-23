@@ -132,7 +132,7 @@ th{background:var(--blue);color:#fff;padding:8px 12px}td{padding:8px 12px;border
 @media (max-width:760px){.brand img{height:20px}.top{flex-wrap:wrap;row-gap:6px}.top .title{order:10;flex:1 0 100%;text-align:center;font-size:24px;line-height:1.05}}
 .qwait{padding:40px 0}
 /* fight: everything on one screen, no scrolling */
-#cv{width:auto;max-width:100%;margin:0 auto}
+#cv{width:auto;max-width:min(100%,968px);margin:0 auto}
 body.fight .wrap{padding-top:8px;padding-bottom:8px}
 body.fight .top{margin-bottom:8px}
 body.fight .qbox{margin-top:10px;min-height:0;padding:14px 18px}
@@ -173,7 +173,7 @@ body.fight.tight .fb{min-height:18px;margin-top:4px}
 .netq.good{background:#dcfce7;color:#166534}.netq.ok{background:#fef3c7;color:#92400e}.netq.bad{background:#fee2e2;color:#991b1b}
 .brand{display:flex;align-items:center;min-height:32px}
 </style>
-<link rel="stylesheet" href="../assets/motion.css?v=20261222a">
+<link rel="stylesheet" href="../assets/motion.css?v=20261223a">
 </head>
 <body>
 <div class="toast" id="toast"></div>
@@ -393,7 +393,7 @@ function fitFight() {
   const top = document.querySelector('.top').getBoundingClientRect().height;
   QH = Math.max(QH, document.getElementById('qbox').offsetHeight);
   const avail = Math.floor(vh - (tight ? 0 : top) - QH - (tight ? 20 : innerWidth <= 760 ? 34 : 48));
-  cvEl.style.maxHeight = Math.max(110, avail) + 'px';
+  cvEl.style.maxHeight = Math.max(110, avail) + 'px'; sharpen();
   if (scrollY) scrollTo(0, 0);
 }
 addEventListener('resize', () => { QH = 0; fitFight(); });
@@ -418,7 +418,18 @@ $('#homeBtn').onclick = () => { quitFight(); if (NET) leaveRoom(true); drawHome(
 /* ===== game engine ===== */
 const W = 960, H = 540, GROUND = 470, ROUNDT = 75;
 const cv = $('#cv'), ctx = cv.getContext('2d');
-let G = null, BG = null, last = 0, TIME = 0;
+let G = null, BG = null, last = 0, TIME = 0, SEED = 7;
+/* the arena is drawn as sharp as the screen shows it, up to twice its base size; it goes down a step only if the device cannot keep up */
+let Q = 1, QMAX = 2, QAVG = .016, QN = 0, QBASE = null, QLOCK = false;
+function setQ(q) { if (q === Q) return; Q = q; cv.width = W * q; cv.height = H * q; BG = null; }
+function sharpen() { const w = cv.clientWidth; if (w) setQ(Math.min(QMAX, Math.max(Q, 1, Math.ceil(w * (window.devicePixelRatio || 1) / W * 4 - .2) / 4))); }
+function pace(raw) {
+  QAVG += (raw - QAVG) * .05; if (raw > .028) QN++; else if (QN) QN -= .25;
+  if (QN <= 45 || QLOCK) return; QN = 0;
+  if (Q > 1) { QBASE = QBASE || { a: QAVG, q: Q }; QMAX = Q > 1.5 ? 1.5 : 1; setQ(QMAX); return; }
+  // lowest step: if it never helped (a phone saving battery runs at 30 frames whatever we do), be sharp again
+  QLOCK = true; if (QBASE && QAVG > QBASE.a * .88) { QMAX = QBASE.q; setQ(QMAX); }
+}
 const AUTH = () => !G || G.mode !== 'online' || (NET && NET.role === 'host');
 const LOCAL = i => G.mode === 'turn' || i === G.me;     // players controlled on this device
 function newBag() { return shuffle(selTopics().flatMap(L => POOLS[L].filter(x => x.t === 'gap').map(x => x.id))); }
@@ -430,7 +441,7 @@ function startFight(mode, players, opt = {}) {
   G = { mode, me: opt.me || 0, cup: opt.cup || null, round: 0, time: ROUNDT, phase: 'intro', bag: [], turn: 0, q: null, qFor: [], qT: 0, done: {}, sup: null, timers: [], parts: [], pops: [], shake: 0, wins: [0, 0],
     p: players.map((pl, i) => ({ name: pl.name, fi: pl.fighter, f: FIGHTERS[pl.fighter], hp: 100, meter: 0, stun: 0, x: i ? 640 : 320, bx: i ? 640 : 320, dir: i ? -1 : 1, pose: 'idle', poseT: 0, flash: 0, right: 0, asked: 0, wrong: [], combo: 0 })),
     level: LEVELS[opt.level !== undefined ? opt.level : S.level] };
-  show('#sFight'); BG = null; panel('wait');
+  SEED = 1 + Math.floor(Math.random() * 9e4); show('#sFight'); BG = null; panel('wait'); sharpen();
   if (AUTH()) later(.4, () => emit({ e: 'round', n: 1 }));
   last = performance.now(); requestAnimationFrame(loop);
 }
@@ -718,15 +729,17 @@ const SCENES = [
 const scene = () => SCENES[G && G.mode === 'cpu' ? S.level : 1];
 let RING = null, POOL = null, ROWS = [], cheer = 0, FACES = {};
 const TOPY = 250; // crowd and ring layers start here, the sky above them is the backdrop's
-function layer(top = 0, h = H - top) { const v = document.createElement('canvas'); v.width = W; v.height = h; v.getContext('2d').translate(0, -top); return v; }
+function layer(top = 0, h = H - top) { const v = document.createElement('canvas'), q = v.getContext('2d'); v.width = W * Q; v.height = h * Q; v.h = h; q.scale(Q, Q); q.translate(0, -top); return v; }
+const lay = (c, v, y) => c.drawImage(v, 0, y, W, v.h);
 function buildBG() {
-  const N = scene(); BG = layer(); FACES = {}; let c = BG.getContext('2d');
+  let sd = SEED; const rr = () => (sd = (sd * 9301 + 49297) % 233280) / 233280, rnd = n => Math.floor(rr() * n); // the same skyline when it is drawn again
+  const N = scene(); BG = layer(0, 392); FACES = {}; let c = BG.getContext('2d');
   const g = c.createLinearGradient(0, 0, 0, 390); N.sky.forEach((q, i) => g.addColorStop(i / 2, q)); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const [sc, sx, sy, sr] = N.sun, hg = c.createRadialGradient(sx, sy, sr * .5, sx, sy, sr * 3.6); hg.addColorStop(0, sc + 'aa'); hg.addColorStop(1, sc + '00'); c.fillStyle = hg; c.fillRect(0, 0, W, 390); c.fillStyle = sc; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill();
   c.fillStyle = N.dots; for (let y = 0; y < 330; y += 13) for (let x = (y / 13) % 2 ? 6.5 : 0; x < W; x += 13) { c.beginPath(); c.arc(x, y, .8 + (y / 330) * 3, 0, 7); c.fill(); }
   // two rows of buildings with lit windows and roof lines
-  [[N.far, 34, 60, 80, 100, 0], [N.near, 48, 74, 50, 120, 1]].forEach(([col, w0, w1, h0, h1, near]) => { let x = -14; while (x < W) { const w = w0 + rnd(w1), h = h0 + rnd(h1), y = 372 - h; c.fillStyle = col; c.fillRect(x, y, w, h + 20); if (Math.random() < .35) { c.fillRect(x + w * .25, y - 12, w * .5, 12); c.fillRect(x + w / 2 - 1.5, y - 34, 3, 24); }
-    if (near) { c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(x, y, 5, h); c.fillStyle = N.win; for (let wy = y + 12; wy < 350; wy += 17) for (let wx = x + 11; wx < x + w - 12; wx += 15) if (Math.random() < .5) { c.globalAlpha = .55 + Math.random() * .45; c.fillRect(wx, wy, 7, 9); } c.globalAlpha = 1; } x += w + (near ? 4 : -4); } });
+  [[N.far, 34, 60, 80, 100, 0], [N.near, 48, 74, 50, 120, 1]].forEach(([col, w0, w1, h0, h1, near]) => { let x = -14; while (x < W) { const w = w0 + rnd(w1), h = h0 + rnd(h1), y = 372 - h; c.fillStyle = col; c.fillRect(x, y, w, h + 20); if (rr() < .35) { c.fillRect(x + w * .25, y - 12, w * .5, 12); c.fillRect(x + w / 2 - 1.5, y - 34, 3, 24); }
+    if (near) { c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(x, y, 5, h); c.fillStyle = N.win; for (let wy = y + 12; wy < 350; wy += 17) for (let wx = x + 11; wx < x + w - 12; wx += 15) if (rr() < .5) { c.globalAlpha = .55 + rr() * .45; c.fillRect(wx, wy, 7, 9); } c.globalAlpha = 1; } x += w + (near ? 4 : -4); } });
   // the crowd: two rows, each in two halves that jump out of step
   ROWS = []; [[318, 15, N.crowd[0]], [346, 18, N.crowd[1]]].forEach(([y, r, col], k) => { for (let half = 0; half < 2; half++) { const v = layer(TOPY, 140), q = v.getContext('2d'); for (let i = half; i * r * 2.15 < W + 30; i += 2) { const x = i * r * 2.15 - 8 + rnd(6), yy = y + rnd(9); q.fillStyle = col;
       if ((i * 7 + k * 3) % 6 === 0) { q.lineWidth = r * .55; q.lineCap = 'round'; q.strokeStyle = col; q.beginPath(); q.moveTo(x - r, yy + r * 1.5); q.lineTo(x - r * 1.25, yy - r * 1.5); q.moveTo(x + r, yy + r * 1.5); q.lineTo(x + r * 1.25, yy - r * 1.5); q.stroke(); }
@@ -744,7 +757,7 @@ function buildBG() {
 /* the pool of light under each fighter */
 POOL = (() => { const v = document.createElement('canvas'); v.width = 240; v.height = 48; const q = v.getContext('2d'); q.scale(1, .2); const g = q.createRadialGradient(120, 120, 10, 120, 120, 120); g.addColorStop(0, 'rgba(255,250,215,.75)'); g.addColorStop(1, 'rgba(255,250,215,0)'); q.fillStyle = g; q.fillRect(0, 0, 240, 240); return v; })();
 /* head shots for the bars at the top, drawn once each */
-function face(f, mood) { const k = f.name + mood; if (FACES[k]) return FACES[k]; const v = document.createElement('canvas'); v.width = v.height = 76; const q = v.getContext('2d'); q.beginPath(); q.arc(38, 38, 34, 0, 7); q.fillStyle = mood === 'hurt' ? '#F6B7C6' : '#DDF2F3'; q.fill(); q.save(); q.clip(); drawFighter(q, f, 34, 38 + 184, 1, mood, .01, 0, .95); q.restore(); q.lineWidth = 5; q.strokeStyle = OUT; q.stroke(); return FACES[k] = v; }
+function face(f, mood) { const k = f.name + mood; if (FACES[k]) return FACES[k]; const v = document.createElement('canvas'); v.width = v.height = 76 * Q; const q = v.getContext('2d'); q.scale(Q, Q); q.beginPath(); q.arc(38, 38, 34, 0, 7); q.fillStyle = mood === 'hurt' ? '#F6B7C6' : '#DDF2F3'; q.fill(); q.save(); q.clip(); drawFighter(q, f, 34, 38 + 184, 1, mood, .01, 0, .95); q.restore(); q.lineWidth = 5; q.strokeStyle = OUT; q.stroke(); return FACES[k] = v; }
 function label(c, text, x, y, fill = '#fff', lw = 5) { c.lineJoin = 'round'; c.lineWidth = lw; c.strokeStyle = OUT; c.strokeText(text, x, y); c.fillStyle = fill; c.fillText(text, x, y); }
 function hud() {
   const c = ctx;
@@ -761,7 +774,7 @@ function hud() {
     c.fillStyle = p.meter >= 100 ? (Math.floor(TIME * 6) % 2 ? '#C6174D' : '#FFD23F') : '#954E88'; c.beginPath(); c.roundRect(x + (i ? w - 220 : 0) + 2, y + 40, 216 * p.meter / 100, 11, 5); c.fill();
     c.font = fnt(18, 'Ộ'); label(c, p.meter >= 100 ? 'NỘ ĐẦY!' : 'NỘ', i ? x + w - 230 : x + 230, y + 52, p.meter >= 100 ? '#FFD23F' : '#fff', 4);
     for (let k = 0; k < 2; k++) star(c, i ? x + w - 20 - k * 26 : x + 20 + k * 26, y + 72, 10, k < G.wins[i] ? '#FFD23F' : '#ffffff');
-    { const im = face(p.f, p.pose === 'hurt' || p.pose === 'ko' || p.hp <= RAGE && p.hp > 0 ? 'hurt' : 'idle'); c.save(); c.translate(i ? W - 44 : 44, 48); if (i) c.scale(-1, 1); c.drawImage(im, -38, -38); c.restore(); }
+    { const im = face(p.f, p.pose === 'hurt' || p.pose === 'ko' || p.hp <= RAGE && p.hp > 0 ? 'hurt' : 'idle'); c.save(); c.translate(i ? W - 44 : 44, 48); if (i) c.scale(-1, 1); c.drawImage(im, -38, -38, 76, 76); c.restore(); }
     c.restore();
   });
   // timer
@@ -770,16 +783,16 @@ function hud() {
 }
 function draw() {
   if (!BG) buildBG();
-  const c = ctx; c.setTransform(1, 0, 0, 1, 0, 0);
+  const c = ctx; c.setTransform(Q, 0, 0, Q, 0, 0);
   const sk = CALM ? 0 : G.shake, sx = sk ? (Math.random() - .5) * sk : 0, sy = sk ? (Math.random() - .5) * sk : 0;
   // K.O.: the camera leans in on the falling fighter
   const z = G.slow > 0 ? 1 + .22 * Math.sin(Math.PI * Math.min(1, G.slow / 1.1)) : 1;
-  c.setTransform(z, 0, 0, z, sx + (1 - z) * (G.slowX || 0), sy + (1 - z) * (GROUND - 60)); c.drawImage(BG, 0, 0);
+  c.setTransform(z * Q, 0, 0, z * Q, (sx + (1 - z) * (G.slowX || 0)) * Q, (sy + (1 - z) * (GROUND - 60)) * Q); lay(c, BG, 0);
   const N = scene(), lead = G.phase === 'super' && G.sup ? G.sup.a : -1;
-  ROWS.forEach((r, i) => c.drawImage(r, 0, TOPY + (CALM ? 0 : -Math.abs(Math.sin(TIME * (3.4 + (i % 2) * .5) + i * 1.3)) * (2.5 + cheer * 15))));
+  ROWS.forEach((r, i) => lay(c, r, TOPY + (CALM ? 0 : -Math.abs(Math.sin(TIME * (3.4 + (i % 2) * .5) + i * 1.3)) * (2.5 + cheer * 15))));
   if (!CALM && cheer > .25) for (let i = 0; i < 3; i++) if (Math.random() < cheer * .3) { const fx = 60 + Math.random() * (W - 120), fy = 300 + Math.random() * 60; c.fillStyle = 'rgba(255,255,255,.95)'; star(c, fx, fy, 7 + Math.random() * 8, '#fff'); }
   c.save(); c.globalCompositeOperation = 'lighter'; [[150, 0], [W - 150, 1]].forEach(([bx, i]) => { const aim = lead >= 0 ? G.p[lead].x : G.p[i].x + (CALM ? 0 : Math.sin(TIME * .8 + i * 2) * 60), q = c.createLinearGradient(0, 0, 0, 440); q.addColorStop(0, `rgba(255,244,200,${N.beam * 1.5})`); q.addColorStop(1, 'rgba(255,244,200,0)'); c.fillStyle = q; c.beginPath(); c.moveTo(bx - 10, -10); c.lineTo(bx + 10, -10); c.lineTo(aim + 105, 440); c.lineTo(aim - 105, 440); c.fill(); }); c.restore();
-  c.drawImage(RING, 0, TOPY); G.p.forEach(p => c.drawImage(POOL, p.x - 120, GROUND - 24));
+  lay(c, RING, TOPY); G.p.forEach(p => c.drawImage(POOL, p.x - 120, GROUND - 24));
   if (G.phase === 'super') { c.save(); c.globalAlpha = .35; c.strokeStyle = '#fff'; c.lineWidth = 3; for (let i = 0; i < 40; i++) { const a = i / 40 * 6.28 + TIME * .2; c.beginPath(); c.moveTo(W / 2 + Math.cos(a) * 200, 260 + Math.sin(a) * 120); c.lineTo(W / 2 + Math.cos(a) * 700, 260 + Math.sin(a) * 500); c.stroke(); } c.restore(); }
   const order = G.p.map((p, i) => i).sort((a, b) => (G.p[a].pose === 'hurt') - (G.p[b].pose === 'hurt'));
   order.forEach(i => { const p = G.p[i]; if (p.pose === 'super') { c.save(); c.globalAlpha = .3; drawFighter(c, p.f, p.x - p.dir * 40, GROUND, p.dir, 'punch', .1, TIME, 1.25); c.restore(); }
@@ -797,7 +810,7 @@ function draw() {
     c.font = fnt(p.size, p.text); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = p.size / 7; c.strokeStyle = OUT;
     c.strokeText(p.text, 0, -p.size * .3); c.fillStyle = p.burst ? '#C6174D' : p.col; c.fillText(p.text, 0, -p.size * .3); c.restore();
   });
-  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.setTransform(Q, 0, 0, Q, 0, 0);
   const meLow = G.mode !== 'turn' && G.p[G.me].hp > 0 && G.p[G.me].hp <= RAGE && G.phase === 'fight', fin = G.phase === 'fight' && G.time <= FINAL;
   if (meLow || fin) { c.save(); c.globalAlpha = .45 + Math.sin(TIME * 7) * .25; c.strokeStyle = meLow ? '#C6174D' : '#FFD23F'; c.lineWidth = 16; c.strokeRect(8, 8, W - 16, H - 16); c.restore(); }
   hud();
@@ -816,7 +829,7 @@ function tension(dt) {
 }
 function loop(now) {
   if (!G) return;
-  let dt = Math.min(.05, (now - last) / 1000); last = now;
+  let dt = Math.min(.05, (now - last) / 1000); last = now; pace(dt);
   if (G.slow > 0) { G.slow -= dt; dt *= .3; }
   TIME += dt;
   if (G.phase === 'fight') tension(dt);

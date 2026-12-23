@@ -346,7 +346,7 @@ body.inbattle .wrap{padding:6px}
 }
 .brand{display:flex;align-items:center;min-height:32px}
 </style>
-<link rel="stylesheet" href="../assets/motion.css?v=20261222a">
+<link rel="stylesheet" href="../assets/motion.css?v=20261223a">
 </head>
 <body>
 <div class="toast" id="toast"></div>
@@ -718,7 +718,7 @@ function sizeCanvas() {
   const h = mobile ? Math.max(260, Math.min(innerHeight - qRes() - bar - (sg ? sg.offsetHeight : 10) - 34, (innerWidth - 84) / W * H)) : Math.min(innerHeight - 110 - bar, 760, innerWidth * .5 / W * H);
   if (qp) qp.style.height = mobile ? Math.floor(innerHeight - h - bar - (sg ? sg.offsetHeight : 10) - 34) + 'px' : '';
   const w = h * W / H; scale = w / W;
-  const dpr = LOWQ ? 1 : Math.min(2, window.devicePixelRatio || 1);
+  const dpr = Math.min(QSTEP[LOWQ], window.devicePixelRatio || 1);
   cv.style.width = w + 'px'; cv.style.height = h + 'px';
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   BG = null;
@@ -1471,7 +1471,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && B &
 function draw() {
   const dpr = cv.width / W;
   if (!BG) buildBG();
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); // no clearing: the field covers everything, and the last frame fills the edges while it shakes
   const sk = CALM ? 0 : B.shake, sx = sk ? (Math.random() - .5) * sk : 0, sy = sk ? (Math.random() - .5) * sk : 0;
   ctx.setTransform(dpr, 0, 0, dpr, sx * dpr, sy * dpr);
   ctx.drawImage(BG, 0, 0, W, H);
@@ -1622,6 +1622,27 @@ function drawSeats() {
   });
   ctx.restore();
 }
+/* the still part of a tower (stones, door, banner, battlements) is drawn once per kind, team and sharpness */
+const TSP = {};
+function towerSprite(king, side, s, w, h) {
+  const q = Math.max(1, Math.ceil(cv.width / W * 2) / 2), key = (king ? 'k' : 'p') + side + q; if (TSP[key]) return TSP[key];
+  const T = TEAM[side], c = document.createElement('canvas'); c.width = Math.ceil((w + 8) * q); c.height = Math.ceil((h + 14) * q);
+  const x = c.getContext('2d'); x.scale(q, q); x.translate(w / 2 + 4, h - s * .7 + 10);
+  const g = x.createLinearGradient(-w / 2, 0, w / 2, 0); g.addColorStop(0, '#9ca3af'); g.addColorStop(.5, '#d1d5db'); g.addColorStop(1, '#8b939f');
+  rrect(x, -w / 2, -h + s * .7, w, h, 5, g, OUT);
+  x.strokeStyle = 'rgba(0,0,0,.15)'; x.lineWidth = 1;
+  for (let yy = -h + s * .7 + 8; yy < s * .7 - 2; yy += 8) { x.beginPath(); x.moveTo(-w / 2 + 2, yy); x.lineTo(w / 2 - 2, yy); x.stroke(); for (let xx = -w / 2 + ((yy / 8) % 2 ? 6 : 12); xx < w / 2; xx += 12) { x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx, yy - 8); x.stroke(); } }
+  // team band and door
+  rrect(x, -w / 2, -h + s * .7 + 10, w, 7, 2, T.c); rrect(x, -5, s * .7 - 12, 10, 12, 4, '#5E4E56');
+  // light on the left edge, two slits and a hanging banner in the team colour
+  x.fillStyle = 'rgba(255,255,255,.28)'; x.fillRect(-w / 2 + 2, -h + s * .7 + 3, 3, h - 6); x.fillStyle = 'rgba(20,28,50,.16)'; x.fillRect(w / 2 - 7, -h + s * .7 + 3, 6, h - 6);
+  [-w * .31, w * .31 - 3].forEach(q => rrect(x, q, -h + s * .7 + 21, 3, 8, 1.5, '#3A4157'));
+  { const bw = king ? 15 : 12, by = -h + s * .7 + 10, bh = king ? 24 : 19; x.beginPath(); x.moveTo(-bw / 2, by); x.lineTo(bw / 2, by); x.lineTo(bw / 2, by + bh - 5); x.lineTo(0, by + bh); x.lineTo(-bw / 2, by + bh - 5); x.closePath(); x.fillStyle = T.c; x.fill(); x.lineWidth = 1; x.strokeStyle = king ? '#FFD23F' : 'rgba(255,255,255,.7)'; x.stroke();
+    x.fillStyle = king ? '#FFD23F' : '#fff'; x.beginPath(); const cy = by + bh / 2 - 2; if (king) { x.moveTo(-4, cy + 3); x.lineTo(-4.5, cy - 2.5); x.lineTo(-2, cy); x.lineTo(0, cy - 4); x.lineTo(2, cy); x.lineTo(4.5, cy - 2.5); x.lineTo(4, cy + 3); } else { x.moveTo(0, cy - 3.5); x.lineTo(3, cy); x.lineTo(0, cy + 3.5); x.lineTo(-3, cy); } x.closePath(); x.fill(); }
+  // battlements
+  for (let i = 0; i < 4; i++) rrect(x, -w / 2 + i * (w / 4) + 1, -h + s * .7 - 6, w / 4 - 3, 7, 1, '#9ca3af', OUT);
+  return TSP[key] = c;
+}
 function drawTower(t) {
   if (t.castle) return drawCastle(t);
   const T = TEAM[t.side], s = t.r, king = t.kind === 'king';
@@ -1633,20 +1654,7 @@ function drawTower(t) {
   const kick = t.atk > .7 ? (t.atk - .7) * 6 : 0;
   ctx.save(); ctx.translate(t.x, t.y); ctx.scale(1, 1 - kick * .04);
   const w = s * 2, h = king ? 46 : 40;
-  // body
-  const g = TG[w] || (TG[w] = (() => { const g = ctx.createLinearGradient(-w / 2, 0, w / 2, 0); g.addColorStop(0, '#9ca3af'); g.addColorStop(.5, '#d1d5db'); g.addColorStop(1, '#8b939f'); return g; })());
-  rrect(ctx, -w / 2, -h + s * .7, w, h, 5, g, OUT);
-  ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 1;
-  for (let yy = -h + s * .7 + 8; yy < s * .7 - 2; yy += 8) { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, yy); ctx.lineTo(w / 2 - 2, yy); ctx.stroke(); for (let xx = -w / 2 + ((yy / 8) % 2 ? 6 : 12); xx < w / 2; xx += 12) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy - 8); ctx.stroke(); } }
-  // team band and door
-  rrect(ctx, -w / 2, -h + s * .7 + 10, w, 7, 2, T.c); rrect(ctx, -5, s * .7 - 12, 10, 12, 4, '#5E4E56');
-  // light on the left edge, two slits and a hanging banner in the team colour
-  ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(-w / 2 + 2, -h + s * .7 + 3, 3, h - 6); ctx.fillStyle = 'rgba(20,28,50,.16)'; ctx.fillRect(w / 2 - 7, -h + s * .7 + 3, 6, h - 6);
-  [-w * .31, w * .31 - 3].forEach(q => rrect(ctx, q, -h + s * .7 + 21, 3, 8, 1.5, '#3A4157'));
-  { const bw = king ? 15 : 12, by = -h + s * .7 + 10, bh = king ? 24 : 19; ctx.beginPath(); ctx.moveTo(-bw / 2, by); ctx.lineTo(bw / 2, by); ctx.lineTo(bw / 2, by + bh - 5); ctx.lineTo(0, by + bh); ctx.lineTo(-bw / 2, by + bh - 5); ctx.closePath(); ctx.fillStyle = T.c; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = king ? '#FFD23F' : 'rgba(255,255,255,.7)'; ctx.stroke();
-    ctx.fillStyle = king ? '#FFD23F' : '#fff'; ctx.beginPath(); const cy = by + bh / 2 - 2; if (king) { ctx.moveTo(-4, cy + 3); ctx.lineTo(-4.5, cy - 2.5); ctx.lineTo(-2, cy); ctx.lineTo(0, cy - 4); ctx.lineTo(2, cy); ctx.lineTo(4.5, cy - 2.5); ctx.lineTo(4, cy + 3); } else { ctx.moveTo(0, cy - 3.5); ctx.lineTo(3, cy); ctx.lineTo(0, cy + 3.5); ctx.lineTo(-3, cy); } ctx.closePath(); ctx.fill(); }
-  // battlements
-  for (let i = 0; i < 4; i++) rrect(ctx, -w / 2 + i * (w / 4) + 1, -h + s * .7 - 6, w / 4 - 3, 7, 1, '#9ca3af', OUT);
+  ctx.drawImage(towerSprite(king, t.side, s, w, h), -w / 2 - 4, -h + s * .7 - 10, w + 8, h + 14);
   // flag
   const fx = w / 2 - 3, fy = -h + s * .7 - 6;
   limb(ctx, fx, fy, fx, fy - 18, 1.5, '#4b5563');
@@ -1720,7 +1728,7 @@ function loop(now) {
   } else if (B.over) { TIME += dt; tickFx(dt); }
   if (!B) return;
   if (raw > .028) B.slowN = (B.slowN || 0) + 1; else if (B.slowN) B.slowN -= .25;
-  if (B.slowN > 90 && !LOWQ) { LOWQ = true; sizeCanvas(); }
+  QAVG += (raw - QAVG) * .05; if (B.slowN > 45 && !QLOCK) { B.slowN = 0; stepDown(); }
   draw(); renderElx();
   const m = Math.floor(B.time / 60), s = Math.floor(B.time % 60);
   const ck = $('#clock'), ctx_ = m + ':' + String(s).padStart(2, '0'); if (ck._t !== ctx_) { ck._t = ctx_; ck.textContent = ctx_; } ck.classList.toggle('hurry', B.time <= 60 && B.phase === 'fight');
@@ -1733,8 +1741,15 @@ function loop(now) {
 
 /* ===== performance helpers ===== */
 const PCAP = matchMedia('(pointer:coarse)').matches ? 300 : 600;
-const TG = {};
-let LOWQ = false;
+
+/* sharpness steps: start as sharp as the screen allows, go down one step at a time only if the device cannot keep up */
+let LOWQ = 0, QAVG = .016, QBASE = null, QLOCK = false; const QSTEP = [2.5, 2, 1.5, 1];
+function stepDown() {
+  const d = window.devicePixelRatio || 1, was = LOWQ; while (LOWQ < QSTEP.length - 1 && QSTEP[++LOWQ] >= d);
+  if (LOWQ !== was && QSTEP[LOWQ] < d) { QBASE = QBASE || { a: QAVG, q: was }; sizeCanvas(); return; }
+  // already at the lowest step: if it never helped (a phone saving battery runs at 30 frames whatever we do), be sharp again
+  QLOCK = true; if (QBASE && QAVG > QBASE.a * .88) { LOWQ = QBASE.q; sizeCanvas(); }
+}
 const unitR = k => k === 'giant' || k === 'golem' ? 15 : k === 'bats' ? 7 : k === 'rider' ? 13 : 11;
 const r1 = v => Math.round(v * 10) / 10;
 
