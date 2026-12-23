@@ -83,10 +83,10 @@ class Dice{
  go(d,f,dl=0,end){(this.run=this.run||[]).push({d,f,t:-dl,end})}
  pick(d){if(this.mode!=='spin')return;this.use(d,this.sk);this.want=d}
  shake(on){this.sh=on?1:0;this.W.wake(on?30:1)}
- sync(S,nk){const W=this.W,t=S.teams[S.turn],sk=this.sk=t.sk==null?S.turn:t.sk,sp=S.ph==='spin',ro=S.ph==='roll';
+ sync(S,nk){const W=this.W,t=S.teams[S.turn],sk=this.sk=t.sk==null?S.turn:t.sk,sp=S.ph==='spin'&&S.cfg.mv==='dice',ro=S.ph==='roll'&&S.x.d>0;
   if(sp){if(nk){this.clear();this.mode='spin';this.want=S.x.z?4:t.ld||20;this.sh=0;this.q.set(.2,.3,.1,.9).normalize()}if(S.x.gr){this.want=S.x.gr;this.sh=1}this.use(this.want,sk)}
   else if(ro){if(nk||!this.mode)this.cast(S)}
-  else if(this.mode&&nk){const g=this.cur&&this.cur.g;this.mode='';this.sh=0;if(g){const s=g.scale.x;W.tween(.35,t=>{if(!this.mode)g.scale.setScalar(Math.max(.001,s*(1-t)))},()=>{if(!this.mode){W.scene.remove(g);this.cur=null;this.clear()}})}}
+  else if(this.mode){const g=this.cur&&this.cur.g;this.mode='';this.sh=0;if(g){const s=g.scale.x;W.tween(.35,t=>{if(!this.mode)g.scale.setScalar(Math.max(.001,s*(1-t)))},()=>{if(!this.mode){W.scene.remove(g);this.cur=null;this.clear()}})}}
   const on=sp||ro;W.chest.visible=!on&&!(this.off=S.ph==='move'&&this.off||on);this.tray.visible=!W.chest.visible}
  cast(S){const W=this.W,x=S.x;this.clear();this.mode='roll';this.sh=0;this.use(x.d,this.sk);const r=rng(S.key*7919+x.k*31+7),end=V((r()-.5)*.5,0,.95+(r()-.5)*.35),st=this.pos.clone();if(st.x*st.x<.5)st.set(r()<.5?-3:3,1.6,3);const T=Math.max(.5,Math.min(2.5,(S.rem||0)/1000-2.7)),F=rest(x.d,x.k,(r()-.5)*.34+(x.d===4?.3:0)),dir=end.clone().sub(st).setY(0).normalize(),ax=UP.clone().cross(dir).normalize(),tu=(4.5+r()*1.5)*PI,ys=(r()-.5)*7,seg=[[0,.3,1.7],[.3,.56,.95],[.56,.76,.42],[.76,.9,.13]];
   this.cur.g.scale.setScalar(1);let hit=0;const fin=()=>{if(this.done)return;this.done=1;this.q.copy(F);this.land(S,end)};this.done=0;
