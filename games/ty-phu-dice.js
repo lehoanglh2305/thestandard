@@ -1,4 +1,4 @@
-/* Tỉ Phú Mở Hòm: xí ngầu D&D 3D. Cần ty-phu-3d.js.
+/* Monopoly: xí ngầu D&D 3D. Cần ty-phu-3d.js.
    Sáu loại viên (d4, d6, d8, d10, d12, d20), tám theme. Kết quả do máy chủ phòng rút, ở đây chỉ diễn lại cho viên dừng đúng mặt đó. */
 window.TPDice=(()=>{
 const T3=THREE,{Bld,lin,mix,PIECE,rng}=TP3D,PI=Math.PI,V=(x,y,z)=>new T3.Vector3(x,y,z),UP=V(0,1,0),R=Math.random,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),back=t=>{const c=1.70158,u=t-1;return 1+(c+1)*u*u*u+c*u*u};

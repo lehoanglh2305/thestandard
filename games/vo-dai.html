@@ -72,6 +72,9 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .rules li{margin:4px 0}
 /* fight */
 .stage{position:relative}
+.emobox{position:absolute;pointer-events:none}.emolayer{position:absolute;inset:0}
+.emobtn{position:absolute;left:50%;bottom:8px;margin-left:-23px;width:46px;height:46px;border-radius:999px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;pointer-events:auto;z-index:4;box-shadow:0 3px 0 var(--ink)}
+.emobtn svg{width:80%;height:auto}.emobtn:hover{background:var(--yellow)}.emobtn[disabled]{cursor:default}body.tight .emobtn{width:40px;height:40px;margin-left:-20px;bottom:4px}
 #cv{display:block;width:100%;height:auto;border:4px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);background:#bfe7ea;touch-action:manipulation}
 .qbox{margin-top:14px;min-height:190px}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -214,7 +217,7 @@ body.fight.tight .fb{min-height:18px;margin-top:4px}
   </section>
 
   <section class="screen" id="sFight">
-    <div class="stage"><canvas id="cv" width="960" height="540"></canvas></div>
+    <div class="stage"><canvas id="cv" width="960" height="540"></canvas><div class="emobox" id="emoBox"><div class="emolayer" id="emoLayer"></div><button class="emobtn" id="emoBtn" type="button"></button></div></div>
     <div class="panel qbox" id="qbox"></div>
   </section>
 
@@ -223,6 +226,7 @@ body.fight.tight .fb{min-height:18px;margin-top:4px}
   <section class="screen" id="sEnd"><div class="panel res center" id="endBox"></div></section>
 </div>
 
+<script src="emote.js?v=20261224a"></script>
 <script>
 {
 /* ===== data ===== */
@@ -441,11 +445,11 @@ function startFight(mode, players, opt = {}) {
   G = { mode, me: opt.me || 0, cup: opt.cup || null, round: 0, time: ROUNDT, phase: 'intro', bag: [], turn: 0, q: null, qFor: [], qT: 0, done: {}, sup: null, timers: [], parts: [], pops: [], shake: 0, wins: [0, 0],
     p: players.map((pl, i) => ({ name: pl.name, fi: pl.fighter, f: FIGHTERS[pl.fighter], hp: 100, meter: 0, stun: 0, x: i ? 640 : 320, bx: i ? 640 : 320, dir: i ? -1 : 1, pose: 'idle', poseT: 0, flash: 0, right: 0, asked: 0, wrong: [], combo: 0 })),
     level: LEVELS[opt.level !== undefined ? opt.level : S.level] };
-  SEED = 1 + Math.floor(Math.random() * 9e4); show('#sFight'); BG = null; panel('wait'); sharpen();
+  EMOS.reset(); SEED = 1 + Math.floor(Math.random() * 9e4); show('#sFight'); BG = null; panel('wait'); sharpen();
   if (AUTH()) later(.4, () => emit({ e: 'round', n: 1 }));
   last = performance.now(); requestAnimationFrame(loop);
 }
-function quitFight() { if (G) { G.timers.forEach(clearTimeout); G = null; } }
+function quitFight() { EMOS.reset(); if (G) { G.timers.forEach(clearTimeout); G = null; } }
 function later(s, fn) { const id = setTimeout(() => { if (G) fn(); }, s * 1000); G.timers.push(id); return id; }
 
 /* seconds before the first and second letter hint; the Hard computer gives no help */
@@ -468,6 +472,7 @@ function nextQ(delay = .9) {
 function handleInput(i, inp) {
   if (!G) return;
   const P = G.p[i], O = G.p[1 - i];
+  if (inp.t === 'em') { const now = performance.now(); if (!TSEmote.LIST[inp.k] || now - (P.emT || -1e9) < TSEmote.GAP - 300) return; P.emT = now; emit({ e: 'em', a: i, k: inp.k }); return; }
   if (inp.t === 'ans') {
     if (G.phase !== 'fight' || G.q !== inp.id || !G.qFor.includes(i) || G.done[i] || G.qWon || P.stun > 0) return;
     G.done[i] = true;
@@ -538,9 +543,11 @@ function applyEv(v) {
     case 'round':
       G.round = v.n; G.time = ROUNDT; G.phase = 'intro'; G.q = null; G.sup = null; G.turn = (v.n - 1) % 2;
       G.p.forEach((p, i) => { p.hp = 100; p.stun = 0; p.pose = 'idle'; p.poseT = 0; p.x = p.bx; p.combo = 0; p.low = false; p.dust = false; p.lag = p.hp; }); G.fin = false; G.tick = 0;
+      if (v.n === 1) emoCpu([0], .8, 1);
       pop('HIỆP ' + v.n, W / 2, 220, 84, '#FFD23F', 1.4); SFX.bell(); panel('wait');
       if (AUTH()) later(1.6, () => emit({ e: 'fight' }));
       break;
+    case 'em': emoShow(v.a, v.k); if (v.a === 0) emoCpu([TSEmote.reply(v.k, S.level === 0)], .75, 1); break;
     case 'fight': G.phase = 'fight'; pop('ĐÁNH!', W / 2, 230, 110, '#C6174D', 1); tone(330, .3, 'sawtooth'); if (AUTH()) { nextQ(.5); if (G.mode === 'cpu') cpuWatch(); } break;
     case 'q':
       G.q = v.id; G.qFor = v.for; G.qT = 0; G.qTL = v.tl; G.done = {}; G.qWon = false; G.qStart = performance.now(); G.hintK = 0; G.nearQ = null; G.gold = !!v.g; if (G.gold) [1047, 1319, 1568].forEach((f, i) => tone(f, .12, 'triangle', i * .07, .09));
@@ -551,6 +558,7 @@ function applyEv(v) {
       D.hp = Math.max(0, D.hp - v.dmg); A.meter = Math.min(100, A.meter + (v.g ? 40 : 20)); D.meter = Math.min(100, D.meter + 8);
       if (LOCAL(v.a)) { A.right++; A.asked++; if (v.sec) (A.times = A.times || []).push(v.sec); G.lastHit = v; }
       if (v.combo) A.combo = v.combo;
+      if (v.a === 1 ? v.combo >= 2 : v.combo >= 3) emoCpu(v.a === 1 ? [6, 9, 10] : [1, 2, 11], .55, .5);
       if (G.mode !== 'turn' && v.a !== G.me && G.q && !G.done[G.me]) { document.querySelectorAll('.opt,#ans,#chk').forEach(x => x.disabled = true); const fb = $('#fb'); if (fb) { fb.className = 'fb no'; fb.textContent = 'Đối thủ nhanh hơn! Đáp án: ' + rightText(ITEM[G.q]); } }
       A.pose = v.kind; A.poseT = 0; A.x = A.bx + A.dir * 120;
       later(.18, () => { if (D.pose !== 'ko') { D.pose = 'hurt'; D.poseT = 0; } D.flash = 1; D.x = D.bx + A.dir * 30; impact(D, v.dmg, v.kind === 'kick' ? ['BAM!', 'WHAM!'][rnd(2)] : ['POW!', 'BOP!', 'SMACK!'][rnd(3)]); });
@@ -560,6 +568,7 @@ function applyEv(v) {
       onAnswered(v.a, true); break; }
     case 'miss': {
       const A = G.p[v.a]; A.stun = G.mode === 'turn' ? 0 : 1.6; A.pose = 'dizzy'; A.poseT = 0; A.combo = 0;
+      emoCpu(v.a === 1 ? [3] : [6, 7, 10], .45, .5);
       if (G.mode === 'turn') G.p[1 - v.a].meter = Math.min(100, G.p[1 - v.a].meter + 10);
       pop('HỤT!', A.bx, 150, 40, '#ffffff', .9); SFX.no();
       later(1.6, () => { if (A.pose === 'dizzy') A.pose = 'idle'; });
@@ -581,7 +590,7 @@ function applyEv(v) {
       G.phase = 'roundEnd'; if (v.w >= 0) G.wins[v.w]++;
       const L = G.p[1 - v.w], Wn = G.p[v.w];
       if (v.ko) { if (!CALM) { G.slow = 1.1; G.slowX = L.bx; } L.pose = 'ko'; L.poseT = 0; G.pops = G.pops.filter(p => p.num); pop('K.O.!', W / 2, 230, 140, '#C6174D', 2.4); SFX.big(); } else pop('HẾT GIỜ!', W / 2, 230, 90, '#FFD23F', 2);
-      if (Wn) { Wn.pose = 'win'; Wn.poseT = 0; }
+      if (Wn) { Wn.pose = 'win'; Wn.poseT = 0; emoCpu(v.w === 1 ? [9, 6, 10] : [11, 3, 8], .9, .9); }
       panel('wait', v.w >= 0 ? G.p[v.w].name + ' thắng hiệp ' + G.round + '!' : 'Hòa hiệp này!'); break; }
     case 'over': G.phase = 'over'; later(1.2, () => showResult(v.w)); break;
     case 't': G.time = v.time; break;
@@ -603,6 +612,26 @@ function impact(D, dmg, word, small, big) {
   if (!small) SFX.hit();
 }
 function pop(text, x, y, size, col, dur, burst) { if (G) G.pops.push({ text, x, y, size, col, t: 0, dur, burst, rot: (Math.random() - .5) * .3 }); }
+
+/* ===== emotes: the owls come from emote.js, the fighter acts along ===== */
+const EMOS = TSEmote.mount({
+  btn: $('#emoBtn'), layer: $('#emoLayer'), sound: () => S.sound, muted: () => !!S.emoOff, setMuted: on => { S.emoOff = on; save(); },
+  send: k => { if (!G || G.phase === 'over') return false; input(actor() === null ? G.me : actor(), { t: 'em', k }); }
+});
+{ const cv = $('#cv'), fit = () => { const s = $('#emoBox').style; s.left = cv.offsetLeft + 'px'; s.top = cv.offsetTop + 'px'; s.width = cv.offsetWidth + 'px'; s.height = cv.offsetHeight + 'px'; }; if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); addEventListener('resize', fit); fit(); }
+const EMOPOSE = ['win', 'win', 'hurt', 'hurt', 'charge', 'win', 'win', 'win', 'hurt', 'win', 'win', 'charge'];
+function emoShow(a, k) {
+  const mine = LOCAL(a), P = G.p[a], h = $('#emoBox').clientHeight, size = Math.max(74, Math.min(150, h * .38)), pad = Math.round(size * .66) + 'px';
+  if (!EMOS.show(k, { mine, key: 'p' + a, x: a ? `min(100% - ${pad}, 87%)` : `max(${pad}, 13%)`, y: 60, size, c: a ? '#D8326B' : '#2F74C0' })) return;
+  if (P.pose === 'idle') { const pose = P.pose = EMOPOSE[k]; P.poseT = 0; later(1.3, () => { if (P.pose === pose && G.phase !== 'roundEnd') P.pose = 'idle'; }); }
+}
+/* the computer sends one now and then; on Easy it never teases */
+function emoCpu(list, delay, chance) {
+  if (G.mode !== 'cpu' || Math.random() > chance) return;
+  const now = performance.now(); if (now - (G.emoT || -1e9) < 6500) return;
+  if (S.level === 0) { list = list.filter(k => !TSEmote.LIST[k].tease); if (!list.length) return; }
+  G.emoT = now; later(delay, () => emoShow(1, TSEmote.pick(list)));
+}
 
 /* ===== CPU ===== */
 function cpuAnswer() {
@@ -858,6 +887,7 @@ function loop(now) {
 /* ===== modes ===== */
 function startCpu() { startFight('cpu', [{ name: S.name || 'Bạn', fighter: S.fighter }, { name: 'Máy ' + LEVELS[S.level].n, fighter: (S.fighter + 1 + rnd(3)) % 4 }], { me: 0 }); }
 function showResult(w) {
+  EMOS.reset();
   const g = G, me = g.mode === 'turn' ? null : g.me;
   const title = w < 0 ? 'HÒA!' : g.mode === 'turn' ? g.p[w].name + ' THẮNG!' : w === me ? 'BẠN THẮNG!' : 'THUA RỒI!';
   const players = g.mode === 'turn' ? g.p : [g.p[me]];
