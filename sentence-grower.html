@@ -21,6 +21,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
@@ -91,17 +93,18 @@ button,select,input{font:inherit;color:inherit}
 .sg button.sg-go{background:var(--fill);border-color:var(--fill);color:var(--on)}.sg button.sg-go:where(:hover:not(:disabled)){filter:brightness(1.12)}.sg button:disabled{opacity:.38;cursor:default}
 .sg :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .k-c{--c:var(--k1)}.k-f{--c:var(--k2)}.k-d{--c:var(--k3)}.k-r{--c:var(--k4)}.k-h{--c:var(--k5)}.k-s{--c:var(--k6)}
-.sg mark{color:inherit;background:var(--ti);background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:inset 0 -.13em 0 var(--c);border-radius:.18em .18em .06em .06em;padding:.06em .2em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .3s}
+.sg mark{color:inherit;background:var(--ti);background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:inset 0 -.13em 0 var(--c);border-radius:.18em .18em .06em .06em;padding:.06em .2em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 .sg mark.new{background:color-mix(in srgb,var(--c) 46%,transparent);animation:sgin .5s cubic-bezier(.2,0,0,1)}
-@keyframes sgin{from{opacity:0;background:var(--c)}}
+@keyframes sgin{from{opacity:0}}
 .sg-hero{padding-bottom:104px}.sg-hero .sg-in{display:flex;gap:18px 40px;align-items:end;justify-content:space-between;flex-wrap:wrap}.sg-hero h1{font-size:clamp(42px,6vw,72px);line-height:1;font-weight:var(--hw)}.sg-hero p{margin:14px 0 0;max-width:54ch;font-size:20px}
 #grow{padding-top:0;margin-top:-72px}
 .lab{display:grid;grid-template-columns:286px minmax(0,1fr);background:var(--cd);border-radius:28px;border:1px solid var(--ln);overflow:hidden;box-shadow:0 24px 60px -30px #0007}
 .side{padding:20px 12px 12px;border-right:1px solid var(--ln);position:relative}.fil{display:flex;gap:4px;margin:0 4px 14px;background:var(--ti);border-radius:999px;padding:4px}.sg .fil button{flex:1;padding:4px;border:0;min-height:44px;font-size:15px}.sg .fil [aria-pressed=true],.sg .par [aria-pressed=true]{background:var(--fill);color:var(--on)}
-.prog{margin:0 12px 6px;font-weight:600;font-size:15px}.prog div{height:8px;border-radius:9px;background:var(--ti);margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+.prog{margin:0 12px 6px;font-weight:600;font-size:15px}.prog div{height:8px;border-radius:9px;background:var(--ti);margin-top:6px;overflow:hidden}.prog i{display:block;width:100%;height:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s}
 #list{position:absolute;inset:132px 8px 8px 12px;overflow-y:auto;scrollbar-width:thin}
 #list h3{font:600 14px/1.3 var(--bf);margin:16px 12px 4px;color:var(--mu)}#list h3:first-child{margin-top:4px}
 .sg #list button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-radius:12px;padding:8px 12px;min-height:44px}.sg #list [aria-current=true]{background:var(--fill);color:var(--on)}
+.sg #list button:not(.dn) .tick{display:none}#link,#paragraph,#mix,#rules{content-visibility:auto;contain-intrinsic-size:auto 700px}.sg button,.sg select{touch-action:manipulation}
 .tick{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sg #pick{display:none;width:100%}
 .stage{padding:clamp(20px,2.8vw,40px);display:flex;flex-direction:column}.stage header{display:flex;justify-content:space-between;gap:16px;align-items:start}.stage h2{margin:0}.key{color:var(--mu);margin:4px 0 0!important}
@@ -948,7 +951,7 @@ correl:[[/not only\b.+\bbut\b|\bboth\b.+\band\b|\beither\b.+\bor\b|\bneither\b.+
 parallel:[[/,.+\b(and|or)\b/i,1,'List three items with a comma and and.','Liệt kê ba thành phần với dấu phẩy và and.']],
 only:[[/^only (when|if|after|by|once)\b/i,1,'Begin with Only when or Only if.','Bắt đầu bằng Only when hoặc Only if.'],[new RegExp('^only .+\\b'+AUX+' (?!be\\b)\\w+','i'),1,'Put the auxiliary verb before the subject.','Đặt trợ động từ trước chủ ngữ.']],
 what:[[/^what\b.+\b(is|was)\b/i,1,'Begin with What and use is before the key idea.','Bắt đầu bằng What và dùng is trước ý quan trọng.'],[/^what\b.+\bit is\b/i,0,'Remove it. The what clause is the subject.','Bỏ it. Mệnh đề what đã là chủ ngữ.']],
-more:[[/^the \w+.+,\s*the \w+/i,1,'Begin both halves with the and a comparative.','Bắt đầu cả hai vế bằng the và dạng so sánh hơn.'],[/\bmore \w+er\b(?<!more (often|other|power|water))/i,0,'Do not use more with an er comparative.','Không dùng more với từ so sánh có đuôi er.']],
+more:[[/^the \w+.+,\s*the \w+/i,1,'Begin both halves with the and a comparative.','Bắt đầu cả hai vế bằng the và dạng so sánh hơn.'],[/\bmore (?!often|other|power|water|computer|paper|teacher|consumer|exercise|over|after|under|number|user|member)\w+er\b/i,0,'Do not use more with an er comparative.','Không dùng more với từ so sánh có đuôi er.']],
 argued:[[/^it (is|was|has|can|could|may)\b.+\b(argued|believed|claimed|said|thought|suggested|assumed|known|accepted) that\b/i,1,'Use It is + reporting verb + that.','Dùng It is + động từ tường thuật + that.']],
 nominal:[[/^(the|a|an)\b.{3,60}?\b(of|in|to)\b/i,1,'Make a noun phrase the subject, such as the growth of.','Dùng cụm danh từ làm chủ ngữ, ví dụ the growth of.'],[/^(the|a) \w+ly (?!skilled|used)\w+ of\b/i,0,'Use an adjective before the noun, not an adverb.','Dùng tính từ trước danh từ, không dùng trạng từ.']],
 with:[[/,\s*with\b.+\w+ing\b/i,1,'Use a comma, with, a noun and a verb with ing.','Dùng dấu phẩy, with, danh từ và động từ dạng ing.']],
@@ -1043,7 +1046,7 @@ LESSON.process=['bi-dong-nang-cao','Bị động nâng cao'];LESSON.twice=['so-s
 /* ---------- answer check ----------
    Returns errors (structure not right yet) and tips (worth a second look). It uses rules for each structure
    and compares noun and verb pairs with the model answer. It is not a full grammar checker. */
-const VBASE='accept act add affect allow appear argue attract avoid become begin believe benefit blame breathe bring build buy call cause change choose claim clean come compare consume cook cool cost create cut damage decide depend deserve destroy develop die disappear discourage do drink drive eat encourage encounter enjoy exist expect explain face fail fall feel fight find follow force forget gain get give go grow happen harm have help hope ignore improve include increase invest keep know lack last lead learn leave let like listen live look lose make mean miss move need offer own pay perform play pollute prefer prevent prove provide pull push raise reach read receive reduce reject remain remember replace require respect return ride rise run save say see seem sell send share shop show sleep smell smoke spend spread stand start stay stop struggle study suffer suggest support survive switch take talk taste teach tend think threaten throw travel trust try turn understand use visit vote waste watch weaken win work worry write'.split(' ');
+const VBASE='solve achieve address protect recycle afford agree recover adapt compete succeed earn borrow repair recognise realise notice manage handle tackle limit control accept act add affect allow appear argue attract avoid become begin believe benefit blame breathe bring build buy call cause change choose claim clean come compare consume cook cool cost create cut damage decide depend deserve destroy develop die disappear discourage do drink drive eat encourage encounter enjoy exist expect explain face fail fall feel fight find follow force forget gain get give go grow happen harm have help hope ignore improve include increase invest keep know lack last lead learn leave let like listen live look lose make mean miss move need offer own pay perform play pollute prefer prevent prove provide pull push raise reach read receive reduce reject remain remember replace require respect return ride rise run save say see seem sell send share shop show sleep smell smoke spend spread stand start stay stop struggle study suffer suggest support survive switch take talk taste teach tend think threaten throw travel trust try turn understand use visit vote waste watch weaken win work worry write'.split(' ');
 const sf=v=>v=='have'?'has':v=='do'?'does':v=='go'?'goes':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':/(s|sh|ch|x)$/.test(v)?v+'es':v+'s';
 const VS=new Set(VBASE.map(sf)),VB=new Set(VBASE),SV=VBASE.map(sf).join('|');
 const IRR='made|built|left|kept|sold|taught|grown|given|spent|held|written|found|lost|paid|bought|caught|chosen|born|run|set|seen|known|done|told|sent|taken|put|cut|thrown|ground|spun|driven|eaten|drawn|stolen|hidden|broken|worn|read|led|fed|won|shown|begun|become|brought|thought|understood|met|laid|torn|struck|bred';
@@ -1057,6 +1060,7 @@ defining:t=>/\bwho (?:they|he|she|it|we) \w+/i.test(t)?M('Who is already the sub
 reduced:t=>/^(?:(?:the|some|many|most|all|these|those) )?\w+(?: \w+)? (?:is|are|was|were) (?:\w+ly )?(?:\w{2,}ed|\w{2,}ing)\b/i.test(t)||new RegExp('^(?:(?:the|some|many|most|all|these|those) )?\\w+(?: \\w+)? (?:is|are|was|were) (?:\\w+ly )?(?:'+IRR+')\\b','i').test(t)?M('Remove is, are, was or were straight after the noun. Keep only the participle.','Bỏ is, are, was hoặc were ngay sau danh từ. Chỉ giữ phân từ.'):0,
 only:(t,m)=>{const AX=/\b(will|can|do|does|did|should|would|could|may|might|is|are|has|have)\b (\w+)/gi,all=[...t.matchAll(AX)],mm=[...m.matchAll(AX)],ok=new Set(mm.length?[mm[mm.length-1][2].toLowerCase()]:[]);
   const md=all.filter(x=>/^(will|can|do|does|did|should|would|could|may|might)$/i.test(x[1])),l=md[md.length-1];if(l&&VB.has(l[2].toLowerCase()))return M('Put the auxiliary verb before the subject in the main clause: will children follow, not children will follow.','Đặt trợ động từ trước chủ ngữ ở mệnh đề chính: will children follow, không phải children will follow.');
+  if(l)return 0;
   return all.some(x=>!VB.has(x[2].toLowerCase())&&(ok.has(x[2].toLowerCase())||new RegExp('^('+DET+')$','i').test(x[2])||(/s$/i.test(x[2])&&!/^(is|was|has|does|always|as|less|thus)$/i.test(x[2]))))?0:M('Put the auxiliary verb before the subject in the main clause: will children follow, not children will follow.','Đặt trợ động từ trước chủ ngữ ở mệnh đề chính: will children follow, không phải children will follow.')},
 linkv:t=>{const g=t.match(/\b(?:seem|appear|become|became|remain|prove|grow|grew|turn|stay|feel|felt|sound)(?:s|ed|d|n)? (?:very |quite |more |so )?(\w+ly)\b(?=\s*(?:[.,;]|$|for\b|to\b|in\b|on\b|at\b|and\b|but\b))/i);return g&&!/^(likely|unlikely|friendly|costly|lonely|deadly|lively|orderly|elderly|ugly|early|daily|timely)$/i.test(g[1])?M('Use an adjective after a linking verb, not an adverb with ly.','Sau động từ nối dùng tính từ, không dùng trạng từ có đuôi ly.'):0},
 while:t=>/^(while|although|though|even though)\b/i.test(t)&&!/,/.test(t)?M('Put a comma after the first clause.','Đặt dấu phẩy sau mệnh đề đầu.'):0,
@@ -1069,7 +1073,7 @@ there:t=>/^there (?:was|were|has been|is) an? (?:\w+ )*?(?:increased|decreased|d
 process:t=>/^(?:the |a )?(?:workers?|people|someone|farmers?|they)\b/i.test(t)?M('Make the thing the subject, not the person.','Đưa vật làm chủ ngữ, không phải người.'):0};
 const TIP={
 coord:t=>/,\s*(and|but|or|so|yet)\b/i.test(t)?0:M('Most writers put a comma before the conjunction between two main clauses.','Thông thường có dấu phẩy trước liên từ nối hai mệnh đề chính.'),
-having:(t,m)=>{const h=x=>words((x.split(/,(.+)/)[1]||'')).slice(0,4),a=h(t),b=h(m);return a.some(w=>/^(they|he|she|it|we|people)$/.test(w)||(b.includes(w)&&!/^(the|a|an|of|in|to|now|then|is|are)$/.test(w)))?0:M('Check the subject after the comma. It must be the person or thing that did the first action.','Kiểm tra chủ ngữ sau dấu phẩy. Đó phải là đối tượng thực hiện hành động đầu tiên.')}};
+having:(t,m)=>{if(!m)return 0;const h=x=>words((x.split(/,(.+)/)[1]||'')).slice(0,4),a=h(t),b=h(m);return a.some(w=>/^(they|he|she|it|we|people)$/.test(w)||(b.includes(w)&&!/^(the|a|an|of|in|to|now|then|is|are)$/.test(w)))?0:M('Check the subject after the comma. It must be the person or thing that did the first action.','Kiểm tra chủ ngữ sau dấu phẩy. Đó phải là đối tượng thực hiện hành động đầu tiên.')}};
 RULE.reduceding=RULE.reduced;RULE.appos=RULE.appos2;TIP.having2=TIP.having;
 CK.while=CK.while.filter(r=>String(r[0])!='/,/');CK.nondef=CK.nondef.slice(0,2);
 CK.coord[0]=[/\b(and|but|or|so|yet)\b/i,1,'Join the clauses with and, but, or, so or yet.','Nối các mệnh đề bằng and, but, or, so hoặc yet.'];
@@ -1078,14 +1082,36 @@ CK.having.push([/^[^,]+,\s*(the|this) (chart|graph|table|diagram|figure shows)\b
 CK.twice=[[/\b(twice|half|(three|four|five|six|seven|eight|nine|ten) times|one and a half times) as \w+\b.*\bas\b/i,1,'Use twice, half or three times with as ... as.','Dùng twice, half hoặc three times với as ... as.'],[/\b(twice|times) (more|higher|larger|bigger|longer)\b/i,0,'Use as many as or as much as, not more than.','Dùng as many as hoặc as much as, không dùng more than.']];
 CK.approx=[[/\b((just|slightly|well|a little) (under|over|below|above)|roughly|approximately|around|about|nearly|almost|close to)\b/i,1,'Use a phrase such as just under, roughly, almost or slightly over.','Dùng cụm như just under, roughly, almost hoặc slightly over.'],[/\bthe (third|quarter|fifth|tenth) of\b/i,0,'Use a before the fraction: a third, a quarter.','Dùng a trước phân số: a third, a quarter.']];
 CK.process=[[new RegExp('\\b(is|are|was|were|been|being)\\b (?:then |next |finally |first |later |\\w+ly )*(\\w{2,}ed|'+IRR+')\\b','i'),1,'Use be and a past participle (V3/ed).','Dùng be và quá khứ phân từ (V3/ed).'],[/\b(is|are) (then |next |finally )?(wash|heat|dry|cool|crush|pick|mix|melt|collect|sort|clean|pack|roast|filter|pump|grind|take|check)\b/i,0,'After be, use the past participle, not the base form.','Sau be, dùng quá khứ phân từ, không dùng động từ nguyên mẫu.']];
+CK.there[0]=[/^there (was|were|is|are|(?:has|have|had|will) (?:also )?be(?:en)?)\b/i,1,'Begin with There was or There were.','Bắt đầu bằng There was hoặc There were.'];
+CK.there.push([/^there (?:were|are|have been) an? (?!number|few|lot|couple|range|variety|total)/i,0,'Use was, is or has been before a singular noun.','Dùng was, is hoặc has been trước danh từ số ít.']);
+CK.which.push([/,\s*which (it|they|this|he|she) \w+/i,0,'Remove it, this or they. Which is already the subject.','Bỏ it, this hoặc they. Which đã là chủ ngữ.']);
+CK.which.push([/,\s*which (have|are|were|do)\b/i,0,'Which refers to the whole idea before it, so the verb is singular.','Which thay cho cả ý phía trước nên động từ chia số ít.']);
+CK.with[0]=[/,\s*with\b.+\b(\w{2,}ing|in|at|on|as|over|under|to)\b/i,1,'Use a comma, with, a noun and a verb with ing.','Dùng dấu phẩy, with, danh từ và động từ dạng ing.'];
+CK.with.push([/,\s*with\b[^,]*\b(was|were|is|are|reached|rose|fell|stood)\b/i,0,'With takes a noun and a verb with ing, not a full clause.','With đi với danh từ và động từ dạng ing, không đi với mệnh đề đầy đủ.']);
+CK.having.push([new RegExp('^(?:not )?having (?:(?:accept|allow|build|buy|choose|develop|do|eat|find|finish|fall|get|give|go|grow|have|improve|learn|leave|lose|make|move|pay|peak|reach|rise|see|sell|spend|stay|start|study|take|teach|use|win|work|write|live|complete|increase|decline|drop)\\b)','i'),0,'After Having, use the past participle, not the base form.','Sau Having, dùng quá khứ phân từ, không dùng động từ nguyên mẫu.']);
+CK.having2=CK.having;
+CK.approx.push([/\b(under|over|about|around|roughly|approximately|nearly|almost) (third|quarter|fifth|tenth)\b/i,0,'Add a before the fraction: about a quarter.','Thêm a trước phân số: about a quarter.']);
+CK.approx.push([/\b(?:thirds?|quarters?|fifths?|tenths?) (?!of|in|by|to|the|from|over|and|or|as|more|less|between|during|at|on|for|were|was|is|are|did|had|chose|used|owned|lived|worked|said|preferred|drove|travelled|studied|smoked)\w+s\b/i,0,'Add of after the fraction: a third of students.','Thêm of sau phân số: a third of students.']);
+CK.were[0]=[new RegExp('^(?:(?:were\\b[^,]+\\bto \\w+[^,]*)|had\\b[^,]+\\b(?:\\w{2,}ed|been|'+IRR+')\\b[^,]*|should\\b[^,]+|were\\b(?![^,]*\\b(?:'+VBASE.filter(v=>!/^(cost|work|use|travel|study|fall|harm|help|change|visit|run|sleep|smoke|face|cause|waste|play|exercise|cook|support|respect|trust|damage|benefit|increase|share|show|start|stop|move|drink|feel|look|return|ride|cut|need|cool|clean|live|like|open)$/.test(v)).concat('tax','ban','invest').join('|')+')\\b)[^,]+),','i'),1,'Begin with Were + subject + to + verb, and add a comma.','Bắt đầu bằng Were + chủ ngữ + to + động từ, rồi đặt dấu phẩy.'];
+/* checks used for every structure */
+const FAKE='cutted|putted|costed|builded|maked|teached|buyed|thinked|spended|leaved|selled|catched|grinded|writed|gived|taked|choosed|growed|falled|rised|hurted|shutted|keeped|meaned|losed|payed|finded|bringed|goed|drived|eated|drinked|breaked|speaked|holded|feeled|telled|runned|begined|knowed|spreaded|splitted';
+const GEN=[
+ [new RegExp('\\b('+FAKE+')\\b','i'),'This verb is irregular. Check its past form: ','Đây là động từ bất quy tắc. Kiểm tra dạng quá khứ: '],
+ [/^(?:the |these |those |many |some |most )?(?!news|series|means|species|physics|politics|economics|mathematics|maths|statistics|athletics|this|what|as|always|sometimes|perhaps|james|paris)(\w+[^suia\W]s (?:is|was|has))\b/i,'The subject is plural. Check the verb in: ','Chủ ngữ là số nhiều. Kiểm tra động từ trong: '],
+ [/\b((?:students|people|children|teachers|parents|workers|men|women|adults|teenagers|families|those) which)\b/i,'Use who for people, not which: ','Dùng who cho người, không dùng which: '],
+ [new RegExp('(?:^|, |\\b(?:but|because|so|yet|and|when|if|while|although) )((?:it|he|she) (?:'+VBASE.filter(v=>!/^(cost|cut|read|run|let|put|spread)$/.test(v)).join('|')+'))\\b','i'),'Add s or es to the verb in: ','Thêm s hoặc es vào động từ trong: '],
+ [/\b(a (?:increase|improvement|example|idea|important|essential|effective|expensive|easy|early|enormous|average|old|open|other|answer|area|office|employee|environment|education|economic|adult|animal|effort|issue|opportunity|upward|overall|obvious))\b/i,'Use an before a vowel sound: ','Dùng an trước nguyên âm: '],
+ [/\b((?:a|an|the) (?:gradually|sharply|slightly|steadily|rapidly|significantly|dramatically|considerably|slowly|suddenly|moderately|quickly) (?:increase|rise|fall|decline|drop|decrease|growth|change|reduction|improvement))\b/i,'Use an adjective before a noun, not an adverb: ','Dùng tính từ trước danh từ, không dùng trạng từ: '],
+ [/([.?!]) [A-Z]/,'Write one sentence only. Check the full stop in the middle','Chỉ viết một câu. Kiểm tra dấu chấm ở giữa câu']];
 function grade(id,t,model){
   t=t.trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');model=model||'';const e=[],tip=[];
   for(const [r,want,en,vi] of CK[id])if(r.test(t)!=!!want)e.push([en,vi]);
+  for(const [r,en,vi] of GEN){const g=t.match(r);if(g){const w=/^[.?!]$/.test(g[1])?'.':g[1].toLowerCase()+'.';e.push([en+w,vi+w])}}
   const x=RULE[id]&&RULE[id](t,model);if(x&&!e.length)e.push(x);
   if(!/^[A-Z0-9]/.test(t))e.push(M('Begin with a capital letter.','Viết hoa chữ cái đầu câu.'));
   if(!/[.?!]$/.test(t))e.push(M('End with a full stop.','Kết thúc câu bằng dấu chấm.'));
   /* agreement: known plural subject at the start of a clause, or after who, which, that */
-  const g=t.match(new RegExp('(?:^|, |\\b(?:but|because|so|when|if|while|although|though) )(?:the )?('+PLUR+')(?: who| that| which)? (is|was|'+SV+')\\b(?! of)','i'));let agr=g&&!/^(all|some|most|few|many|several) \w+s$/i.test(g[1])||g&&/(is|was|has|does)$/i.test(g[2])?g[1]+' '+g[2]:'';
+  const g=t.match(new RegExp('(?:^|, |\\b(?:but|because|so|yet|when|if|while|although|though|that|unless|since) )(?:the )?('+PLUR+')(?: who| that| which)? (is|was|'+SV+')\\b(?! of)','i'));let agr=g&&!/^(all|some|most|few|many|several) \w+s$/i.test(g[1])||g&&/(is|was|has|does)$/i.test(g[2])?g[1]+' '+g[2]:'';
   const mw=words(model),tw=words(t),flip={is:'are',are:'is',was:'were',were:'was',has:'have',have:'has'};
   for(let i=1;i<mw.length&&!agr;i++){const v=mw[i],o=flip[v]||(VB.has(v)?sf(v):VS.has(v)?VBASE.find(b=>sf(b)==v):'');if(!o)continue;for(let k=1;k<tw.length;k++)if(tw[k]==o&&tw[k-1]==mw[i-1]&&!/^(to|will|can|would|should|could|may|might|must|not|do|does)$/.test(tw[k-1])&&!mw.includes(o)){agr=tw[k-1]+' '+tw[k];break}}
   if(agr)e.push(M('Check the verb in: '+agr.toLowerCase()+'. Does it agree with its subject?','Kiểm tra động từ trong: '+agr.toLowerCase()+'. Động từ đã hợp với chủ ngữ chưa?'));
@@ -1099,18 +1125,25 @@ const KEY='ts-sentence-grower',T=(e,v)=>lang=='vi'?v:e;
 const paint=(m,a)=>'<span>'+m.replace(/\{(\+?)(\w)\|([^}]*)\}/g,(_,n,r,t)=>`<mark class="k-${r}${n&&a?' new':''}">${t}</mark>`)+'</span>';
 const G=GROUPS.map(([n,ids],i)=>[n,ids.map(x=>S.findIndex(s=>s.id==x)),GVI[i]]);
 let lang=store.get('ts-lang')||DEF,done=new Set(),cur=0,step=1,task=0,par=2,ps=0,pi=0,ans={},mode='one',mx=null;
-try{const j=JSON.parse(store.get(KEY)||'{}');done=new Set((j.done||[]).filter(i=>VN[i]));if(j.ans&&typeof j.ans=='object')ans=j.ans;if(j.mx&&Array.isArray(j.mx.s)&&j.mx.s.length==10&&j.mx.s.every(x=>PQ[x[0]]&&PQ[x[0]][x[1]]))mx={s:j.mx.s,a:j.mx.a||{}};const k=S.findIndex(s=>s.id==j.last);cur=k<0?S.findIndex(s=>s.id=='defining'):k}catch(e){cur=S.findIndex(s=>s.id=='defining')}
-const save=()=>store.set(KEY,JSON.stringify({done:[...done],last:S[cur].id,ans,mx}));
+try{const j=JSON.parse(store.get(KEY)||'{}');done=new Set((j.done||[]).filter(i=>VN[i]));if(j.ans&&typeof j.ans=='object')for(const k in j.ans)if(PQ[k]&&j.ans[k]&&typeof j.ans[k]=='object')ans[k]=j.ans[k];if(j.mx&&Array.isArray(j.mx.s)&&j.mx.s.length==10&&j.mx.s.every(x=>PQ[x[0]]&&PQ[x[0]][x[1]]))mx={s:j.mx.s,a:j.mx.a&&typeof j.mx.a=='object'?j.mx.a:{}};const k=S.findIndex(s=>s.id==j.last);cur=k<0?S.findIndex(s=>s.id=='defining'):k}catch(e){cur=S.findIndex(s=>s.id=='defining')}
+let sv=0;const flush=()=>{if(sv){clearTimeout(sv);sv=0;store.set(KEY,JSON.stringify({done:[...done],last:S[cur].id,ans,mx}))}};
+const save=()=>{if(!sv)sv=setTimeout(flush,300)};
+addEventListener('pagehide',flush);let seen=null;addEventListener('pagehide',()=>seen=store.get(KEY));addEventListener('pageshow',e=>{if(e.persisted&&store.get(KEY)!==seen)location.reload()});document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 const X=i=>{const s=S[i];return lang=='vi'?{...s,...VN[s.id],st:s.st.map((x,n)=>[VN[s.id].st[n],x[1]])}:s};
 const inG=g=>g[1].filter(i=>!task||S[i].task==task),vis=()=>G.flatMap(inG);
 const TICK='<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>';
+let lk='';
 function list(){
-  const g=G.filter(x=>inG(x).length),L=$('list');
-  L.innerHTML=g.map(x=>`<h3>${T(x[0],x[2])}</h3>`+inG(x).map(i=>`<button type="button" data-i="${i}" aria-current="${i==cur}">${X(i).t}${done.has(S[i].id)?TICK:''}</button>`).join('')).join('');
-  $('pick').innerHTML=g.map(x=>`<optgroup label="${T(x[0],x[2])}">`+inG(x).map(i=>`<option value="${i}" ${i==cur?'selected':''}>${X(i).t}${done.has(S[i].id)?' ✓':''}</option>`).join('')+'</optgroup>').join('');
+  const L=$('list'),key=lang+task;
+  if(lk!=key){lk=key;const g=G.filter(x=>inG(x).length);
+    L.innerHTML=g.map(x=>`<h3>${T(x[0],x[2])}</h3>`+inG(x).map(i=>`<button type="button" data-i="${i}">${X(i).t}${TICK}</button>`).join('')).join('');
+    $('pick').innerHTML=g.map(x=>`<optgroup label="${T(x[0],x[2])}">`+inG(x).map(i=>`<option value="${i}">${X(i).t}</option>`).join('')+'</optgroup>').join('')}
+  for(const b of L.querySelectorAll('button')){const i=+b.dataset.i,d=done.has(S[i].id);b.setAttribute('aria-current',i==cur);b.classList.toggle('dn',d)}
+  for(const o of $('pick').options){const t=X(+o.value).t+(done.has(S[+o.value].id)?' ✓':'');if(o.text!=t)o.text=t}
+  $('pick').value=cur;
   for(const b of $('fil').children)b.setAttribute('aria-pressed',b.dataset.t==task);
-  const on=L.querySelector('[aria-current=true]');if(on){const t=on.offsetTop;if(t<L.scrollTop+20||t+50>L.scrollTop+L.clientHeight)L.scrollTop=t-90}
-  $('ptx').textContent=T(`Learned ${done.size} of ${S.length}`,`Đã học ${done.size} / ${S.length}`);$('pbar').style.width=done.size/S.length*100+'%';
+  const on=L.querySelector('[aria-current=true]');if(on&&L.clientHeight){const t=on.offsetTop;if(t<L.scrollTop+20||t+50>L.scrollTop+L.clientHeight)L.scrollTop=t-90}
+  $('ptx').textContent=T(`Learned ${done.size} of ${S.length}`,`Đã học ${done.size} / ${S.length}`);$('pbar').style.transform=`scaleX(${done.size/S.length})`;
 }
 function draw(anim){
   const s=X(cur),m=s.st[step][1],end=step==s.st.length-1;
@@ -1142,7 +1175,7 @@ function prac(){
   $('ptag').textContent=mxm?T('Rewrite as one formal sentence','Viết lại thành một câu trang trọng'):`${L[LV3(pi)]} | ${T(...PN[q.t])}`;
   $('pp').textContent=mxm?q.p.replace(/\s*\((use|stress)[^)]*\)/,''):q.p;$('pp').lang=q.t=='v'?'vi':'en';$('pa').placeholder=T('Write the whole sentence here','Viết cả câu vào đây');
   $('mxs').hidden=$('newmix').hidden=!mxm;for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m==mode);
-  if(mxm){const v=(m[pi]||{}).u||'';$('mxsel').innerHTML=`<option value="">${T('Choose a structure','Chọn cấu trúc')}</option>`+G.map(x=>`<optgroup label="${T(x[0],x[2])}">`+x[1].map(i=>`<option value="${S[i].id}">${X(i).t}</option>`).join('')+'</optgroup>').join('');$('mxsel').value=v}
+  if(mxm){const v=(m[pi]||{}).u||'';if($('mxsel').dataset.l!=lang)$('mxsel').dataset.l=lang,$('mxsel').innerHTML=`<option value="">${T('Choose a structure','Chọn cấu trúc')}</option>`+G.map(x=>`<optgroup label="${T(x[0],x[2])}">`+x[1].map(i=>`<option value="${S[i].id}">${X(i).t}</option>`).join('')+'</optgroup>').join('');$('mxsel').value=v}
 }
 const setQ=n=>{pi=n;prac();$('pa').value=(bag()[pi]||{}).t||'';$('pout').innerHTML='';$('cpmsg').textContent='';$('cpbox').hidden=true};
 const setMode=m=>{mode=m;if(m=='mix'&&!mx)newMix();setQ(0);save()};
@@ -1187,23 +1220,24 @@ function setLang(l){
   $('rl').innerHTML=RULES.map(r=>`<div><h3>${T(r[0],r[2])}</h3><p>${T(r[1],r[3])}</p></div>`).join('');
   for(const h of all('.hd'))h.innerHTML='<tr>'+T(['Function','Words','Vietnamese','Example'],['Chức năng','Từ','Nghĩa tiếng Việt','Ví dụ']).map(x=>`<th>${x}</th>`).join('')+'</tr>';
   for(const [id,d,v] of [['lv',LV,LVV],['cj',CJ,CJV]])$(id).innerHTML=d.map((r,i)=>`<tr><td>${T(r[0],v[i])}</td><td lang="en">${r[1]}</td><td lang="vi">${r[2]}</td><td lang="en">${r[3]}</td></tr>`).join('');
-  $('side').setAttribute('aria-label',T('Structures','Cấu trúc'));list();draw();info();prac();para();mix();
+  $('side').setAttribute('aria-label',T('Structures','Cấu trúc'));$('pout').innerHTML='';$('cpmsg').textContent='';list();draw();info();prac();para();mix();
 }
-const pres=on=>{document.body.classList.toggle('present',on);$('exit').hidden=!on;draw();if(on){const q=R.requestFullscreen&&R.requestFullscreen();q&&q.catch&&q.catch(()=>{});$('next').focus()}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+const pres=on=>{document.body.classList.toggle('present',on);$('exit').hidden=!on;draw();if(on){const q=R.requestFullscreen&&R.requestFullscreen();q&&q.catch&&q.catch(()=>{});$('next').focus()}else{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('present').focus({preventScroll:true})}};
 $('list').onclick=e=>{const b=e.target.closest('button');b&&show(+b.dataset.i)};
 $('pick').onchange=e=>show(+e.target.value);
 $('fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;task=+b.dataset.t;const v=vis();v.includes(cur)?list():show(v[0])};
-const toPrac=()=>{$('practice').scrollIntoView();$('pa').focus({preventScroll:true})};
+const go=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const toPrac=()=>{if(mixing())setMode('one');go('practice');$('pa').focus({preventScroll:true})};
 $('next').onclick=()=>step==3?toPrac():grow(1);$('goprac').onclick=toPrac;$('back').onclick=()=>grow(-1);$('nx').onclick=()=>move(1);
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b){const n=+b.dataset.s,up=n>step;step=n;draw(up);$('steps').children[n].focus()}};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(b)setQ(+b.dataset.q)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){setQ(+b.dataset.q);$('chips').querySelector(`[data-q='${pi}']`).focus({preventScroll:true})}};
 $('pcheck').onclick=check;$('pshow').onclick=()=>$('pout').innerHTML=model();
 $('phint').onclick=()=>{const q=item(),u=usedId()||q.id;$('pout').innerHTML=(mixing()?`<p><strong>${T('One structure that fits','Một cấu trúc phù hợp')}:</strong> ${byId(q.id).t}</p>`:'')+`<p><strong>${T('Pattern','Công thức')}:</strong> ${byId(u).f}</p>`+(u==q.id?`<p><strong>${T('One way to begin','Một cách mở đầu')}:</strong> <span lang="en">${q.m.split(' ').slice(0,q.t=='v'?4:3).join(' ')} ...</span></p>`:'')};
 $('modes').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!=mode)setMode(b.dataset.m)};
-$('mxsel').onchange=()=>{bag()[pi]={...bag()[pi],u:$('mxsel').value,ok:undefined};save();$('pout').innerHTML=''};
+$('mxsel').onchange=()=>{bag()[pi]={...bag()[pi],u:$('mxsel').value,ok:undefined};save();prac();$('pout').innerHTML=''};
 $('newmix').onclick=()=>{newMix();setQ(0);save()};$('copya').onclick=copyA;
 $('pnext').onclick=()=>{setQ((pi+1)%10);$('pa').focus({preventScroll:true})};
-$('pa').oninput=()=>{bag()[pi]={...bag()[pi],t:$('pa').value};save()};
+$('pa').oninput=()=>{const m=bag(),o=m[pi]||{},was=o.ok!==undefined;m[pi]={...o,t:$('pa').value,ok:undefined};if(was)prac();save()};
 $('done').onclick=()=>{const i=S[cur].id;done.has(i)?done.delete(i):done.add(i);save();list();info()};
 $('present').onclick=()=>pres(true);$('exit').onclick=()=>pres(false);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present'))pres(false)});
@@ -1212,7 +1246,7 @@ addEventListener('keydown',e=>{if(!document.body.classList.contains('present'))r
 $('par').onclick=e=>{const b=e.target.closest('button');if(b){par=+b.dataset.p;ps=0;para()}};
 $('ptext').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.target.click()}};
 $('ptext').onclick=e=>{const b=e.target.closest('[data-i]');if(b){ps=+b.dataset.i;para();$('ptext').children[ps].focus({preventScroll:true})}};
-$('pnote').onclick=e=>{const b=e.target.closest('#see');if(b){show(+b.dataset.k);$('grow').scrollIntoView()}};
+$('pnote').onclick=e=>{const b=e.target.closest('#see');if(b){show(+b.dataset.k);go('grow')}};
 $('mi').onchange=$('ms').onchange=mix;
 $('mr').onclick=()=>{let a,b;do{a=Math.random()*IDEAS.length|0;b=Math.random()*PATT.length|0}while(a==$('mi').value&&b==$('ms').value);$('mi').value=a;$('ms').value=b;mix()};
 for(const s of document.querySelectorAll('[data-fold]')){const b=document.createElement('button');b.type='button';b.className='foldb';const f=()=>{const c=s.classList.contains('shut');b.dataset.en=c?'Show':'Hide';b.dataset.vi=c?'Xem':'Thu gọn';b.textContent=b.dataset[lang];b.setAttribute('aria-expanded',!c)};s.classList.add('shut');s.querySelector('h2').after(b);f();b.onclick=()=>{s.classList.toggle('shut');f()}}
