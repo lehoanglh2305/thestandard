@@ -69,16 +69,17 @@ details summary{cursor:pointer;font:600 16px/44px Lexend,sans-serif;color:var(--
 <div class="fl">Thời gian, phút<select id="cM" data-seg><option>15</option><option selected>25</option><option>30</option><option>40</option></select></div>
 <div class="fl">Cách đi<select id="cV" data-seg><option value="chest">Mở hòm</option><option value="dice">Xí ngầu D&amp;D</option></select></div>
 <label class="fl" for="cH">Phong cách bàn cờ<select id="cH"><option value="?">Mở hòm để quay ngẫu nhiên</option></select></label>
-<details><summary>Tuỳ chọn câu hỏi</summary><div class="two"><label class="fl" for="cE">Từ vựng<select id="cE"><option value="both">IELTS và TOEIC</option><option value="I">Chỉ IELTS</option><option value="T">Chỉ TOEIC</option></select></label>
+<details id="pick"><summary>Luyện theo ý mình <span id="pS"></span></summary><div class="two"><label class="fl" for="cE">Từ vựng<select id="cE"><option value="both">IELTS và TOEIC</option><option value="I">Chỉ IELTS</option><option value="T">Chỉ TOEIC</option></select></label>
 <label class="fl" for="cQ">Mỗi câu hỏi<select id="cQ"><option value="15">15 giây</option><option value="20" selected>20 giây</option><option value="30">30 giây</option><option value="45">45 giây</option></select></label>
 <label class="ck"><input type="checkbox" id="cG" checked>Ngữ pháp</label><label class="ck"><input type="checkbox" id="cS" checked>Truth or Dare và nói</label>
-<label class="ck"><input type="checkbox" id="cX" checked>Gõ từ, xếp câu, tìm lỗi</label></div></details>
+</div><div class="pk"><b>Dạng câu</b><div id="pF"></div><b>Chủ đề từ vựng</b><div id="pV"></div><b id="pGt">Điểm ngữ pháp</b><div id="pG"></div><p id="pN" role="status"></p></div></details>
 <button class="go" id="host">Tạo phòng online</button><button id="local">Chơi chung một máy</button></div>
 <p id="stat" role="status"></p>
 </div>
 </main>
 
 <style>
+.pk>b{display:block;margin:14px 0 8px}.pk>div{display:flex;flex-wrap:wrap;gap:8px}.pk>[hidden]{display:none}.pk button{min-height:44px;padding:6px 14px;font-size:15px;text-align:left;width:auto;height:auto}.pk button i{font-style:normal;font-size:13px;opacity:.7;margin-left:6px}.pk button[aria-pressed=true]{background:#1E3A60;color:#fff;border-color:#1E3A60}.pk p{margin:12px 0 0;font-size:14px;line-height:1.45}#pS{font-weight:400}
 #lobby{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,40px);display:grid;gap:18px}
 #lbk{border:0;background:var(--deep);color:#fff;display:inline-flex;justify-self:start;align-items:center;gap:8px;width:auto;height:46px;padding:0 18px 0 12px}#lbk svg{width:22px;height:22px}
 .room{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:var(--deep);color:#fff;border-radius:20px;padding:22px 26px}
@@ -209,7 +210,7 @@ dialog{border:0;border-radius:18px;padding:24px;max-width:min(92vw,560px);color:
 <div id="toast" role="status" hidden></div>
 
 <script src="emote.js?v=20261224a"></script>
-<script src="ty-phu-data.js?v=20261224a"></script>
+<script src="ty-phu-data.js?v=20261226a"></script>
 <script id="engine">
 /* ===== Luật chơi. Máy chủ phòng giữ toàn bộ ván, các máy khác chỉ nhận trạng thái. ===== */
 const TP=(()=>{
@@ -241,8 +242,10 @@ const tiles=(ex,D)=>{const T=[],k=ex==='both'?ORD:ORD.filter(x=>D.vocab[x].ex===
 /* tiền thuê, dùng chung cho luật chơi và giao diện */
 const fullOf=(S,T,p)=>{const o=S.own[p];return!!o&&T[p].t==='land'&&LAND.filter(q=>T[q].g===T[p].g).every(q=>S.own[q]&&S.own[q][0]===o[0])},stns=(S,i)=>STN.filter(q=>S.own[q]&&S.own[q][0]===i).length,
  rentOf=(S,T,p)=>{const o=S.own[p],x=(S.fx&&S.fx.k==='x2'?2:1)*(S.fest===p?2:1);return T[p].t==='stn'?FARE[stns(S,o[0])]*x:Math.round(T[p].pr*RENT[o[1]]*(fullOf(S,T,p)?1.5:1)*x/10)*10};
+/* câu đã gặp ở các ván trước trên máy này, để ván sau ưu tiên câu mới */
+const seen0=()=>{try{return JSON.parse(localStorage.getItem('ts_typhu_seen_v1'))||{}}catch(e){return{}}},keep=s=>{try{localStorage.setItem('ts_typhu_seen_v1',JSON.stringify(s))}catch(e){}};
 class Game{
- constructor(cfg,D,H,st){this.cfg=cfg;this.D=D;this.H=H;this.T=tiles(cfg.ex,D);this.seen={};this.ans={};this.at={};this.votes={};
+ constructor(cfg,D,H,st){this.cfg=cfg;this.D=D;this.H=H;this.T=tiles(cfg.ex,D);this.seen=seen0();this.ans={};this.at={};this.votes={};
   this.s=st||{ph:'',key:1,turn:0,round:1,th:cfg.th&&cfg.th!=='?'?cfg.th:null,teams:Array.from({length:cfg.teams},(_,i)=>({n:NAMES[i],m:START,pos:0,sh:0,ci:0,st:0,fz:0,po:0,bk:0,db:0,sk:cfg.sk&&cfg.sk[i]!=null?cfg.sk[i]:i,sp:0,ld:0})),own:{},pot:0,fx:null,fest:null,lease:{},ins:{},left:cfg.min*60000,hist:[],score:{}};this.now=Date.now;this.due=null}
  set(ph,ms,next,o){const s=this.s;s.ph=ph;s.key++;this.tot=ms;this.due=ms==null?null:this.now()+ms;this.next=next;this.x=o||{};this.H.push()}
  tick(dt){if(this.paused||this.s.ph==='end')return;this.s.left-=dt;if(this.due!=null&&this.now()>=this.due)this.go()}
@@ -337,17 +340,18 @@ class Game{
   if(val==='up'){this.t.m-=120;const L=this.lots(i).sort((a,b)=>this.T[b].pr-this.T[a].pr);s.own[L[0]][1]++;return this.note('Xây thêm một tầng',this.T[L[0]].n+' cao thêm một tầng.',3,['joy'])}
   if(val==='ag'){this.t.m-=100;this.again=1;return this.note('Mua thêm lượt','Đội '+nm+' được '+(this.dc?'gieo':'mở hòm')+' thêm một lần nữa.',2,['joy'])}
   this.note('Không mua gì','Đội '+nm+' để dành tiền.')}
- form(why,x){if(this.cfg.mix===false||this.t.st<=-3)return'mc';const h=()=>['type','ord','err'][rnd(3)],p=this.t.pos,pr=this.T[p].pr;
+ form(why,x){const k=this.form0(why,x),A=this.cfg.fm||[];return why==='rush'||why==='coop'||!A.length||A.includes(k)?k:A[rnd(A.length)]}
+ form0(why,x){if(this.cfg.mix===false||this.t.st<=-3)return'mc';const h=()=>['type','ord','err'][rnd(3)],p=this.t.pos,pr=this.T[p].pr;
   switch(why){case'buy':return x.how==='lease'||pr<200?'mc':pr<300||x.step===2?h():'mc';case'up':return['mc','type',h()][this.s.own[p][1]];case'exam':return h();case'jail':return'ord';case'raid':return'err';case'quiz':return['mc','type',['ord','err'][rnd(2)]][x.lv];case'rent':case'bonus':case'bet':return rnd(3)?'mc':h()}return'mc'}
  pickQ(why,x={}){const D=this.D,T=this.T[this.t.pos],land=T.t==='land',pr=T.pr||200,k=this.form(why,x),want=why==='quiz'?1+x.lv:why==='exam'?3:why==='rush'||why==='coop'||why==='save'||x.how==='lease'?1:why==='up'?Math.min(3,1+this.s.own[this.t.pos][1]):pr<200?1:pr<300||x.step===1?2:3;
-  if(k==='ord'||k==='err'){const L=D[k].map((q,i)=>[k+i,q]),f=([id,q])=>(this.seen[id]||0)*10+Math.abs(q[0]-want)+Math.random()*.5,[id,q]=L.reduce((a,b)=>{const y=f(b);return y<a[0]?[y,b]:a},[1e9])[1];this.seen[id]=(this.seen[id]||0)+1;const g=q[1].split('|');
+  if(k==='ord'||k==='err'){const L=D[k].map((q,i)=>[k+i,q]),f=([id,q])=>(this.seen[id]||0)*10+Math.abs(q[0]-want)+Math.random()*.5,[id,q]=L.reduce((a,b)=>{const y=f(b);return y<a[0]?[y,b]:a},[1e9])[1];this.seen[id]=(this.seen[id]||0)+1;keep(this.seen);const g=q[1].split('|');
    if(k==='ord'){let o=shuf(g);for(let n=0;n<9&&o.join()===g.join();n++)o=shuf(g);return{k,q:q[2],o,r:g.join(' '),c:'',v:q[2]}}
    const w=g.findIndex(v=>v[0]==='*'),o=g.map(v=>v.replace('*',''));return{k,q:o.join(' '),o,r:o[w],x:q[2],f:o.map((v,n)=>n===w?q[2]:v).filter(Boolean).join(' '),c:'',v:q[3]}}
-  const gram=k!=='type'&&this.cfg.gram&&(why==='rent'||why==='exam'||why==='bonus'||why==='bet'||Math.random()<.28);
-  const V=Object.keys(D.vocab).filter(k=>this.cfg.ex==='both'||D.vocab[k].ex===this.cfg.ex),L=gram?D.gram.map((q,i)=>['g'+i,q]):(land?[T.k]:V).flatMap(k=>D.vocab[k].q.map((q,i)=>[k+i,q]));
-  const f=([id,q])=>(this.seen[id]||0)*10+Math.abs(q[0]-want)+Math.random()*.5,[id,q]=L.reduce((a,b)=>{const x=f(b);return x<a[0]?[x,b]:a},[1e9])[1];this.seen[id]=(this.seen[id]||0)+1;
+  const VT=this.cfg.vt||[],GT=this.cfg.gt||[],gram=k!=='type'&&this.cfg.gram&&(why==='rent'||why==='exam'||why==='bonus'||why==='bet'||Math.random()<(GT.length?.6:.28));
+  const V0=Object.keys(D.vocab).filter(k=>this.cfg.ex==='both'||D.vocab[k].ex===this.cfg.ex),V1=V0.filter(k=>VT.includes(k)),V=V1.length?V1:V0,L=gram?D.gram.map((q,i)=>['g'+i,q]).filter(([,q])=>!GT.length||GT.includes(q[4])):(land&&V.includes(T.k)?[T.k]:V).flatMap(k=>D.vocab[k].q.map((q,i)=>[k+i,q]));
+  const f=([id,q])=>(this.seen[id]||0)*10+Math.abs(q[0]-want)+Math.random()*.5,[id,q]=L.reduce((a,b)=>{const x=f(b);return x<a[0]?[x,b]:a},[1e9])[1];this.seen[id]=(this.seen[id]||0)+1;keep(this.seen);
   if(k==='type')return{k,q:q[1],o:[],r:q[2],c:q[4],v:q[5],h:q[2].split(' ').map(w=>w[0]+' _'.repeat(w.length-1)).join('   ')};
-  if(!gram&&(why==='rush'||Math.random()<.25)){const W=shuf(V.flatMap(k=>D.vocab[k].q)).filter(w=>w[4]!==q[4]&&w[5]!==q[5]).slice(0,3).map(w=>w[4]);return{q:'Cụm từ nào có nghĩa là: '+q[5]+'?',o:shuf([q[4],...W]),r:q[4],c:q[4],v:q[5]}}
+  if(!gram&&(why==='rush'||Math.random()<.25)){const W=shuf(V0.flatMap(k=>D.vocab[k].q)).filter(w=>w[4]!==q[4]&&w[5]!==q[5]).slice(0,3).map(w=>w[4]);return{q:'Cụm từ nào có nghĩa là: '+q[5]+'?',o:shuf([q[4],...W]),r:q[4],c:q[4],v:q[5]}}
   return{q:q[1],o:shuf([q[2],...q[3]]),r:q[2],c:gram?'':q[4],v:gram?q[4]:q[5]}}
  ask(why,o){this.ans={};this.at={};this.t0=this.now();const Q=this.pickQ(why,o),p=this.t.pos;let dz=0;if(this.t.st<=-3&&!Q.k&&Q.o.length>3){dz=1;Q.o.splice(Q.o.findIndex(v=>v!==Q.r),1)}this.set('ask',this.cfg.local?null:this.cfg.ask*1000+(Q.q.length>70?4000:0)+({type:8000,ord:12000,err:5000}[Q.k]||0),'close',{why,Q,amt:why==='rent'?this.rent(p):0,dz,...o})}
  on(){return this.cfg.local?[{id:'local',tm:this.s.turn,on:1}]:this.H.players().filter(p=>p.on&&p.tm!=null)}
@@ -394,7 +398,7 @@ class Game{
  rate(){this.ask('loan',{amt:this.nd})}
  /* thang thưởng: dừng lại hay trả lời câu khó hơn */
  rung(){const lv=this.x.lv;this.pick('quiz','Dừng hay đi tiếp?',`Câu sau khó hơn. Sai thì mất ${usd(QZ[lv])}.`,[['Dừng, lấy '+usd(QZ[lv]),'',0],['Đi tiếp','đúng thì có '+usd(QZ[lv+1]),1]],0);this.x.lv=lv;this.H.push()}
- speak(g){const D=this.D;let L=g==='talk'?D.speak.filter(q=>this.cfg.ex==='both'||q[0]===this.cfg.ex).map(q=>q.slice(1)):D.play[g];L=L.map(q=>[g+q[0],q]);const f=([id])=>(this.seen[id]||0)+Math.random()*.9;const[id,q]=L.sort((a,b)=>f(a)-f(b))[0];this.seen[id]=(this.seen[id]||0)+1;this.votes={};this.set('speak',g==='twist'?35000:55000,'vote',{sp:q,g})}
+ speak(g){const D=this.D;let L=g==='talk'?D.speak.filter(q=>this.cfg.ex==='both'||q[0]===this.cfg.ex).map(q=>q.slice(1)):D.play[g];L=L.map(q=>[g+q[0],q]);const f=([id])=>(this.seen[id]||0)+Math.random()*.9;const[id,q]=L.sort((a,b)=>f(a)-f(b))[0];this.seen[id]=(this.seen[id]||0)+1;keep(this.seen);this.votes={};this.set('speak',g==='twist'?35000:55000,'vote',{sp:q,g})}
  vote(){this.set('vote',this.cfg.local?null:12000,'tally',{sp:this.x.sp,g:this.x.g})}
  tally(){const v=Object.values(this.votes),y=v.filter(Boolean).length;this.judge(!v.length||y*2>=v.length)}
  judge(ok){if(this.s.ph!=='vote'&&this.s.ph!=='speak')return;const nm=this.name(this.s.turn);if(ok)this.t.m+=150;ok?this.note('Vượt qua thử thách',`Đội ${nm} nhận $150.`,3,['star']):this.note('Chưa đạt',`Lần sau đội ${nm} thử dùng các cụm từ gợi ý nhé.`,null,['fail'])}
@@ -582,7 +586,16 @@ function ending(){if(!$('end').hidden)return;drop3();const R=S.teams.map((t,i)=>
 
 /* ===== Chủ phòng ===== */
 const SAVE='ts_typhu_game',CFG='ts_typhu_cfg';let PL=[],NET=null,last=Date.now();
-const cfg=l=>({teams:+$('cT').value,min:+$('cM').value,ex:$('cE').value,ask:+$('cQ').value,gram:$('cG').checked,speak:$('cS').checked,mix:$('cX').checked,th:$('cH').value,mv:$('cV').value,local:!!l});
+/* Luyện theo ý mình: dạng câu, chủ đề từ vựng, điểm ngữ pháp. Danh sách trống nghĩa là trộn tất cả. */
+const PK={fm:[],vt:[],gt:[]},PF=[['mc','Trắc nghiệm'],['type','Gõ từ còn thiếu'],['ord','Xếp từ thành câu'],['err','Tìm lỗi sai']];
+try{const c=JSON.parse(localStorage.getItem(CFG)||'{}');if(c.pk)for(const k in PK)PK[k]=Array.isArray(c.pk[k])?c.pk[k]:[];else if(c.cX===false)PK.fm=['mc']}catch(e){}
+const pick=()=>{const ex=$('cE').value,on=$('cG').checked,vs=Object.keys(D.vocab).filter(k=>ex==='both'||D.vocab[k].ex===ex),gs=[...new Set(D.gram.map(g=>g[4]))],ch=(k,v,t,n)=>`<button type="button" data-pk="${k}" data-pv="${esc(v)}" aria-pressed="${PK[k].includes(v)}">${esc(t)}${n?`<i>${n}</i>`:''}</button>`;
+ PK.vt=PK.vt.filter(k=>D.vocab[k]);PK.gt=PK.gt.filter(g=>gs.includes(g));
+ $('pF').innerHTML=PF.map(f=>ch('fm',f[0],f[1])).join('');$('pV').innerHTML=vs.map(k=>ch('vt',k,D.vocab[k].n,D.vocab[k].q.length)).join('');
+ $('pG').innerHTML=gs.map(g=>ch('gt',g,g,D.gram.filter(q=>q[4]===g).length)).join('');$('pG').hidden=$('pGt').hidden=!on;
+ const vt=PK.vt.filter(k=>vs.includes(k)),a=[PK.fm.length&&PK.fm.length+' dạng câu',vt.length&&vt.length+' chủ đề',on&&PK.gt.length&&PK.gt.length+' điểm ngữ pháp'].filter(Boolean);
+ $('pS').textContent=a.length?'('+a.join(', ')+')':'(đang trộn tất cả)';$('pN').textContent='Không chọn gì ở một mục nghĩa là trộn cả mục đó. Câu của lượt thi nhanh và lượt hợp tác luôn là trắc nghiệm. Xếp câu và tìm lỗi không chia theo chủ đề.'};
+const cfg=l=>({teams:+$('cT').value,min:+$('cM').value,ex:$('cE').value,ask:+$('cQ').value,gram:$('cG').checked,speak:$('cS').checked,mix:true,fm:PK.fm,vt:PK.vt,gt:PK.gt,th:$('cH').value,mv:$('cV').value,local:!!l});
 /* Mỗi máy chỉ nhận những phần đã thay đổi so với lần gửi trước. Kênh truyền có thứ tự nên ghép lại luôn đúng. */
 const sync1=(p,s,J)=>{if(!p.c||!p.c.open)return;const dc=p.c.dataChannel;if(dc&&dc.bufferedAmount>2e5){p.late=1;return}const L=p.ls=p.ls||{},d={};let n=0;for(const k in J)if(L[k]!==J[k]){d[k]=s[k];L[k]=J[k];n++}p.late=0;if(n)send(p.c,{t:'s',s:d})};
 const syncAll=(s,who)=>{const J={};for(const k in s)J[k]=JSON.stringify(s[k]);(who||PL).forEach(p=>sync1(p,s,J))};
@@ -704,14 +717,15 @@ const H={oc(d){const i=+d.i,k=OR.indexOf(i);k<0?OR.push(i):OR.splice(k,1);tone(k
  st3(){$('menu').close();const d=$('dlg');d.innerHTML=`<h2>Đổi phong cách bàn cờ</h2><div class="fly" style="margin:16px 0">${TP.STY.map(s=>`<button data-sy="${s.id}">${s.n}</button>`).join('')}</div><button id="dn">Đóng</button>`;d.showModal();$('dn').onclick=()=>d.close()},
  fin(){$('menu').close();ask('Kết thúc ván chơi?','Đội có tổng tài sản cao nhất lúc này sẽ thắng.','Kết thúc',()=>G.finish())}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(G)wake();const d=b.dataset;
- if(d.h)return H[d.h](d);if(d.d){dsk=S.key;dsel=+d.d;document.querySelectorAll('.dcs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('odds').textContent=odds(dsel);if(W&&W.dice)W.dice.pick(dsel);return}if(d.a==='cast'){if(e.detail===0&&myTurn())act('open',die());return}if(d.y){const L=TP.STY,i=L.findIndex(s=>s.id===demo);demo=L[(i+ +d.y+L.length)%L.length].id;return preview()}if(d.tab)return tab(d.tab);if(d.sg){const s=$(d.sg);s.value=d.val;s.onchange();return seg(s)}if(d.sy){$('dlg').close();if(G&&G.s.ph!=='theme'){G.s.th=d.sy;hooks.push()}return}if(d.t)return tx({t:'tm',v:+d.t});
+ if(d.h)return H[d.h](d);if(d.d){dsk=S.key;dsel=+d.d;document.querySelectorAll('.dcs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('odds').textContent=odds(dsel);if(W&&W.dice)W.dice.pick(dsel);return}if(d.a==='cast'){if(e.detail===0&&myTurn())act('open',die());return}if(d.pk){const L=PK[d.pk],i=L.indexOf(d.pv);i<0?L.push(d.pv):L.splice(i,1);try{const c=JSON.parse(localStorage.getItem(CFG)||'{}');c.pk=PK;localStorage.setItem(CFG,JSON.stringify(c))}catch(x){}const y=$('sheet').scrollTop;pick();$('sheet').scrollTop=y;const f=document.querySelector(`[data-pk="${d.pk}"][data-pv="${CSS.escape(d.pv)}"]`);if(f)f.focus({preventScroll:true});return}if(d.y){const L=TP.STY,i=L.findIndex(s=>s.id===demo);demo=L[(i+ +d.y+L.length)%L.length].id;return preview()}if(d.tab)return tab(d.tab);if(d.sg){const s=$(d.sg);s.value=d.val;s.onchange();return seg(s)}if(d.sy){$('dlg').close();if(G&&G.s.ph!=='theme'){G.s.th=d.sy;hooks.push()}return}if(d.t)return tx({t:'tm',v:+d.t});
  if(d.p){const p=PL.find(p=>p.id===d.p);if(p){p.tm=(p.tm+1)%NET.teams;if(p.id==='host')me.tm=p.tm;send(p.c,{t:'you',id:p.id,tm:p.tm});lobby()}return}
  if(d.a){if(me.host&&d.a==='vote')return G.judge(d.v==='1');if(me.host&&d.a==='said')return G.go();const v=d.v==null?null:+d.v;if(d.a==='ans'||d.a==='vote'){mineAns=v;mineKey=S.key}act(d.a,v);if(S)render();return}
  if(b.classList.contains('tile')&&S&&!$('play').hidden)tile_(+d.i)});
 $('host').onclick=()=>{wake();hostRoom()};$('local').onclick=()=>{wake();localGame()};$('join').onclick=joinRoom;['nm','code'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')joinRoom()});
 $('cH').insertAdjacentHTML('beforeend',TP.STY.map(s=>`<option value="${s.id}">${s.n}</option>`).join(''));
-['cT','cM','cV','cE','cQ','cH','cG','cS','cX'].forEach(i=>{const e=$(i);try{const c=JSON.parse(localStorage.getItem(CFG)||'{}');if(i in c)e.type==='checkbox'?e.checked=c[i]:e.value=c[i]}catch(x){}
+['cT','cM','cV','cE','cQ','cH','cG','cS'].forEach(i=>{const e=$(i);try{const c=JSON.parse(localStorage.getItem(CFG)||'{}');if(i in c)e.type==='checkbox'?e.checked=c[i]:e.value=c[i]}catch(x){}
  e.onchange=()=>{try{const c=JSON.parse(localStorage.getItem(CFG)||'{}');c[i]=e.type==='checkbox'?e.checked:e.value;localStorage.setItem(CFG,JSON.stringify(c))}catch(x){}}});
+$('cE').addEventListener('change',pick);$('cG').addEventListener('change',pick);pick();
 addEventListener('resize',()=>{if(B&&!$('play').hidden){shown='';layout();render()}});
 addEventListener('beforeunload',e=>{if(NET&&NET.host&&G&&G.s.ph!=='end')e.preventDefault()});
 /* Trang đầu: xem thử bàn cờ thật ở từng phong cách */
