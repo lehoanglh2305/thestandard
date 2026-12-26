@@ -13,7 +13,7 @@
         dvi: "Kệ 12 thì, cấu trúc câu và bài kiểm tra", den: "The 12 tense shelf, sentence structure and quizzes" },
       { href: "writing.html", vi: "IELTS Writing", en: "IELTS Writing",
         dvi: "Từ vựng, câu và bài mẫu Task 1, Task 2", den: "Vocabulary, sentences, Task 1 and Task 2 models" },
-      { href: "sentence-grower.html", vi: "Xây dựng câu", en: "Band 8 sentences",
+      { href: "sentence-grower.html", vi: "Xây dựng câu", en: "Sentence builder",
         dvi: "Xem câu lớn lên từng lớp, 29 cấu trúc", den: "Watch a sentence grow, 29 structures" },
       { href: "vocab-flashcards.html", vi: "Vocab Flashcards", en: "Vocab Flashcards",
         dvi: "Thẻ từ, chính tả và gõ nhanh", den: "Flashcards, spelling and speed typing" },
