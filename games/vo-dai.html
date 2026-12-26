@@ -202,7 +202,7 @@ body.fight.tight .fb{min-height:18px;margin-top:4px}
         <h3>Chọn võ sĩ của bạn</h3>
         <div class="fsel" id="fsel"></div>
         <div class="sec lv"><h3>Độ khó của máy</h3><div class="chips" id="lvl"></div><p class="hint" id="lvNote" style="margin:8px 0 0"></p></div>
-        <details class="sec"><summary><h3 style="display:inline">Chủ điểm ngữ pháp</h3> <span class="hint" id="topicSum"></span></summary><div id="topics" style="margin-top:8px"></div></details>
+        <details class="sec" id="topics"></details>
         <div class="sec"><h3>Cách chơi</h3>
           <ul class="rules">
             <li><b>Ra đòn:</b> gõ từ đúng vào chỗ trống rồi bấm Enter. Gõ càng nhanh, đòn càng mạnh. Gõ sai bị choáng và mất lượt câu đó.</li>
@@ -227,6 +227,8 @@ body.fight.tight .fb{min-height:18px;margin-top:4px}
 </div>
 
 <script src="emote.js?v=20261224a"></script>
+<script src="cau-hoi.js?v=20261226a"></script>
+<script src="loc-cau.js?v=20261226a"></script>
 <script>
 {
 /* ===== data ===== */
@@ -238,6 +240,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
 const ITEM = {};
+LocCau.extend(POOLS, 'vd');
 Object.entries(POOLS).forEach(([L, v]) => v.forEach((x, i) => { x.id = L + '|' + i; x.L = L; ITEM[x.id] = x; }));
 const CONTR = [["haven't", 'have not'], ["hasn't", 'has not'], ["isn't", 'is not'], ["aren't", 'are not'], ["wasn't", 'was not'], ["weren't", 'were not'], ["don't", 'do not'], ["doesn't", 'does not'], ["didn't", 'did not'], ["won't", 'will not'], ["can't", 'cannot'], ["couldn't", 'could not'], ["shouldn't", 'should not'], ["wouldn't", 'would not'], ["mustn't", 'must not'], ["hadn't", 'had not'], ["needn't", 'need not'], ["i'm", 'i am'], ["it's", 'it is'], ["'ll", ' will'], ["'ve", ' have'], ["'re", ' are'], ["'d", ' would']];
 const norm = s => String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -410,10 +413,7 @@ function drawHome() {
   $('#lvl').innerHTML = LEVELS.map((l, i) => `<button class="chip ${S.level === i ? 'sel' : ''}" data-i="${i}">${l.n}</button>`).join('');
   $('#lvNote').textContent = ['Máy chậm. Nghĩ quá 5 giây sẽ có gợi ý.', 'Máy vừa sức. Nghĩ quá 8 giây sẽ có gợi ý.', 'Máy nhanh, không có gợi ý.'][S.level] + (S.bestRun >= 2 ? ' Chuỗi thắng dài nhất: ' + S.bestRun + ' trận.' : '');
   document.querySelectorAll('#lvl .chip').forEach(b => b.onclick = () => { S.level = +b.dataset.i; save(); drawHome(); });
-  const sel = new Set((S.topics || []).filter(t => POOLS[t]));
-  $('#topics').innerHTML = `<div class="chips" style="margin-bottom:8px"><button class="chip ${sel.size ? '' : 'sel'}" data-all="1">Trộn tất cả chủ điểm</button></div><div class="chips">${LESSONS.map(t => `<button class="chip ${sel.has(t.n) ? 'sel' : ''}" data-v="${t.n}">${esc(t.title)}</button>`).join('')}</div>`;
-  document.querySelectorAll('#topics .chip').forEach(b => b.onclick = () => { if (b.dataset.all) S.topics = []; else { const v = b.dataset.v; S.topics = sel.has(v) ? [...sel].filter(x => x !== v) : [...sel, v]; } save(); drawHome(); });
-  $('#topicSum').textContent = sel.size ? '(' + sel.size + ' chủ điểm đã chọn)' : '(trộn tất cả)';
+  LocCau.panel($('#topics'), POOLS, LESSONS, S, () => { save(); drawHome(); });
   const hc = $('#heroCv').getContext('2d'); hc.clearRect(0, 0, 440, 300); drawFighter(hc, FIGHTERS[S.fighter], 130, 290, 1, 'punch', .12, 0, .95); drawFighter(hc, FIGHTERS[(S.fighter + 1) % 4], 330, 290, -1, 'hurt', .05, 0, .95); burstShape(hc, 250, 110, 46, 9, '#FFD23F'); hc.font = '40px Bangers'; hc.textAlign = 'center'; hc.fillStyle = '#C6174D'; hc.fillText('POW!', 250, 124);
 }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const m = b.dataset.go; if (m === 'cpu') startCpu(); else if (m === 'online') openOnline(); else openCup(); });
@@ -436,10 +436,11 @@ function pace(raw) {
 }
 const AUTH = () => !G || G.mode !== 'online' || (NET && NET.role === 'host');
 const LOCAL = i => G.mode === 'turn' || i === G.me;     // players controlled on this device
-function newBag() { return shuffle(selTopics().flatMap(L => POOLS[L].filter(x => x.t === 'gap').map(x => x.id))); }
+/* typed questions carry the match; when only chosen-answer forms are picked, those carry it instead. The least recently seen come first (the bag is emptied from its end). */
+function newBag() { const p = LocCau.pool(POOLS, S), g = p.filter(x => x.t === 'gap'); return LocCau.order(LocCau.forms(S).length || !g.length ? p : g).reverse().map(x => x.id); }
 function pickQ(quick) {
-  if (quick) { const ids = selTopics().flatMap(L => POOLS[L].filter(x => x.t !== 'gap').map(x => x.id)); return ids[rnd(ids.length)]; }
-  if (!G.bag.length) G.bag = newBag(); return G.bag.pop();
+  if (quick) { const f = l => l.filter(x => x.t !== 'gap'), p = [LocCau.pool(POOLS, S), LocCau.base(POOLS, S), selTopics().flatMap(L => POOLS[L]), Object.values(POOLS).flat()].map(f).find(l => l.length), x = LocCau.order(p)[0]; LocCau.mark(x); return x.id; }
+  if (!G.bag.length) G.bag = newBag(); const id = G.bag.pop(); LocCau.mark(ITEM[id]); return id;
 }
 function startFight(mode, players, opt = {}) {
   G = { mode, me: opt.me || 0, cup: opt.cup || null, round: 0, time: ROUNDT, phase: 'intro', bag: [], turn: 0, q: null, qFor: [], qT: 0, done: {}, sup: null, timers: [], parts: [], pops: [], shake: 0, wins: [0, 0],
@@ -668,7 +669,7 @@ function panel(kind, extra) {
     const q = ITEM[G.q]; const i = actor();
     if (!G.qFor.includes(i)) { box.innerHTML = `<div class="center big qwait">Lượt của ${esc(G.p[G.turn].name)}</div>`; return; }
     if (G.p[i].stun > 0) { box.innerHTML = `<div class="center big qwait">Choáng! Chờ câu tiếp theo...</div>`; return; }
-    const head = `<div class="qhead"><span class="who">${G.mode === 'turn' ? 'Lượt của ' + esc(G.p[i].name) : 'Gõ đáp án'} <span class="tag kick">${G.p[i].combo >= 2 ? 'Combo x' + G.p[i].combo : 'Gõ nhanh, đòn mạnh'}</span> ${G.gold ? '<span class="tag gold">Câu vàng +5</span>' : ''} ${q.tier === 3 ? '<span class="tag hard">Câu khó +3</span>' : ''}</span>${supBtn}</div>`;
+    const head = `<div class="qhead"><span class="who">${G.mode === 'turn' ? 'Lượt của ' + esc(G.p[i].name) : (q.t === 'gap' ? 'Gõ đáp án' : 'Chọn đáp án')} <span class="tag kick">${G.p[i].combo >= 2 ? 'Combo x' + G.p[i].combo : q.t === 'gap' ? 'Gõ nhanh, đòn mạnh' : 'Chọn nhanh, đòn mạnh'}</span> ${G.gold ? '<span class="tag gold">Câu vàng +5</span>' : ''} ${q.tier === 3 ? '<span class="tag hard">Câu khó +3</span>' : ''}</span>${supBtn}</div>`;
     let body;
     if (q.t === 'gap') { const parts = esc(q.q).split('___'); body = `<div class="qtext">${parts[0]}<input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Gõ đáp án">${parts[1] || ''}</div><button class="btn blue" id="chk">Ra đòn (Enter)</button>`; }
     else { const opts = q.t === 'tf' ? ['Đúng', 'Sai'] : shuffle([q.c, ...q.w]); G.opts = opts;
@@ -1039,7 +1040,7 @@ function openOnline() {
     $('#mk').onclick = host; $('#jn').onclick = () => join($('#code').value); $('#bk').onclick = () => { drawHome(); show('#sHome'); };
     return;
   }
-  const url = location.origin + location.pathname + '?phong=' + NET.code + ((S.topics || []).length ? '&chude=' + S.topics.join(',') : ''), web = /^https?:/.test(location.protocol);
+  const url = location.origin + location.pathname + '?phong=' + NET.code + LocCau.toLink(S), web = /^https?:/.test(location.protocol);
   box.innerHTML = `<h2>Phòng</h2><div class="row" style="gap:28px"><div><div class="roomcode">${esc(NET.code)}</div>${NET.role === 'host' ? '<p class="hint">Đưa mã này cho đối thủ.</p>' : ''}</div>${NET.role === 'host' && web ? '<div class="qr" id="qr"></div>' : ''}</div>
     <p class="big">${NET.role === 'host' ? (NET.peerName ? 'Đối thủ: <b>' + esc(NET.peerName) + '</b> đã vào phòng.' : 'Đang chờ đối thủ...') : 'Đã vào phòng. Chờ chủ phòng bắt đầu.'}</p>${NET.conn && NET.conn.open ? `<p class="hint">Kết nối: <span id="netQ">${qBadge(NET.rtt, NET.kind) || 'đang đo...'}</span></p>` : ''}
     <div class="row">${NET.role === 'host' ? `<button class="btn pink" id="st" ${NET.peerName ? '' : 'disabled'}>Bắt đầu trận</button>` : ''}<button class="btn white" id="lv">Rời phòng</button></div><div class="status" id="netStatus"></div>`;
@@ -1153,7 +1154,7 @@ function leaveRoom(silent) { if (NET) { clearTimeout(NET.retryT); clearInterval(
 
 window.__item = id => ITEM[id];
 window.__t = { get G() { return G; }, handleInput, startCpu, emit, openCup, makeCup, get CUP() { return CUP; } };
-(() => { const ch = new URLSearchParams(location.search).get('chude') || decodeURIComponent(location.hash.slice(1)); if (!ch) return; if (ch === 'tatca') { S.topics = []; save(); setTimeout(drawHome, 0); return; } const t = ch.split(',').filter(x => POOLS[x]); if (t.length) { S.topics = t; save(); } })();
+if (LocCau.fromLink(POOLS, S)) save();
 drawHome();
 if (new URLSearchParams(location.search).get('phong')) openOnline();
 document.fonts && document.fonts.ready.then(() => { BG = null; drawHome(); });
