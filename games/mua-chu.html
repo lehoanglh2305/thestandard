@@ -166,6 +166,10 @@ body.ff .lives{display:none}
           <h3>Chế độ</h3>
           <div class="chips" id="modeC" role="radiogroup" aria-label="Chế độ chơi"></div>
         </div>
+        <div class="sec" id="vocSec">
+          <h3>Chủ đề từ vựng <span class="hint" id="vocSum"></span></h3>
+          <div class="chips" id="vocC"></div>
+        </div>
         <div class="sec" id="tenseSec">
           <h3>Thì muốn luyện <span class="hint" id="tenseSum"></span></h3>
           <div class="chips" id="tenseC"></div>
@@ -250,13 +254,14 @@ body.ff .lives{display:none}
 <script src="mua-chu-data.js?v=20261220a"></script>
 <script src="mua-chu-tenses.js?v=20261220a"></script>
 <script src="mua-chu-preps.js?v=20261220b"></script>
+<script src="mua-chu-topics.js?v=20261226a"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DATA = window.MUA_CHU || { w: ['cat', 'dog', 'sun', 'book', 'tree'], s: ['I like to read books.'] };
 const KEY = 'thestandard_muachu_v1';
-const load = () => { try { return Object.assign({ best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {}, mode: 'w', tenses: [], types: [], bestT: 0, bestWpmT: 0, preps: [], plvs: [], bestP: 0, bestWpmP: 0, ff: 'off', ffHist: [] }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {} }; } };
+const load = () => { try { return Object.assign({ best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {}, mode: 'w', tenses: [], types: [], bestT: 0, bestWpmT: 0, vts: [], preps: [], plvs: [], bestP: 0, bestWpmP: 0, ff: 'off', ffHist: [] }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { best: 0, bestWpm: 0, bestAcc: 0, bestLv: 1, start: 1, weak: false, sound: true, keys: {} }; } };
 const S = load();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -279,6 +284,15 @@ const TYPES = [['k', 'Khẳng định'], ['p', 'Phủ định'], ['n', 'Nghi v�
 const TYPE_VI = Object.fromEntries(TYPES);
 const PREPS = window.MUA_CHU_PREPS || { groups: [], s: [] };
 const PLV = [[1, 'A1–A2'], [2, 'B1'], [3, 'B2']], PLV_VI = Object.fromEntries(PLV), PGRP = Object.fromEntries(PREPS.groups.map(g => [g.id, g.vi]));
+/* vocabulary topics: words of the chosen topics, by the length each level uses; a level with too few of them borrows the next lengths of the same topics */
+const VOCT = (window.MUA_CHU_TOPICS || []).map(t => { let p = 0; return { id: t.id, vi: t.vi, w: t.w.split(' ').map(d => DATA.w[p += parseInt(d, 36)]) }; });
+const vocSel = () => (S.vts || []).filter(id => VOCT.some(t => t.id === id));
+const vocWords = () => { const s = vocSel(); return s.length ? [...new Set(VOCT.filter(t => s.includes(t.id)).flatMap(t => t.w))] : DATA.w; };
+function vocPools() {
+  if (!vocSel().length) return POOL;
+  const all = vocWords(), one = all.filter(x => !x.includes(' ')).sort((a, b) => a.length - b.length), ph = all.filter(x => x.includes(' ') && x.length <= 12);
+  return POOL.map((_, i) => { if (!i) return null; const [a, z] = [[2, 4], [2, 5], [4, 6], [5, 8], [6, 10]][i - 1]; let r = one.filter(x => x.length >= a && x.length <= z); if (r.length < 40) r = one.filter(x => x.length >= a).slice(0, 40); return i === 5 ? r.concat(ph) : r; });
+}
 function prepPool() {
   const gs = S.preps.filter(g => PGRP[g]), ls = S.plvs.filter(l => PLV_VI[l]);
   return PREPS.s.filter(([g, l]) => (!gs.length || gs.includes(g)) && (!ls.length || ls.includes(l))).map(([g, l, t]) => ({ t, lb: PGRP[g] + ' · ' + PLV_VI[l] }));
@@ -311,6 +325,11 @@ function drawHome() {
   const md = curMode(), tm = md === 't', pm = md === 'p';
   $('#modeC').innerHTML = [['w', 'Từ vựng', 'từ rơi'], ['t', '12 thì', 'câu theo thì'], ['p', 'Giới từ', 'câu có giới từ']].map(([k, n, d]) => `<button class="chip ${md === k ? 'sel' : ''}" role="radio" aria-checked="${md === k}" data-m="${k}">${n}<small>${d}</small></button>`).join('');
   $('#prepSec').hidden = !pm;
+  $('#vocSec').hidden = tm || pm || !VOCT.length;
+  const vs = new Set(vocSel());
+  $('#vocC').innerHTML = `<button class="chip all ${vs.size ? '' : 'sel'}" data-all="1">Mọi chủ đề</button>` + VOCT.map(t => `<button class="chip ${vs.has(t.id) ? 'sel' : ''}" aria-pressed="${vs.has(t.id)}" data-w="${t.id}">${esc(t.vi)}</button>`).join('');
+  document.querySelectorAll('#vocC .chip').forEach(b => b.onclick = () => { if (b.dataset.all) S.vts = []; else { const v = b.dataset.w; S.vts = vs.has(v) ? [...vs].filter(x => x !== v) : [...vs, v]; if (S.vts.length === VOCT.length) S.vts = []; } save(); drawHome(); });
+  $('#vocSum').textContent = '(' + vocWords().length + ' từ và cụm từ)';
   const pg = new Set(S.preps), pl = new Set(S.plvs);
   $('#prepC').innerHTML = `<button class="chip all ${pg.size ? '' : 'sel'}" data-all="1">Cả 4 nhóm</button>` + PREPS.groups.map(g => `<button class="chip ${pg.has(g.id) ? 'sel' : ''}" data-g="${g.id}">${esc(g.vi)}</button>`).join('');
   document.querySelectorAll('#prepC .chip').forEach(b => b.onclick = () => { if (b.dataset.all) S.preps = []; else { const v = b.dataset.g; S.preps = pg.has(v) ? [...pg].filter(x => x !== v) : [...pg, v]; if (S.preps.length === PREPS.groups.length) S.preps = []; } save(); drawHome(); });
@@ -454,10 +473,13 @@ function pickText() {
     const x = G.bag.splice(i, 1)[0]; return { t: x.t, s: true, lb: x.lb };
   }
   if (Math.random() < cfg.sentP) { const pool = lv >= 9 ? SENT2 : SENT; return { t: pool[Math.random() * pool.length | 0], s: true }; }
-  let pool = POOL[Math.min(5, lv)];
+  let pool = G.voc[Math.min(5, lv)];
   if (G.weak && G.weakKeys.length && Math.random() < .5) { const ks = G.weakKeys; const w = pool.filter(x => ks.some(k => x.includes(k))); if (w.length > 10) pool = w; }
-  for (let i = 0; i < 8; i++) { const t = pool[Math.random() * pool.length | 0]; const c = norm(t)[0]; if (!G.words.some(w => w.n[0] === c)) return { t, s: false }; }
-  return { t: pool[Math.random() * pool.length | 0], s: false };
+  // words of this game come back only when most of the list has been used
+  let fresh = pool.filter(x => !G.used.has(x)); if (fresh.length < 8) { pool.forEach(x => G.used.delete(x)); fresh = pool; }
+  const take = t => { G.used.add(t); return { t, s: false }; };
+  for (let i = 0; i < 12; i++) { const t = fresh[Math.random() * fresh.length | 0]; const c = norm(t)[0]; if (!G.words.some(w => w.n[0] === c)) return take(t); }
+  return take(fresh[Math.random() * fresh.length | 0]);
 }
 const PW = { ice: 'BĂNG', bomb: 'BOM', heart: '+1 TIM' };
 const FEVN = () => G.mode === 'w' ? 10 : 5, FEVS = 8;
@@ -488,7 +510,7 @@ function start(lv) {
   stop();
   const mode = curMode();
   const ff = S.ff !== 'off' ? S.ff : '';
-  G = { ff, dur: { t30: 30, t60: 60, t120: 120 }[ff] || 0, t0: -1, missed: 0, mode, pool: mode === 't' ? tensePool() : mode === 'p' ? prepPool() : [], bag: [], dropped: [], lv: lv || S.start, startLv: lv || S.start, score: 0, lives: 5, killed: 0, lvKills: 0, sinceP: 0, fevN: 0, fever: 0, ice: 0, calm: 0, boss: 0, beat: 0, recSaid: false, owlT: -9, combo: 0, bestCombo: 0, words: [], tgt: null, t: 0, next: .4, active: 0, typeT: 0, lastKey: 0, ok: 0, bad: 0, chars: 0, keys: {}, weak: S.weak, weakKeys: weakList(S.keys, 5).map(x => x.k), paused: false, over: false, last: performance.now() };
+  G = { ff, dur: { t30: 30, t60: 60, t120: 120 }[ff] || 0, t0: -1, missed: 0, mode, pool: mode === 't' ? tensePool() : mode === 'p' ? prepPool() : [], bag: [], voc: vocPools(), used: new Set(), dropped: [], lv: lv || S.start, startLv: lv || S.start, score: 0, lives: 5, killed: 0, lvKills: 0, sinceP: 0, fevN: 0, fever: 0, ice: 0, calm: 0, boss: 0, beat: 0, recSaid: false, owlT: -9, combo: 0, bestCombo: 0, words: [], tgt: null, t: 0, next: .4, active: 0, typeT: 0, lastKey: 0, ok: 0, bad: 0, chars: 0, keys: {}, weak: S.weak, weakKeys: weakList(S.keys, 5).map(x => x.k), paused: false, over: false, last: performance.now() };
   $('#field').querySelectorAll('.w,.boom,.banner').forEach(e => e.remove());
   document.body.classList.toggle('ff', !!G.ff); $('#field').classList.remove('fever', 'ice', 'last'); $('#fev').style.transform = 'scaleX(0)';
   $('#hScoreL').textContent = G.ff ? (G.mode === 'w' ? 'Từ' : 'Câu') : 'Điểm'; $('#hLvL').textContent = G.ff ? (G.dur ? 'Còn' : 'Giờ') : 'Cấp';
