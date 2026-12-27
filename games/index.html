@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trò chơi ngữ pháp · The Standard</title>
-<meta name="description" content="Trò chơi tiếng Anh miễn phí của The Standard: Đấu Tháp Ngữ Pháp, Võ Đài Ngữ Pháp, Words Fall và Monopoly. Đấu với máy, đấu online với bạn, tổ chức giải cho cả lớp hoặc đo tốc độ gõ.">
+<meta name="description" content="Trò chơi tiếng Anh miễn phí của The Standard: Đấu Tháp Ngữ Pháp, Võ Đài Ngữ Pháp, Words Fall, Monopoly và Mở hòm IELTS Speaking. Đấu với máy, đấu online với bạn, tổ chức giải cho cả lớp hoặc đo tốc độ gõ.">
 <meta property="og:site_name" content="The Standard">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/games/">
 <meta property="og:title" content="Trò chơi ngữ pháp · The Standard">
-<meta property="og:description" content="Trò chơi tiếng Anh miễn phí của The Standard: Đấu Tháp Ngữ Pháp, Võ Đài Ngữ Pháp, Words Fall và Monopoly. Đấu với máy, đấu online với bạn, tổ chức giải cho cả lớp hoặc đo tốc độ gõ.">
+<meta property="og:description" content="Trò chơi tiếng Anh miễn phí của The Standard: Đấu Tháp Ngữ Pháp, Võ Đài Ngữ Pháp, Words Fall, Monopoly và Mở hòm IELTS Speaking. Đấu với máy, đấu online với bạn, tổ chức giải cho cả lớp hoặc đo tốc độ gõ.">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og/tro-choi.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -80,6 +80,7 @@ p{margin:0}
 .arena .art{background:#6e2438}
 .rain .art{background:#13284d}
 .rich .art{background:#85ced1}
+.owls .art{background:#1b2b4b}
 .body{display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px;flex:1}
 @media (min-width:720px){.body{padding:28px 30px 30px}}
 .body .stamp{align-self:flex-start;color:var(--mocha)}
@@ -88,6 +89,8 @@ p{margin:0}
 .arena h2{color:var(--review)}
 .rain h2{color:#13284d}
 .rich h2{color:#294c7b}
+.owls h2{color:#0c625e}
+@media (min-width:820px){.owls{grid-column:1/-1;flex-direction:row}.owls .art{flex:0 0 calc(50% - 14px);height:auto;min-height:260px}.owls .art svg{width:220px;height:220px}.owls .art+*{align-self:center}}
 .game p{font-size:17px}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
 .modes li{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:var(--cream);border:1px solid var(--sand);font:600 14px/1.2 var(--font-sans);color:var(--cocoa)}
@@ -110,7 +113,7 @@ p{margin:0}
 :root[data-theme="dark"] .lid{background:#16264a;border:1px solid #2b3f6b}
 :root[data-theme="dark"] .lid h1{color:#e8bfae}
 :root[data-theme="dark"] .game,:root[data-theme="dark"] .how{background:#16264a;border-color:#2b3f6b;color:#f4e6cf;box-shadow:none}
-:root[data-theme="dark"] .tower h2,:root[data-theme="dark"] .arena h2,:root[data-theme="dark"] .rain h2,:root[data-theme="dark"] .rich h2,:root[data-theme="dark"] .how h2{color:#e8bfae}
+:root[data-theme="dark"] .tower h2,:root[data-theme="dark"] .arena h2,:root[data-theme="dark"] .rain h2,:root[data-theme="dark"] .rich h2,:root[data-theme="dark"] .owls h2,:root[data-theme="dark"] .how h2{color:#e8bfae}
 :root[data-theme="dark"] .modes li{background:#0f1c33;border-color:#2b3f6b;color:#f4e6cf}
 :root[data-theme="dark"] .play{background:#d9a08f;color:#0f1c33}
 :root[data-theme="dark"] .game:hover .play{background:#e8bfae}
@@ -120,7 +123,7 @@ p{margin:0}
   :root:not([data-theme="light"]) .lid{background:#16264a;border:1px solid #2b3f6b}
   :root:not([data-theme="light"]) .lid h1{color:#e8bfae}
   :root:not([data-theme="light"]) .game,:root:not([data-theme="light"]) .how{background:#16264a;border-color:#2b3f6b;color:#f4e6cf;box-shadow:none}
-  :root:not([data-theme="light"]) .tower h2,:root:not([data-theme="light"]) .arena h2,:root:not([data-theme="light"]) .rain h2,:root:not([data-theme="light"]) .rich h2,:root:not([data-theme="light"]) .how h2{color:#e8bfae}
+  :root:not([data-theme="light"]) .tower h2,:root:not([data-theme="light"]) .arena h2,:root:not([data-theme="light"]) .rain h2,:root:not([data-theme="light"]) .rich h2,:root:not([data-theme="light"]) .owls h2,:root:not([data-theme="light"]) .how h2{color:#e8bfae}
   :root:not([data-theme="light"]) .modes li{background:#0f1c33;border-color:#2b3f6b;color:#f4e6cf}
   :root:not([data-theme="light"]) .play{background:#d9a08f;color:#0f1c33}
   :root:not([data-theme="light"]) .steps li::before{background:#d9a08f;color:#0f1c33}
@@ -151,7 +154,7 @@ p{margin:0}
   <section class="lid">
     <span class="stamp">Tự học · Trò chơi</span>
     <h1 data-fx="reveal">Học ngữ pháp bằng trò chơi</h1>
-    <p>Hai trò chơi đối kháng để ôn ngữ pháp tiếng Anh, một trò luyện gõ phím và bàn cờ Monopoly cho cả lớp. Chơi một mình với máy, đấu online với bạn, hoặc cả lớp cùng chơi.</p>
+    <p>Hai trò chơi đối kháng để ôn ngữ pháp tiếng Anh, một trò luyện gõ phím, bàn cờ Monopoly cho cả lớp và hòm quay đề IELTS Speaking. Chơi một mình với máy, đấu online với bạn, hoặc cả lớp cùng chơi.</p>
   </section>
 
   <div class="games">
@@ -201,6 +204,18 @@ p{margin:0}
         <p>Bàn cờ 3D 44 ô. Trả lời câu hỏi IELTS và TOEIC để mua đất, vay tiền, thu tiền thuê. Mỗi bạn một điện thoại.</p>
         <ul class="modes"><li>Online 2 đến 6 đội</li><li>Chung một máy</li><li>Truth or Dare</li></ul>
         <span class="play">Chơi Monopoly<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </a>
+    <a class="game owls" href="mo-hom-speaking.html">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><path d="M6 86h108v8H6z" fill="#7a4a30"/><path d="M6 94h108v18H6z" fill="#0c625e"/><g transform="translate(4 42) scale(2.05)" shape-rendering="crispEdges"><path d="M0 0h2v1h-2zM22 0h2v1h-2zM0 1h2v1h-2zM22 1h2v1h-2zM0 2h2v1h-2zM22 2h2v1h-2zM0 3h2v1h-2zM22 3h2v1h-2zM0 4h2v1h-2zM22 4h2v1h-2zM0 5h2v1h-2zM22 5h2v1h-2zM0 6h2v1h-2zM22 6h2v1h-2zM0 7h2v1h-2zM22 7h2v1h-2z" fill="#c6613f"/><path d="M4 0h2v1h-2zM18 0h2v1h-2zM4 1h2v1h-2zM18 1h2v1h-2zM5 3h1v1h-1zM17 3h1v1h-1zM5 4h3v1h-3zM16 4h2v1h-2zM5 5h13v1h-13zM4 6h16v1h-16zM2 7h20v1h-20zM3 8h4v1h-4zM9 8h6v1h-6zM17 8h3v1h-3zM3 9h3v1h-3zM7 9h2v1h-2zM10 9h4v1h-4zM15 9h2v1h-2zM18 9h2v1h-2zM3 10h17v1h-17zM3 11h17v1h-17zM3 12h17v1h-17zM3 13h17v1h-17zM2 14h8v1h-8zM14 14h8v1h-8zM2 15h8v1h-8zM14 15h8v1h-8zM2 16h7v1h-7zM15 16h7v1h-7zM2 17h6v1h-6zM16 17h6v1h-6zM3 18h5v1h-5zM16 18h4v1h-4zM6 19h2v1h-2zM16 19h2v1h-2z" fill="#d97757"/><path d="M4 2h1v1h-1zM17 2h1v1h-1zM4 3h1v1h-1zM16 3h1v1h-1zM4 4h1v1h-1zM8 4h8v1h-8zM4 5h1v1h-1zM2 6h2v1h-2zM20 6h2v1h-2zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM2 13h1v1h-1z" fill="#e39379"/><path d="M5 2h2v1h-2zM18 2h2v1h-2zM6 3h2v1h-2zM18 3h2v1h-2zM18 4h2v1h-2zM18 5h2v1h-2zM20 8h2v1h-2zM20 9h2v1h-2zM20 10h2v1h-2zM20 11h2v1h-2zM20 12h2v1h-2zM20 13h2v1h-2zM2 18h1v1h-1zM20 18h2v1h-2zM3 19h3v1h-3zM8 19h1v1h-1zM15 19h1v1h-1zM18 19h3v1h-3z" fill="#b46247"/><path d="M7 8h2v1h-2zM15 8h2v1h-2zM6 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1z" fill="#14203a"/><path d="M10 14h4v1h-4zM10 15h4v1h-4zM10 16h4v1h-4zM11 17h2v1h-2zM6 20h2v1h-2zM16 20h2v1h-2zM6 21h2v1h-2zM16 21h2v1h-2z" fill="#e8a55a"/><path d="M9 16h1v1h-1zM14 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM8 18h3v1h-3zM13 18h3v1h-3zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h1v1h-1z" fill="#ebab96"/><path d="M9 17h1v1h-1zM14 17h1v1h-1zM11 18h2v1h-2zM10 19h1v1h-1zM13 19h1v1h-1z" fill="#e28f74"/></g><g transform="translate(66 42) scale(2.05)" shape-rendering="crispEdges"><path d="M0 0h2v1h-2zM22 0h2v1h-2zM0 1h2v1h-2zM22 1h2v1h-2zM0 2h2v1h-2zM12 2h1v1h-1zM22 2h2v1h-2zM0 3h2v1h-2zM22 3h2v1h-2zM0 4h2v1h-2zM22 4h2v1h-2zM0 5h2v1h-2zM22 5h2v1h-2zM0 6h2v1h-2zM22 6h2v1h-2zM0 7h2v1h-2zM22 7h2v1h-2z" fill="#e27fa3"/><path d="M4 0h2v1h-2zM18 0h2v1h-2zM4 1h2v1h-2zM18 1h2v1h-2zM5 3h1v1h-1zM17 3h1v1h-1zM5 4h3v1h-3zM10 4h2v1h-2zM13 4h2v1h-2zM16 4h2v1h-2zM5 5h13v1h-13zM4 6h16v1h-16zM2 7h20v1h-20zM3 8h4v1h-4zM9 8h6v1h-6zM17 8h3v1h-3zM3 9h3v1h-3zM7 9h2v1h-2zM10 9h4v1h-4zM15 9h2v1h-2zM18 9h2v1h-2zM3 10h17v1h-17zM3 11h17v1h-17zM3 12h17v1h-17zM3 13h17v1h-17zM2 14h8v1h-8zM14 14h8v1h-8zM2 15h8v1h-8zM14 15h8v1h-8zM2 16h7v1h-7zM15 16h7v1h-7zM2 17h6v1h-6zM16 17h6v1h-6zM3 18h5v1h-5zM16 18h4v1h-4zM6 19h2v1h-2zM16 19h2v1h-2z" fill="#f4a3c0"/><path d="M9 0h1v1h-1zM15 0h1v1h-1zM9 1h3v1h-3zM13 1h3v1h-3zM9 2h3v1h-3zM13 2h3v1h-3zM9 3h3v1h-3zM13 3h3v1h-3zM9 4h1v1h-1zM15 4h1v1h-1z" fill="#ff6f9e"/><path d="M4 2h1v1h-1zM17 2h1v1h-1zM4 3h1v1h-1zM16 3h1v1h-1zM4 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM4 5h1v1h-1zM2 6h2v1h-2zM20 6h2v1h-2zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM2 13h1v1h-1z" fill="#f8b6cc"/><path d="M5 2h2v1h-2zM18 2h2v1h-2zM6 3h2v1h-2zM18 3h2v1h-2zM18 4h2v1h-2zM18 5h2v1h-2zM20 8h2v1h-2zM20 9h2v1h-2zM20 10h2v1h-2zM20 11h2v1h-2zM20 12h2v1h-2zM20 13h2v1h-2zM2 18h1v1h-1zM20 18h2v1h-2zM3 19h3v1h-3zM8 19h1v1h-1zM15 19h1v1h-1zM18 19h3v1h-3z" fill="#cb879f"/><path d="M7 8h2v1h-2zM15 8h2v1h-2zM6 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1z" fill="#3e1d3b"/><path d="M10 14h4v1h-4zM10 15h4v1h-4zM10 16h4v1h-4zM11 17h2v1h-2zM6 20h2v1h-2zM16 20h2v1h-2zM6 21h2v1h-2zM16 21h2v1h-2z" fill="#ffb58a"/><path d="M9 16h1v1h-1zM14 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM8 18h3v1h-3zM13 18h3v1h-3zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h1v1h-1z" fill="#fcd1df"/><path d="M9 17h1v1h-1zM14 17h1v1h-1zM11 18h2v1h-2zM10 19h1v1h-1zM13 19h1v1h-1z" fill="#f8b8ce"/></g><path d="M46 12h28v28H46z" fill="#e8a55a" stroke="#f5f2ea" stroke-width="3"/><path d="M57 18h6v10h-6zM57 31h6v5h-6z" fill="#14203a"/></svg>
+      </div>
+      <div class="body">
+        <span class="stamp">Cả lớp cùng chơi</span>
+        <h2>Mở hòm Speaking</h2>
+        <p>Quay ngẫu nhiên đề IELTS Speaking Part 1, 2 và 3 với hai chú cú Chiioo và Hachimi. Có đồng hồ và Full test.</p>
+        <ul class="modes"><li>46 chủ đề Part 1</li><li>67 đề Part 2 và 3</li><li>Full test</li></ul>
+        <span class="play">Mở hòm<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
     </a>
   </div>
