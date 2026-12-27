@@ -209,7 +209,7 @@ dialog{border:0;border-radius:18px;padding:24px;max-width:min(92vw,560px);color:
 <dialog id="menu"></dialog>
 <div id="toast" role="status" hidden></div>
 
-<script src="emote.js?v=20261224a"></script>
+<script src="emote.js?v=20261227a"></script>
 <script src="ty-phu-data.js?v=20261226a"></script>
 <script id="engine">
 /* ===== Luật chơi. Máy chủ phòng giữ toàn bộ ván, các máy khác chỉ nhận trạng thái. ===== */
@@ -649,7 +649,7 @@ const emoAt=k=>{const n=S.teams.length,b=$('bd').getBoundingClientRect(),w=wide(
  const c=k>=0&&w&&!(W&&dock(S)==='dk')&&document.querySelector('#tms .tm.k'+k),r=c&&c.getBoundingClientRect();
  if(r){x=r.left+r.width/2;y=r.bottom+z*.62}else{const L=b.left,R=w&&W&&dock(S)==='dk'?b.left+b.width*.52:b.right;x=k<0?(L+R)/2:L+(R-L)*(k+.5)/n;y=w?b.bottom-z*.9:b.top+b.height*.5}
  return{x:Math.max(z*.5+4,Math.min(innerWidth-z*.5-4,x))+'px',y:Math.max(z*.55,Math.min(innerHeight-z*.62,y))+'px',size:Math.round(z)}};
-const emoShow=(i,k,n,id,mine)=>{if(!S||$('play').hidden||!TSEmote.LIST[i])return;if(!mine&&emoOff())return;EMO.show(i,{mine,key:id||'k'+k,name:n,c:k>=0?KC[k]:'#3D7CC9',...emoAt(k)})};
+const emoShow=(i,k,n,id,mine)=>{if(!S||$('play').hidden||!TSEmote.has(i))return;if(!mine&&emoOff())return;EMO.show(i,{mine,key:id||'k'+k,name:n,c:k>=0?KC[k]:'#3D7CC9',...emoAt(k)})};
 const emoOff=()=>{try{return localStorage.getItem(muteK)==='1'}catch(e){return false}};
 const emoName=()=>me.local?'Đội '+TP.NAMES[emoTm]:(S.pl.find(p=>p.id===me.id)||{}).n||'Chủ phòng';
 const EMO=TSEmote.mount({btn:$('emoBtn'),layer:$('emoLayer'),muted:emoOff,setMuted:on=>{try{localStorage.setItem(muteK,on?'1':'0')}catch(e){}},sound:()=>snd,title:()=>'Gửi emote cho các đội',
@@ -657,7 +657,7 @@ const EMO=TSEmote.mount({btn:$('emoBtn'),layer:$('emoLayer'),muted:emoOff,setMut
  ready:p=>p.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>{emoTm=+b.dataset.et;p.querySelectorAll('[data-et]').forEach(x=>x.setAttribute('aria-pressed',x===b))}),
  send:i=>{if(!S||$('play').hidden)return false;wake();const k=me.local?Math.min(emoTm,S.teams.length-1):me.tm==null?-1:me.tm;if(me.local)emoTm=k;const n=emoName();if(NET&&!NET.host){if(!NET.conn||!NET.conn.open){toast('Đang mất mạng, chưa gửi được emote');return false}tx({t:'em',v:i})}else if(NET)all({t:'em',v:i,k,n,id:me.id});emoShow(i,k,n,me.id,true)}});
 /* chủ phòng nhận emote từ một điện thoại: kiểm tra, giới hạn tốc độ rồi chuyển đi */
-const emoIn=(p,v)=>{const n=Date.now();if(!G||p.tm==null||!Number.isInteger(v)||!TSEmote.LIST[v]||n-(p.em||0)<TSEmote.GAP-400)return;p.em=n;all({t:'em',v,k:p.tm,n:p.n,id:p.id});emoShow(v,p.tm,p.n,p.id)};
+const emoIn=(p,v)=>{const n=Date.now();if(!G||p.tm==null||!Number.isInteger(v)||!TSEmote.has(v)||n-(p.em||0)<TSEmote.GAP-400)return;p.em=n;all({t:'em',v,k:p.tm,n:p.n,id:p.id});emoShow(v,p.tm,p.n,p.id)};
 
 /* ===== Phòng chờ ===== */
 const lob=()=>({t:'l',n:NET.teams,mv:NET.mv,sk:NET.sk,pl:PL.map(p=>({id:p.id,n:p.n,tm:p.tm}))});
