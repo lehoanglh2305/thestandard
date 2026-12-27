@@ -250,7 +250,7 @@ body.ff .lives{display:none}
   <section class="screen" id="sEnd"><div class="card res" id="endBox"></div></section>
 </div>
 
-<script src="emote.js?v=20261224a"></script>
+<script src="emote.js?v=20261227a"></script>
 <script src="mua-chu-data.js?v=20261220a"></script>
 <script src="mua-chu-tenses.js?v=20261220a"></script>
 <script src="mua-chu-preps.js?v=20261220b"></script>
@@ -590,7 +590,7 @@ const EMOS = TSEmote.mount({ layer: $('#emoLayer'), sound: () => S.sound, send()
 function owl(list, chance = 1, gap = 5) {
   if (!G || G.ff || S.owl === false || G.t - G.owlT < gap || Math.random() > chance) return;
   G.owlT = G.t; const h = $('#field').clientHeight, size = Math.max(80, Math.min(150, h * .3));
-  EMOS.show(TSEmote.pick(list), { key: 'owl', x: Math.round(size * .72) + 'px', y: `calc(100% - ${Math.round(size * .66)}px)`, size, c: '#E0457B' });
+  EMOS.show(TSEmote.pick(list) + 100, { key: 'owl', x: Math.round(size * .72) + 'px', y: `calc(100% - ${Math.round(size * .66)}px)`, size, c: '#E0457B' });
 }
 function banner(t) { const f = $('#field'); f.querySelectorAll('.banner').forEach(b => b.remove()); const b = document.createElement('div'); b.className = 'banner'; b.textContent = t; f.appendChild(b); setTimeout(() => b.remove(), 1450); }
 function miss(w) {
@@ -678,7 +678,7 @@ function end() {
     <div class="row"><button class="btn" id="againBtn">Chơi lại</button>${weakNow.some(x => x.m > 0) ? '<button class="btn ghost" id="weakBtn">Luyện phím yếu</button>' : ''}<button class="btn ghost" id="homeBtn2">Màn hình đầu</button></div>`;
   G = null; good = '';
   show('#sEnd');
-  if (S.owl !== false) { const d = document.createElement('div'); d.className = 'endowl'; d.append(TSEmote.node(rec.score || rec.wpm ? 5 : g.score && g.score >= S[bS] * .6 ? 1 : 11, { loop: true, size: 126, c: '#E0457B' })); $('#endBox h2').before(d); }
+  if (S.owl !== false) { const d = document.createElement('div'); d.className = 'endowl'; d.append(TSEmote.node(100 + (rec.score || rec.wpm ? 5 : g.score && g.score >= S[bS] * .6 ? 1 : 11), { loop: true, size: 126, c: '#E0457B' })); $('#endBox h2').before(d); }
   $('#againBtn').onclick = () => start(g.startLv);
   if ($('#weakBtn')) $('#weakBtn').onclick = () => { S.weak = true; save(); start(g.startLv); };
   $('#homeBtn2').onclick = () => { drawHome(); show('#sHome'); };
