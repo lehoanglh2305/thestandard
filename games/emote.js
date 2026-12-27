@@ -2,6 +2,9 @@
    six friendly ones and six teasing ones. Everything is drawn in SVG and moved with CSS, so there is no picture to load.
    The first six keep the numbers Đấu Tháp has always sent over the network; new ones only go at the end.
 
+   The owl is Chiioo (orange) or Hachimi (pink, with a bow): each player picks one and the ring keeps the team's colour.
+   A code is the emote's number, plus 100 when Hachimi sends it: has(code), base(code) and who(code) read it.
+
    const E = TSEmote.mount({ btn, layer, send(i), muted(), setMuted(on), sound(), title() });
    E.show(i, { key, c, name, x, y, size })   E.close()   E.reset()   TSEmote.node(i, { loop, size, c }) */
 (() => {
@@ -31,7 +34,7 @@ const HAND = {
   })()
 };
 /* an arm from the shoulder through the elbow to the hand */
-const arm = (c, sx, sy, ex, ey, hx, hy, hand, r = 0, k = 1) => `<g class="a ${c}" style="transform-origin:${sx}px ${sy}px">${tube([[`M${sx} ${sy}Q${ex} ${ey} ${hx} ${hy}`, 17]], 'var(--c)')}<g class="h" style="transform-origin:${hx}px ${hy}px">${at(hx, hy, HAND[hand], r, k)}</g></g>`;
+const arm = (c, sx, sy, ex, ey, hx, hy, hand, r = 0, k = 1) => `<g class="a ${c}" style="transform-origin:${sx}px ${sy}px">${tube([[`M${sx} ${sy}Q${ex} ${ey} ${hx} ${hy}`, 17]], 'var(--o,var(--c))')}<g class="h" style="transform-origin:${hx}px ${hy}px">${at(hx, hy, HAND[hand], r, k)}</g></g>`;
 
 /* ---------- faces ---------- */
 const EX = [77, 123], EY = 86;
@@ -39,14 +42,14 @@ const eye = (i, r = 22, p = 11, dx = 0, dy = 0) => C(EX[i], EY, r, '#fff') + `<g
 const both = (...a) => `<g class="ey">${eye(0, ...a)}</g><g class="ey">${eye(1, ...a)}</g>`;
 const arc = i => L(`M${EX[i] - 15} ${EY + 6}Q${EX[i]} ${EY - 17} ${EX[i] + 15} ${EY + 6}`, O, 6.5);
 const sq = i => L(i ? `M${EX[1] + 14} ${EY - 12}L${EX[1] - 11} ${EY}L${EX[1] + 14} ${EY + 12}` : `M${EX[0] - 14} ${EY - 12}L${EX[0] + 11} ${EY}L${EX[0] - 14} ${EY + 12}`, O, 6.5);
-const lid = (i, d) => `<clipPath id="#${i}"><circle cx="${EX[i]}" cy="${EY}" r="22"/></clipPath><g clip-path="url(##${i})"><path d="${d}" fill="var(--c)" stroke="${O}" stroke-width="5"/><path d="${d}" fill="#0002"/></g>` + C(EX[i], EY, 22, 'none');
+const lid = (i, d) => `<clipPath id="#${i}"><circle cx="${EX[i]}" cy="${EY}" r="22"/></clipPath><g clip-path="url(##${i})"><path d="${d}" fill="var(--o,var(--c))" stroke="${O}" stroke-width="5"/><path d="${d}" fill="#0002"/></g>` + C(EX[i], EY, 22, 'none');
 const beak = P('M88 102Q100 94 112 102Q108 116 100 121Q92 116 88 102Z', '#FFB52E', 4.5) + L('M95 104Q100 101 105 104', '#fff8', 3);
 const mouth = (w = 20, h = 26, tongue = 1, y = 100) => `<g class="mo" style="transform-origin:100px ${y}px">` + P(`M${100 - w} ${y + 4}Q100 ${y + 8} ${100 + w} ${y + 4}Q${100 + w * .9} ${y + h} 100 ${y + h + 4}Q${100 - w * .9} ${y + h} ${100 - w} ${y + 4}Z`, '#7E1230', 4.5) + (tongue ? `<path d="M${100 - w * .5} ${y + h - 3}Q100 ${y + h - 13} ${100 + w * .5} ${y + h - 3}Q100 ${y + h + 3} ${100 - w * .5} ${y + h - 3}Z" fill="#FF7C93"/>` : '') + '</g>' + P(`M${98 - w} ${y + 5}Q100 ${y - 12} ${102 + w} ${y + 5}Q112 ${y + 5} 100 ${y + 13}Q88 ${y + 5} ${98 - w} ${y + 5}Z`, '#FFB52E', 4.5);
 const brow = (a, b) => L(a, O, 8) + L(b, O, 8);
 const blush = '<g fill="#FF6F8E" opacity=".55"><ellipse cx="54" cy="108" rx="10" ry="6.500"/><ellipse cx="146" cy="108" rx="10" ry="6.500"/></g>';
 const CAP = `<g class="cap" style="transform-origin:100px 40px">${P('M74 34L74 47Q100 58 126 47L126 34Z', '#22355C', 4.5)}${P('M100 6L156 26L100 46L44 26Z', '#2F4A7D', 4.5)}<path d="M100 11L143 26L100 30L57 26Z" fill="#fff" opacity=".16"/><g class="tas" style="transform-origin:100px 26px">${L('M100 26L146 30L148 50', '#FFC928', 4)}${P('M143 49L153 49L155 64L141 64Z', '#FFC928', 3.5)}</g></g>`;
-const HEAD = P('M44 62Q32 34 40 22Q54 26 66 38Q100 26 134 38Q146 26 160 22Q168 34 156 62Q166 84 158 104Q146 134 100 135Q54 134 42 104Q34 84 44 62Z', 'var(--c)') + '<path d="M44 96Q48 128 100 130Q152 128 156 96Q150 116 128 120Q112 112 100 122Q88 112 72 120Q50 116 44 96Z" fill="#fff" opacity=".22"/><path d="M47 60Q52 44 66 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>';
-const BODY = P('M56 128Q40 160 48 206L152 206Q160 160 144 128Z', 'var(--c)') + '<path d="M66 138Q58 170 64 204L136 204Q142 170 134 138Q100 152 66 138Z" fill="#fff" opacity=".82"/>' + L('M78 158Q84 166 90 158M95 158Q101 166 107 158M112 158Q118 166 124 158M86 174Q92 182 98 174M103 174Q109 182 115 174', 'var(--c)', 4.5);
+const HEAD = P('M44 62Q32 34 40 22Q54 26 66 38Q100 26 134 38Q146 26 160 22Q168 34 156 62Q166 84 158 104Q146 134 100 135Q54 134 42 104Q34 84 44 62Z', 'var(--o,var(--c))') + '<path d="M44 96Q48 128 100 130Q152 128 156 96Q150 116 128 120Q112 112 100 122Q88 112 72 120Q50 116 44 96Z" fill="#fff" opacity=".22"/><path d="M47 60Q52 44 66 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>';
+const BODY = P('M56 128Q40 160 48 206L152 206Q160 160 144 128Z', 'var(--o,var(--c))') + '<path d="M66 138Q58 170 64 204L136 204Q142 170 134 138Q100 152 66 138Z" fill="#fff" opacity=".82"/>' + L('M78 158Q84 166 90 158M95 158Q101 166 107 158M112 158Q118 166 124 158M86 174Q92 182 98 174M103 174Q109 182 115 174', 'var(--o,var(--c))', 4.5);
 
 /* ---------- small things that fly around ---------- */
 const spark = (x, y, r, f = '#FFD23F', c = '') => at(x, y, P(`M0 ${-r}Q${r * .18} ${-r * .18} ${r} 0Q${r * .18} ${r * .18} 0 ${r}Q${-r * .18} ${r * .18} ${-r} 0Q${-r * .18} ${-r * .18} 0 ${-r}Z`, f, 3), 0, 1, c);
@@ -81,7 +84,7 @@ const LIST = [
     x: Array.from({ length: 14 }, (_, i) => at(16 + i * 13, 6 + (i * 37) % 30, `<rect x="-5" y="-3.500" width="10" height="7" rx="1.500" fill="${CONF[i % 5]}" stroke="${O}" stroke-width="2"/>`, i * 47, 1, 'cf d' + (i % 6 + 1))).join('') },
   { id: 'hehe', t: 'Hehe!', vi: 'Hí hí!', tease: 1, bg: ['#FFF0A8', '#FFC23D'],
     l: arm('aL', 58, 148, 30, 172, 66, 182, 'open', 78, .85), f: sq(0) + sq(1) + blush + mouth(25, 32) + drop(38, 78, .7, 40, 'jo d1') + drop(162, 78, .7, -40, 'jo d2'),
-    x: `<g class="jb" style="transform-origin:190px 84px">${tube([['M144 160Q240 154 200 78', 17]], 'var(--c)')}<g class="hit">${lines(38, 51, 9, '#FF5B7F', 150, 5, 136, 131)}</g>${at(151, 117, HAND.jab, 0, 1.04)}</g>` + word('HE', 26, 58, 30, -16, '#fff', 'he d1') + word('HE', 172, 34, 36, 12, '#FFD23F', 'he d2') + word('HE', 14, 104, 24, -8, '#FF6F8E', 'he d3') },
+    x: `<g class="jb" style="transform-origin:190px 84px">${tube([['M144 160Q240 154 200 78', 17]], 'var(--o,var(--c))')}<g class="hit">${lines(38, 51, 9, '#FF5B7F', 150, 5, 136, 131)}</g>${at(151, 117, HAND.jab, 0, 1.04)}</g>` + word('HE', 26, 58, 30, -16, '#fff', 'he d1') + word('HE', 172, 34, 36, 12, '#FFD23F', 'he d2') + word('HE', 14, 104, 24, -8, '#FF6F8E', 'he d3') },
   { id: 'slow', t: 'Too slow!', vi: 'Chậm quá!', tease: 1, bg: ['#CFD8F5', '#8D9EDB'],
     l: arm('aL', 60, 146, 38, 158, 42, 178, 'fist', 195, .8), f: `<g class="ey">${eye(0, 22, 10, 0, 7)}${lid(0, 'M40 50L114 50L114 88L40 88Z')}</g><g class="ey">${eye(1, 22, 10, 0, 7)}${lid(1, 'M86 50L160 50L160 88L86 88Z')}</g>` + mouth(17, 32),
     s: arm('aR', 142, 150, 170, 166, 134, 150, 'open', -30, .95), x: word('Z', 158, 40, 26, 8, '#fff', 'zz d1') + word('Z', 172, 26, 34, 12, '#fff', 'zz d3') + word('Z', 186, 8, 42, 16, '#fff', 'zz d5') + `<g class="snail">${at(20, 163, P('M-20 8Q-22 -2 -12 -2L10 -4Q16 -14 22 -12Q28 -8 22 0Q18 9 6 9Z', '#FFD9A0', 3.5) + C(-3, -8, 12, '#E0794B', 3.5) + L('M-3 -8Q2 -13 4 -7Q2 0 -5 -2Q-11 -8 -4 -15', O, 2.5) + L('M20 -11L18 -20M24 -10L27 -18', O, 3), 0, 1, '')}</g>` },
@@ -100,12 +103,19 @@ const LIST = [
     f: '<path d="M46 66Q100 40 154 66Q166 90 154 108Q140 128 100 130Q60 128 46 108Q34 90 46 66Z" fill="#E5203A" opacity=".74"/>' + both(20, 8, 0, 3) + `<g class="br">${brow('M50 58L92 78', 'M150 58L108 78')}</g>` + `<g class="mo" style="transform-origin:100px 112px">${P('M76 106Q100 94 124 106L120 122Q100 114 80 122Z', '#fff', 4.5)}${L('M88 103L88 118M100 101L100 116M112 103L112 118M78 113Q100 105 122 113', O, 3)}</g>`,
     s: arm('aR', 142, 148, 180, 144, 170, 96, 'fist', 10, 1.2), x: puff(28, 44, 1.1, 'pf d1') + puff(172, 44, 1.1, 'pf d2') + puff(20, 24, .8, 'pf d3') + puff(182, 24, .8, 'pf d4') }
 ];
+/* Hachimi's lashes and bow, laid over the shared head */
+const HACHI = L('M52 72L41 65M49 82L37 80M148 72L159 65M151 82L163 80', O, 5) + '<g fill="#FF5C92" opacity=".5"><ellipse cx="54" cy="109" rx="11" ry="7"/><ellipse cx="146" cy="109" rx="11" ry="7"/></g>';
+const BOW = `<g class="bow" style="transform-origin:146px 40px">${at(146, 40, P('M0 0C-8 -20 -30 -22 -30 -6C-30 14 -10 14 0 0Z', '#FF6F9E', 4.5) + P('M0 0C8 -20 30 -22 30 -6C30 14 10 14 0 0Z', '#FF6F9E', 4.5) + L('M-22 -8Q-14 -6 -10 -2M22 -8Q14 -6 10 -2', '#C93C6E', 3) + C(0, 0, 7, '#E2437A', 4.5), 14, .95)}</g>`;
+const OWLS = [{ n: 'Chiioo', o: '#E08160' }, { n: 'Hachimi', o: '#F7A6C4' }], WK = 'ts_cu';
+const has = v => Number.isInteger(v) && !!LIST[v % 100] && v >= 0 && v < 200, base = v => v % 100, who = v => v >= 100 ? 1 : 0;
+let mine_ = null;
+const owl = v => { if (v != null) { mine_ = v ? 1 : 0; try { localStorage.setItem(WK, mine_); } catch (e) {} } else if (mine_ == null) { try { mine_ = localStorage.getItem(WK) === '1' ? 1 : 0; } catch (e) { mine_ = 0; } } return mine_; };
 let uid = 0;
-function svg(i) {
+function svg(i, w) {
   const m = LIST[i], n = 'tse' + (++uid);
   const inner = `<clipPath id="${n}d"><circle cx="100" cy="112" r="76"/></clipPath><clipPath id="${n}o"><path d="M-60 -80L260 -80L260 150L165.800 150A76 76 0 0 1 34.200 150L-60 150Z"/></clipPath>
 <g class="disc">${C(100, 112, 82, 'var(--c)', 5)}${C(100, 112, 73, m.bg[1], 0)}<g clip-path="url(#${n}d)"><circle cx="100" cy="96" r="58" fill="${m.bg[0]}"/><g class="bk">${m.b || ''}</g></g></g>
-<g clip-path="url(#${n}o)"><g class="owl"><g class="bo" style="transform-origin:100px 190px">${m.l || ''}${BODY}<g class="hd" style="transform-origin:100px 132px">${HEAD}<g class="fc">${m.f}</g>${CAP}</g>${m.s || ''}</g></g></g>${m.w ? `<g clip-path="url(#${n}d)">${m.w}</g>` : ''}<g class="fx">${m.x || ''}</g>`;
+<g clip-path="url(#${n}o)"><g class="owl"><g class="bo" style="transform-origin:100px 190px">${m.l || ''}${BODY}<g class="hd" style="transform-origin:100px 132px">${HEAD}<g class="fc">${m.f}</g>${w ? HACHI : ''}${CAP}${w ? BOW : ''}</g>${m.s || ''}</g></g></g>${m.w ? `<g clip-path="url(#${n}d)">${m.w}</g>` : ''}<g class="fx">${m.x || ''}</g>`;
   return `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">${inner.replace(/id="#(\d)"/g, `id="${n}l$1"`).replace(/url\(##(\d)\)/g, `url(#${n}l$1)`)}</svg>`;
 }
 
@@ -189,6 +199,8 @@ const CSS = `
 .tse-panel{position:fixed;z-index:60;background:#fff;color:${O};border:3px solid ${O};border-radius:20px;padding:10px;box-shadow:0 14px 34px rgb(15 28 51/.35);font-family:'Lexend',system-ui,sans-serif;animation:tseIn .2s cubic-bezier(.2,1.4,.4,1);overscroll-behavior:contain;overflow:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 @keyframes tseIn{from{opacity:0;transform:translateY(12px) scale(.94)}}
 .tse-panel[hidden]{display:none}.tse-panel .cap_{font:700 15px/1.3 'Lexend',system-ui,sans-serif;margin:0 4px 8px;text-align:left}
+.tse-panel .ow2{display:flex;gap:8px;justify-content:center;margin:0 0 8px}.tse-panel .ow2 button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 8px;border:2px solid #1B243333;border-radius:999px;background:#fff;color:#1B2433;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}.tse-panel .ow2 button[aria-pressed=true]{border-color:#1B2433;background:#FFE9A3}.tse-panel .ow2 svg{width:32px;height:32px;overflow:visible}
+.tse-on .bow{animation:tseRock .5s ease-in-out infinite alternate;--a:-6deg;--b:8deg}
 .tse-panel .g{display:grid;grid-template-columns:repeat(var(--k,6),minmax(0,1fr));gap:6px}
 .tse-panel .e{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:4px;min-height:76px;padding:9px 2px 6px;border-radius:14px;background:#EAF3FB;border:2px solid transparent;font:700 14px/1.15 'Lexend',system-ui,sans-serif;text-align:center;transition:transform .12s,background .15s;color:${O}}
 .tse-panel .e.z{background:#FFEDF2}.tse-panel .e:hover,.tse-panel .e:focus-visible{background:#fff;border-color:${O};transform:translateY(-3px)}.tse-panel .e:active{transform:scale(.93)}
@@ -225,18 +237,19 @@ function sound(i) {
 
 /* ---------- pieces for the page ---------- */
 function node(i, o = {}) {
+  const w = o.who == null ? who(i) : o.who; i = base(i);
   const m = LIST[i], el = document.createElement('div');
   el.className = `tse tse-${m.id} ` + (o.still ? 'tse-still' : CALM ? 'tse-still' + (o.loop ? '' : ' tse-calm') : 'tse-on' + (o.loop ? ' tse-loop' : ''));
   if (o.size) el.style.setProperty('--z', o.size + 'px');
-  if (o.c) el.style.setProperty('--c', o.c); if (o.ct) el.style.setProperty('--ct', o.ct);
-  el.innerHTML = svg(i) + (o.say === false ? '' : `<span class="say" role="img" aria-label="${esc(m.t)}">${[...m.t].map((c, n) => `<i style="--n:${n}">${esc(c)}</i>`).join('')}</span>`) + (o.name ? `<small class="who">${esc(o.name)}</small>` : '');
+  el.style.setProperty('--o', OWLS[w].o); if (o.c) el.style.setProperty('--c', o.c); if (o.ct) el.style.setProperty('--ct', o.ct);
+  el.innerHTML = svg(i, w) + (o.say === false ? '' : `<span class="say" role="img" aria-label="${esc(m.t)}">${[...m.t].map((c, n) => `<i style="--n:${n}">${esc(c)}</i>`).join('')}</span>`) + (o.name ? `<small class="who">${esc(o.name)}</small>` : '');
   return el;
 }
-const FACE = '<svg viewBox="30 10 140 140" width="30" height="30" aria-hidden="true" style="--c:#3D7CC9">' + HEAD + sq(0) + sq(1) + mouth(24, 28) + '</svg>';
+const face = w => `<svg viewBox="30 10 140 140" width="30" height="30" aria-hidden="true" style="--o:${OWLS[w].o}">` + HEAD + sq(0) + sq(1) + (w ? HACHI : '') + mouth(24, 28) + (w ? BOW : '') + '</svg>';
 
 function mount(o) {
   const btn = o.btn || document.createElement('button'), layer = o.layer, live = new Map(); let last = -1e9, raf = 0, panel = null, back = null;
-  btn.classList.add('tse-btn'); btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Gửi emote'); btn.title = 'Gửi emote'; btn.innerHTML = FACE;
+  btn.classList.add('tse-btn'); btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Gửi emote'); btn.title = 'Gửi emote'; btn.innerHTML = face(owl());
   // a click here must never take the cursor out of the answer box
   const stay = e => e.preventDefault(); btn.addEventListener('mousedown', stay);
   const isOpen = () => panel && !panel.hidden;
@@ -257,36 +270,39 @@ function mount(o) {
     const h = panel.offsetHeight, up = r.top - oy - h - 10, dn = r.bottom - oy + 10, y = up >= 8 ? up : dn + h <= vh - 8 ? dn : Math.max(8, Math.min(vh - h - 8, r.top - oy + r.height / 2 - h / 2));
     panel.style.top = y + oy + 'px'; panel.style.left = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
   }
+  function fill() {
+    const g = panel.querySelector('.g'); g.innerHTML = ''; panel.querySelectorAll('[data-owl]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.owl === owl()));
+    LIST.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'e' + (m.tease ? ' z' : ''); b.dataset.i = i; b.title = m.vi; b.setAttribute('role', 'menuitem'); b.append(node(i, { still: true, say: false, who: owl() }), m.t); g.append(b); });
+  }
   function open(byKey) {
     if (!panel) {
       panel = document.createElement('div'); panel.className = 'tse-panel'; panel.hidden = true; document.body.append(panel);
       panel.addEventListener('mousedown', e => { if (!e.target.closest('label,input')) e.preventDefault(); });
-      panel.addEventListener('click', e => { const b = e.target.closest('.e'); if (b) { e.stopPropagation(); fire(+b.dataset.i); } });
+      panel.addEventListener('click', e => { const o_ = e.target.closest('[data-owl]'); if (o_) { e.stopPropagation(); owl(+o_.dataset.owl); btn.querySelector('svg').outerHTML = face(owl()); fill(); return; } const b = e.target.closest('.e'); if (b) { e.stopPropagation(); fire(+b.dataset.i); } });
       panel.addEventListener('change', e => { if (e.target.classList.contains('tse-mute')) { o.setMuted(e.target.checked); if (e.target.checked) live.forEach((x, key) => { if (!x.mine) drop(key); }); } });
       const act = on => e => { const b = e.target.closest && e.target.closest('.e'); if (!b || CALM) return; b.firstChild.className = b.firstChild.className.replace(/tse-(on tse-loop|still)/, on ? 'tse-on tse-loop' : 'tse-still'); };
       ['pointerover', 'focusin'].forEach(t => panel.addEventListener(t, act(1))); ['pointerout', 'focusout'].forEach(t => panel.addEventListener(t, act(0)));
     }
     back = document.activeElement; const title = o.title && o.title();
-    panel.innerHTML = (title ? `<p class="cap_">${title}</p>` : '') + (o.top ? o.top() : '') + '<div class="g" role="menu"></div>' + (o.setMuted ? `<label class="mute"><input type="checkbox" class="tse-mute" ${o.muted() ? 'checked' : ''}>Ẩn emote của người khác</label>` : '');
-    const g = panel.querySelector('.g');
-    LIST.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'e' + (m.tease ? ' z' : ''); b.dataset.i = i; b.title = m.vi; b.setAttribute('role', 'menuitem'); b.append(node(i, { still: true, say: false }), m.t); g.append(b); });
+    panel.innerHTML = (title ? `<p class="cap_">${title}</p>` : '') + (o.top ? o.top() : '') + `<div class="ow2" role="group" aria-label="Chọn cú của bạn">${OWLS.map((w, k) => `<button type="button" data-owl="${k}">${face(k)}${w.n}</button>`).join('')}</div>` + '<div class="g" role="menu"></div>' + (o.setMuted ? `<label class="mute"><input type="checkbox" class="tse-mute" ${o.muted() ? 'checked' : ''}>Ẩn emote của người khác</label>` : '');
+    const g = panel.querySelector('.g'); fill();
     if (o.ready) o.ready(panel); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); place();
     if (byKey) g.firstChild.focus();
   }
   function fire(i) {
     if (!LIST[i] || performance.now() - last < GAP) return;
-    if (o.send(i) === false) return close();
+    if (o.send(i + owl() * 100) === false) return close();
     last = performance.now(); const inPanel = panel && panel.contains(document.activeElement); close(); cool();
     if (inPanel && back && back.isConnected && !back.disabled) back.focus({ preventScroll: true });
   }
   function drop(key) { const x = live.get(key); if (x) { clearTimeout(x.t); x.el.remove(); live.delete(key); } }
   /* x and y are percentages of the layer, size is in pixels; one sticker per key, a new one replaces the old one */
   function show(i, a = {}) {
-    if (!LIST[i]) return null; const mine = a.mine !== false; if (!mine && o.muted && o.muted()) return null;
+    if (!has(i)) return null; const mine = a.mine !== false; if (!mine && o.muted && o.muted()) return null;
     const key = a.key || (mine ? 'me' : 'foe'); drop(key);
     const el = node(i, a); el.classList.add('tse-pop'); el.style.left = a.x + (typeof a.x === 'number' ? '%' : ''); el.style.top = a.y + (typeof a.y === 'number' ? '%' : '');
     layer.append(el); live.set(key, { el, mine, t: setTimeout(() => drop(key), DUR) });
-    if (!o.sound || o.sound()) sound(i);
+    if (!o.sound || o.sound()) sound(base(i));
     return el;
   }
   function reset() { close(); [...live.keys()].forEach(drop); last = -1e9; cool(); }
@@ -299,6 +315,8 @@ function mount(o) {
 /* what the computer answers; a gentle one never teases */
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const REPLY = [[0, 0, 4], [4, 5, 9], [9, 6, 5], [6, 6, 1], [4, 11], [5], [11, 10, 8], [11, 4], [11, 3], [11, 4, 10], [10, 6, 11], [9, 6, 8]], KIND = [0, 4, 5, 1, 4, 5, 3, 4, 3, 2, 3, 4];
-const reply = (i, gentle) => gentle ? KIND[i] : pick(REPLY[i]);
-window.TSEmote = { LIST, HAND, GAP, DUR, node, mount, sound, reply, pick, calm: CALM };
+/* the answer always comes from the other owl */
+const reply = (i, gentle) => (gentle ? KIND[base(i)] : pick(REPLY[base(i)])) + (who(i) ? 0 : 100);
+const foe = i => base(i) + (owl() ? 0 : 100);
+window.TSEmote = { has, base, who, owl, foe, LIST, HAND, GAP, DUR, node, mount, sound, reply, pick, calm: CALM };
 })();

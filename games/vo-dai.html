@@ -226,7 +226,7 @@ body.fight.tight .fb{min-height:18px;margin-top:4px}
   <section class="screen" id="sEnd"><div class="panel res center" id="endBox"></div></section>
 </div>
 
-<script src="emote.js?v=20261224a"></script>
+<script src="emote.js?v=20261227a"></script>
 <script src="cau-hoi.js?v=20261226a"></script>
 <script src="loc-cau.js?v=20261226a"></script>
 <script>
@@ -473,7 +473,7 @@ function nextQ(delay = .9) {
 function handleInput(i, inp) {
   if (!G) return;
   const P = G.p[i], O = G.p[1 - i];
-  if (inp.t === 'em') { const now = performance.now(); if (!TSEmote.LIST[inp.k] || now - (P.emT || -1e9) < TSEmote.GAP - 300) return; P.emT = now; emit({ e: 'em', a: i, k: inp.k }); return; }
+  if (inp.t === 'em') { const now = performance.now(); if (!TSEmote.has(inp.k) || now - (P.emT || -1e9) < TSEmote.GAP - 300) return; P.emT = now; emit({ e: 'em', a: i, k: inp.k }); return; }
   if (inp.t === 'ans') {
     if (G.phase !== 'fight' || G.q !== inp.id || !G.qFor.includes(i) || G.done[i] || G.qWon || P.stun > 0) return;
     G.done[i] = true;
@@ -624,14 +624,14 @@ const EMOPOSE = ['win', 'win', 'hurt', 'hurt', 'charge', 'win', 'win', 'win', 'h
 function emoShow(a, k) {
   const mine = LOCAL(a), P = G.p[a], h = $('#emoBox').clientHeight, size = Math.max(74, Math.min(150, h * .38)), pad = Math.round(size * .66) + 'px';
   if (!EMOS.show(k, { mine, key: 'p' + a, x: a ? `min(100% - ${pad}, 87%)` : `max(${pad}, 13%)`, y: 60, size, c: a ? '#D8326B' : '#2F74C0' })) return;
-  if (P.pose === 'idle') { const pose = P.pose = EMOPOSE[k]; P.poseT = 0; later(1.3, () => { if (P.pose === pose && G.phase !== 'roundEnd') P.pose = 'idle'; }); }
+  if (P.pose === 'idle') { const pose = P.pose = EMOPOSE[TSEmote.base(k)]; P.poseT = 0; later(1.3, () => { if (P.pose === pose && G.phase !== 'roundEnd') P.pose = 'idle'; }); }
 }
 /* the computer sends one now and then; on Easy it never teases */
 function emoCpu(list, delay, chance) {
   if (G.mode !== 'cpu' || Math.random() > chance) return;
   const now = performance.now(); if (now - (G.emoT || -1e9) < 6500) return;
-  if (S.level === 0) { list = list.filter(k => !TSEmote.LIST[k].tease); if (!list.length) return; }
-  G.emoT = now; later(delay, () => emoShow(1, TSEmote.pick(list)));
+  if (S.level === 0) { list = list.filter(k => !TSEmote.LIST[TSEmote.base(k)].tease); if (!list.length) return; }
+  G.emoT = now; later(delay, () => emoShow(1, TSEmote.foe(TSEmote.pick(list))));
 }
 
 /* ===== CPU ===== */

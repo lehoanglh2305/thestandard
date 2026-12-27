@@ -380,7 +380,7 @@ body.inbattle .wrap{padding:6px}
   <section class="screen" id="sEnd"><div class="panel endc" id="endBox"></div></section>
 </div>
 
-<script src="emote.js?v=20261224a"></script>
+<script src="emote.js?v=20261227a"></script>
 <script src="cau-hoi.js?v=20261226a"></script>
 <script src="loc-cau.js?v=20261226a"></script>
 <script>
@@ -1371,7 +1371,7 @@ function botMove(s) {
 }
 function end() {
   if (B.over) return;
-  if (!NET) { EMO.bot = -1e9; emoShow(5, 1, 'Máy', 'bot'); }
+  if (!NET) { EMO.bot = -1e9; emoShow(TSEmote.foe(5), 1, 'Máy', 'bot'); }
   emoClose(); B.over = true; B.banners = []; $('#coach').hidden = true;
   if (NET && NET.role === 'host') { const sn = snapshot(); sendAll({ t: 'e', c: [crowns(0), crowns(1)], s: sn }); }
   const ms = VS(), me = B.final ? B.final[ms] : crowns(ms), cpu = B.final ? B.final[1 - ms] : crowns(1 - ms);
@@ -2085,14 +2085,14 @@ function emoSend(i) {
 }
 /* host: an emote from a player in the room, passed on to everyone */
 function emoFromPeer(conn, m) {
-  const p = NET.players.find(x => x.id === conn.peer); if (!p || !TSEmote.LIST[m.i]) return;
+  const p = NET.players.find(x => x.id === conn.peer); if (!p || !TSEmote.has(m.i)) return;
   const now = performance.now(); if (now - (EMO.peers[p.id] || 0) < TSEmote.GAP - 300) return;
   EMO.peers[p.id] = now;
   emoShow(m.i, p.side, perTeam() > 1 || p.side !== VS() ? p.name : '', p.id);
   sendAll({ t: 'em', i: m.i, side: p.side, n: p.name, id: p.id });
 }
 function emoFromHost(m) {
-  if (!B || m.id === NET.peer.id || !TSEmote.LIST[m.i]) return;
+  if (!B || m.id === NET.peer.id || !TSEmote.has(m.i)) return;
   emoShow(m.i, m.side, perTeam() > 1 || m.side !== VS() ? m.n : '', m.id);
 }
 /* the computer answers now and then when you play against it; the easy one never teases */
@@ -2101,7 +2101,7 @@ function emoBot(i, delay) {
   if (NET || !B) return;
   const now = performance.now(); if (now - EMO.bot < 6000) return;
   EMO.bot = now + (delay || 0); const b = B;
-  setTimeout(() => { if (B === b && !B.over && !NET) emoShow(i, 1, 'Máy', 'bot'); }, delay || 0);
+  setTimeout(() => { if (B === b && !B.over && !NET) emoShow(TSEmote.foe(i), 1, 'Máy', 'bot'); }, delay || 0);
 }
 function emoBotReply(i) { if (Math.random() < .7) emoBot(TSEmote.reply(i, emoSoft()), 900 + rnd(900)); }
 function emoTower(lostSide) {
