@@ -426,4 +426,5 @@ const start=d=>{let o=d;if(!o||!o.used)try{o=JSON.parse(localStorage.getItem(KEY
  if(o&&o.used&&o.off&&o.own)S={...S,...o};ui();idle();rest();document.fonts?.ready.then(()=>{if(!busy)put(pos())})};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
-</script></body></html>
+</script><script src="../assets/dem.js?v=20261228a" defer></script>
+</body></html>
