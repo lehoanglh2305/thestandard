@@ -4,7 +4,7 @@
    CODE is the GoatCounter code, the first part of CODE.goatcounter.com. Nothing is sent while it is empty.
    To leave your own visits out, open any page once with #khongdem at the end; do it again to undo. */
 (() => {
-  const CODE = '';
+  const CODE = 'lehoanglh2305';
   const HOST = 'lehoanglh2305.github.io', KEY = 'ts_khong_dem';
   let off = false;
   try {
