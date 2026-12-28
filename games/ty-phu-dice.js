@@ -66,6 +66,8 @@ class Dust{
 class Dice{
  constructor(W){this.W=W;this.cache=[];this.pos=V(0,1.25,.9);this.q=new T3.Quaternion();this.mode='';this.sh=0;this.G=new T3.Group();W.scene.add(this.G);
   const b=new Bld(W.lite?20:32);b.cyl('#6b3f22',0,0,0,1.62,.1,{t:1.55,s:8,r:[0,PI/8,0]}).cyl('#143d5c',0,.1,0,1.4,.012,{s:8,r:[0,PI/8,0]});for(let i=0;i<8;i++){const a=(i+.5)/8*PI*2;b.rb('#8a5530',Math.cos(a+PI/8)*1.41,.08,Math.sin(a+PI/8)*1.41,.13,.13,1.19,{b:.04,r:[0,-a-PI/8,0]}).sph('#e0b040',Math.cos(a)*1.52,.2,Math.sin(a)*1.52,.07,.07,.07,{f:'g'})}this.tray=b.done(W.mats);this.tray.position.set(0,.03,.9);this.tray.visible=false;W.scene.add(this.tray)}
+ /* vẽ sẵn viên của từng đội lúc rảnh để lượt đầu không bị khựng */
+ warm(S){if(this.wm)return;this.wm=1;const L=S.teams.map((t,i)=>[t.ld||20,t.sk==null?i:t.sk]).slice(0,6),idle=window.requestIdleCallback||(f=>setTimeout(f,120)),go=()=>{if(this.W.dead||!L.length)return;const[d,sk]=L.shift();if(TP.SKIN[sk]){const e=this.make(d,sk);this.W.r.initTexture(e.map)}idle(go)};idle(go)}
  tex(d,sk){const s=shape(d),id=TP.SKIN[sk].id,N=this.W.lite?(d>12?768:512):d>8?1024:512,c=document.createElement('canvas');c.width=c.height=N;const q=c.getContext('2d'),r=rng(sk*97+d*13+5),w=N/s.col,ink=TP.SKIN[sk].b,edge=TP.SKIN[sk].a;
   s.F.forEach((f,j)=>{q.save();q.translate(f.cx*N,(1-f.cy)*N);q.beginPath();q.rect(-w/2,-w/2,w,w);q.clip();TX[id](q,w,r);
    const num=(t,z)=>{q.font=`700 ${z}px Lexend,sans-serif`;q.textAlign='center';q.textBaseline='middle';q.lineJoin='round';q.lineWidth=z*.2;q.strokeStyle=id==='ice'?'#ffffffcc':id==='gold'?'#fff3c0cc':'#00000099';q.strokeText(t,0,z*.04);q.fillStyle=ink;q.fillText(t,0,z*.04);if(s.d>8&&(t===6||t===9)){q.fillRect(-z*.26,z*.42,z*.52,z*.08)}};
@@ -73,7 +75,7 @@ class Dice{
    else num(f.k,f.inr/f.rad*w*.48*({6:1.25,8:1,10:.95,12:1.05,20:.98}[s.d]));q.restore()});
   const t=new T3.CanvasTexture(c);t.encoding=T3.sRGBEncoding;t.anisotropy=Math.min(8,this.W.r.capabilities.getMaxAnisotropy());return t}
  make(d,sk){const key=d+'-'+sk;let e=this.cache.find(x=>x.key===key);if(!e){const s=shape(d),f=FXS[TP.SKIN[sk].id],W=this.W,map=this.tex(d,sk),env=W.mats.g.envMap,g=new T3.Group(),A=W.lite?new T3.MeshPhongMaterial({map,emissive:lin('#ffffff'),emissiveMap:map,emissiveIntensity:f.glow?.42:.22,shininess:70,specular:lin('#555555')}):new T3.MeshStandardMaterial({map,roughness:f.metal?.24:.3,metalness:f.metal?.75:.08,envMap:env,envMapIntensity:f.metal?1.1:.75,emissive:lin('#ffffff'),emissiveMap:map,emissiveIntensity:f.glow?.4:f.metal?.12:.18}),B=f.glow?new T3.MeshBasicMaterial({color:lin(f.e)}):new T3.MeshStandardMaterial({color:lin(f.e),roughness:.25,metalness:f.metal||f.e==='#c9a45c'?.9:.1,envMap:env,envMapIntensity:1.1});
-   const m=new T3.Mesh(s.face,A),n=new T3.Mesh(s.edge,B);m.castShadow=n.castShadow=true;g.add(m,n);e={key,g,map,mat:[A,B],d,sk};this.cache.push(e);if(this.cache.length>7){const o=this.cache.shift();this.W.scene.remove(o.g);o.map.dispose();o.mat.forEach(m=>m.dispose())}}
+   const m=new T3.Mesh(s.face,A),n=new T3.Mesh(s.edge,B);m.castShadow=n.castShadow=true;g.add(m,n);e={key,g,map,mat:[A,B],d,sk};this.cache.push(e);if(this.cache.length>7){const o=this.cache.shift();this.W.scene.remove(o.g);o.map.dispose()}}
   return e}
  use(d,sk){const key=d+'-'+sk;if(this.cur&&this.cur.key===key)return;if(this.cur)this.W.scene.remove(this.cur.g);this.cur=this.make(d,sk);this.cur.g.position.copy(this.pos);this.W.scene.add(this.cur.g);this.pop=0;if(!this.dust||this.dsk!==sk){if(this.dust)this.dust.free();this.dsk=sk;this.fx=FXS[TP.SKIN[sk].id];this.dust=new Dust(this.W.scene,this.fx,this.W.lite?70:150)}}
  floor(q){let y=0;for(const p of shape(this.cur.d).hull){const v=-this.ry(q,p);if(v>y)y=v}return y}
@@ -83,7 +85,7 @@ class Dice{
  go(d,f,dl=0,end){(this.run=this.run||[]).push({d,f,t:-dl,end})}
  pick(d){if(this.mode!=='spin')return;this.use(d,this.sk);this.want=d}
  shake(on){this.sh=on?1:0;this.W.wake(on?30:1)}
- sync(S,nk){const W=this.W,t=S.teams[S.turn],sk=this.sk=t.sk==null?S.turn:t.sk,sp=S.ph==='spin'&&S.cfg.mv==='dice',ro=S.ph==='roll'&&S.x.d>0;
+ sync(S,nk){this.warm(S);const W=this.W,t=S.teams[S.turn],sk=this.sk=t.sk==null?S.turn:t.sk,sp=S.ph==='spin'&&S.cfg.mv==='dice',ro=S.ph==='roll'&&S.x.d>0;
   if(sp){if(nk){this.clear();this.mode='spin';this.want=S.x.z?4:t.ld||20;this.sh=0;this.q.set(.2,.3,.1,.9).normalize()}if(S.x.gr){this.want=S.x.gr;this.sh=1}this.use(this.want,sk)}
   else if(ro){if(nk||!this.mode)this.cast(S)}
   else if(this.mode){const g=this.cur&&this.cur.g;this.mode='';this.sh=0;if(g){const s=g.scale.x;W.tween(.35,t=>{if(!this.mode)g.scale.setScalar(Math.max(.001,s*(1-t)))},()=>{if(!this.mode){W.scene.remove(g);this.cur=null;this.clear()}})}}
@@ -108,7 +110,7 @@ class Dice{
   if(this.mode==='spin'&&this.cur){this.pop=Math.min(1,(this.pop||0)+dt*3);const s=this.sh,t=W.t,a=new T3.Quaternion().setFromAxisAngle(V(.25+(s?Math.sin(t*9)*.8:0),1,s?Math.cos(t*7)*.9:.12).normalize(),dt*(s?17:1.1));this.q.premultiply(a).normalize();this.pos.set(s?Math.sin(t*41)*.13:0,1.3+(s?Math.sin(t*53)*.12:Math.sin(t*2)*.07),.9+(s?Math.sin(t*37)*.07:0));this.cur.g.scale.setScalar(Math.max(.01,back(this.pop))*(s?1.08:1));
    if(R()<(s?.95:.1)*(W.lite?.5:1)){const g=R()*PI*2;this.dust.add(this.pos.x+Math.cos(g)*.6,this.pos.y+(R()-.5)*.7,this.pos.z+Math.sin(g)*.6,Math.cos(g)*(s?1.1:.2),this.fx.v*(s?.8:.25),Math.sin(g)*(s?1.1:.2),.7+R()*.4,.8)}}
   if(this.cur){this.cur.g.position.copy(this.pos);this.cur.g.quaternion.copy(this.q)}if(this.dust)this.dust.step(dt);W.wake(.3)}
- free(){this.cache.forEach(e=>{e.map.dispose();e.mat.forEach(m=>m.dispose())})}
+ free(){/* chỉ huỷ ảnh, giữ shader để ván sau vào nhanh */this.cache.forEach(e=>e.map.dispose())}
 }
 
 /* ===== Hoạt cảnh khi viên dừng, mỗi theme một kiểu. D: bộ xí ngầu, E: vị trí, k: độ lớn ===== */
