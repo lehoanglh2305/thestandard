@@ -142,7 +142,7 @@
   function load() {
     if (IDX) return Promise.resolve();
     return loading = loading || new Promise(function (ok, no) {
-      var s = el('script'); s.src = SITE + 'assets/search-index.js?v=20261231b';
+      var s = el('script'); s.src = SITE + 'assets/search-index.js?v=20261231c';
       s.onload = function () {
         IDX = window.TS_SEARCH.map(function (x) { return { g: x[0], vi: x[1], en: x[2], href: x[3], a: fold(x[1]), b: fold(x[2]), all: ' ' + fold(x[1] + ' ' + x[2] + ' ' + (x[4] || '')) }; }); ok();
       };
