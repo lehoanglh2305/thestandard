@@ -149,6 +149,7 @@ body.present{overflow:hidden}body.present .lab{position:fixed;inset:0;z-index:99
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
 <link rel="stylesheet" href="assets/nav.css?v=20261223a">
 <link rel="stylesheet" href="assets/motion.css?v=20261223a">
+<link rel="stylesheet" href="assets/qol.css?v=20261231b">
 </head>
 <body>
 <header class="tsn">
@@ -225,6 +226,7 @@ body.present{overflow:hidden}body.present .lab{position:fixed;inset:0;z-index:99
         <a href="route-map.html" data-fvi="Lộ trình" data-fen="Route map">Lộ trình</a>
         <a href="learning-hub.html" data-fvi="Tự học" data-fen="Self study">Tự học</a>
               <a href="games/index.html" data-fvi="Trò chơi ngữ pháp" data-fen="Grammar games">Trò chơi ngữ pháp</a>
+        <a href="cai-dat.html" data-fvi="Cài lên điện thoại" data-fen="Install on your phone">Cài lên điện thoại</a>
       </nav>
       <nav class="sf-col" aria-label="Về tôi" data-fvl="Về tôi" data-fel="About">
         <h3 data-fvi="Về tôi" data-fen="About">Về tôi</h3>
@@ -1206,6 +1208,7 @@ function check(){
   if(norm(t)==norm(q.p))e=[['This is still the original sentence. Change its structure.','Đây vẫn là câu gốc. Hãy thay đổi cấu trúc.']];
   else if(/_{2,}/.test(t))e=[['Fill in the blank and write the whole sentence.','Điền vào chỗ trống và viết cả câu.']];
   else if(t.split(/\s+/).length<Math.max(4,q.m.split(' ').length*.55))e.push(['Your sentence looks incomplete. Include all the information.','Câu có vẻ còn thiếu. Hãy đưa đủ thông tin.']);
+  if((bag()[pi]||{}).t!==t)window.TSQ&&TSQ.ans();
   bag()[pi]={t,ok:!e.length,u};save();prac();
   const li=x=>{const p=document.createElement('li');p.textContent=T(...x);return p.outerHTML};
   main(!e.length);$('pout').innerHTML=e.length?`<p class="fix">${T('Not quite yet. Fix this and check again:','Chưa đúng hẳn. Sửa điểm sau rồi kiểm tra lại:')}</p><ul>${e.map(li).join('')}</ul>`:`<p class="good">${T('The structure looks right. Now compare your sentence with the model.','Cấu trúc có vẻ đúng. Giờ hãy so sánh với câu mẫu.')}</p>`+(tip.length?`<p class="tipx">${T(...tip[0])}</p>`:'')+model()+`<p style="color:var(--mu);font-size:16px">${T('This check covers the structure, punctuation and some common grammar errors. It can miss other mistakes, so ask your teacher if you are not sure.','Phần kiểm tra xét cấu trúc, dấu câu và một số lỗi ngữ pháp thường gặp. Nó có thể bỏ sót lỗi khác, vì vậy hãy hỏi giáo viên nếu bạn chưa chắc.')}</p>`;
@@ -1286,6 +1289,7 @@ if(deep>=0&&SITE)requestAnimationFrame(()=>$('grow').scrollIntoView());
 })();
 </script>
 <script src="assets/nav.js?v=20261222a" defer></script>
+<script src="assets/qol.js?v=20261231b" defer></script>
 <script src="assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>

@@ -311,11 +311,13 @@ body.inbattle .wrap{padding:6px}
 .brand{display:flex;align-items:center;min-height:32px}
 </style>
 <link rel="stylesheet" href="../assets/motion.css?v=20261223a">
+<style>html:not(.rdy) #sHome .home{visibility:hidden}</style>
+<noscript><style>html:not(.rdy) #sHome .home{visibility:visible}</style></noscript>
 </head>
 <body>
 <div class="toast" id="toast"></div>
 <div class="modal" id="quitBox" role="dialog" aria-modal="true" aria-labelledby="quitT"><div class="panel"><h2 id="quitT">Thoát trận đang đấu?</h2><p class="hint">Kết quả trận này sẽ không được tính.</p><div class="row"><button class="btn2" id="quitYes">Thoát trận</button><button class="btn2 gray" id="quitNo">Chơi tiếp</button></div></div></div>
-<div class="wrap">
+<div class="wrap" role="main">
   <header class="top">
     <a class="brand" href="./" title="Về trang trò chơi"><img src="../assets/logo-black.png" alt="The Standard, về trang trò chơi" width="760" height="96"></a>
     <h1>Đấu Tháp Ngữ Pháp</h1>
@@ -1740,7 +1742,7 @@ function shake(m) { if (B && B.big) { if (m < 7) return; m *= .6; } if (REC && !
 function tone(...a) { if (B && B.big && a[4] < .06) return; if (REC && !RECD) REC.push(['t', a]); _tone(...a); }
 function addNum(n) { if (REC && !RECD) REC.push(['u', { x: r1(n.x), y: r1(n.y), v: n.v, heal: n.heal }]); stackNum(n); }
 function stackNum(n) { for (let i = 0; i < 5 && B.nums.some(m => m.t < .45 && Math.abs(m.x - n.x) < 26 && Math.abs(m.y - n.y) < 13); i++) n.y -= 14; if (B.nums.length < 40) B.nums.push(n); }
-function answer(ok, given) { RECD++; try { _answer(ok, given); } finally { RECD--; } }
+function answer(ok, given) { window.TSQ&&TSQ.ans(); RECD++; try { _answer(ok, given); } finally { RECD--; } }
 
 function loadJS(src) {
   return new Promise((ok, no) => {
@@ -2237,7 +2239,9 @@ $('#exitBtn').onclick = askQuit; $('#quitYes').onclick = quitBattle;
 $('#quitNo').onclick = () => { $('#quitBox').classList.remove('on'); if (B && B.quitPause) { B.paused = false; B.quitPause = false; last = performance.now(); } };
 drawHome();
 </script>
+<script>document.documentElement.classList.add('rdy')</script>
 <script src="tu-bai-hoc.js?v=20261222b"></script>
+<script src="../assets/qol.js?v=20261231b" defer></script>
 <script src="../assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>
