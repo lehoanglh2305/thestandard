@@ -35,7 +35,7 @@
   const KINDS = [
     ['a[href*="docs.google.com/forms"]', 'mo-form-dang-ky', 'Mở form đăng ký'],
     ['a[href$="#apply"]', 'bam-dang-ky', 'Bấm nút Đăng ký'],
-    ['a[href*="zalo.me"]', 'bam-zalo', 'Bấm nhắn Zalo']
+    ['a[href^="mailto:"]', 'bam-email', 'Bấm gửi email']
   ], done = new Set();
   const click = e => {
     if (e.type === 'auxclick' && e.button !== 1) return;
