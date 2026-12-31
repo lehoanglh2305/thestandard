@@ -145,9 +145,11 @@ body.ff .lives{display:none}
 .brand{display:flex;align-items:center;min-height:32px}
 </style>
 <link rel="stylesheet" href="../assets/motion.css?v=20261223a">
+<style>html:not(.rdy) #sHome .home{visibility:hidden}</style>
+<noscript><style>html:not(.rdy) #sHome .home{visibility:visible}</style></noscript>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" role="main">
   <header class="top">
     <a class="brand" href="./" title="Về trang trò chơi"><img src="../assets/logo-black.png" alt="The Standard, về trang trò chơi" width="760" height="96"></a>
     <h1>WORDS FALL</h1>
@@ -687,7 +689,9 @@ drawHome();
 window.__wf = { get G() { return G; }, spawn };
 })();
 </script>
+<script>document.documentElement.classList.add('rdy')</script>
 <script src="tu-bai-hoc.js?v=20261222b"></script>
+<script src="../assets/qol.js?v=20261231b" defer></script>
 <script src="../assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>

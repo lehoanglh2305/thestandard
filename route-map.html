@@ -612,6 +612,7 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
 <link rel="stylesheet" href="assets/fx.css?v=20261222a">
 <link rel="stylesheet" href="assets/nav.css?v=20261223a">
 <link rel="stylesheet" href="assets/motion.css?v=20261223a">
+<link rel="stylesheet" href="assets/qol.css?v=20261231b">
 </head>
 <body>
 <div class="wrap">
@@ -630,6 +631,7 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
     </div>
   </div>
 
+  <div class="tq-strip" data-keep="1" hidden></div><script>(function(e){var d={};try{d=JSON.parse(localStorage.ts_qol||"{}")||{}}catch(x){}var c=!!d.last;e.hidden=false;if(c)e.className+=" tq-2"})(document.currentScript.previousElementSibling)</script>
   <div class="eng-band eng-cobalt eng-dome" role="presentation"></div>
 <header class="hero">
     <div id="heroText">
@@ -769,6 +771,7 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
         <a href="route-map.html" data-fvi="Lộ trình" data-fen="Route map">Lộ trình</a>
         <a href="learning-hub.html" data-fvi="Tự học" data-fen="Self study">Tự học</a>
               <a href="games/index.html" data-fvi="Trò chơi ngữ pháp" data-fen="Grammar games">Trò chơi ngữ pháp</a>
+        <a href="cai-dat.html" data-fvi="Cài lên điện thoại" data-fen="Install on your phone">Cài lên điện thoại</a>
       </nav>
       <nav class="sf-col" aria-label="Về tôi" data-fvl="Về tôi" data-fel="About">
         <h3 data-fvi="Về tôi" data-fen="About">Về tôi</h3>
@@ -1320,7 +1323,7 @@ function quizCard(d, qi, runner, onAnswer){
     const r = state.quiz[d.id] || Array(d.quiz.length).fill(null); const ok = oi===q.a; r[qi]=ok?1:0; state.quiz[d.id]=r; srsAnswer(d.id+"#"+qi, ok); save();
     [...opts.children].forEach((b,j)=>{ b.disabled=true; const x=ord[j]; if (x===q.a) b.classList.add("right"); else if (x===oi) b.classList.add("wrong"); });
     fb.className="fb "+(ok?"ok":"no"); fb.replaceChildren(el("b",{text: ok?L().right:L().wrong}), ok?"":L().answer(q.o[q.a]), why); rise(fb,60,4,240);
-    owlReact(ok); renderSummary(); renderTrack(); refreshItem(d.id); if (onAnswer) onAnswer(ok);
+    owlReact(ok); window.TSQ&&TSQ.ans(); renderSummary(); renderTrack(); refreshItem(d.id); if (onAnswer) onAnswer(ok);
   }}, el("span",{class:"k", text:"ABCD"[k]}), el("span",{text:q.o[oi]}))));
   card.append(opts, fb);
   if (!runner && res!=null){ const b=el("button",{class:"btn txt", type:"button", style:"height:auto;padding:0;text-decoration:underline;text-underline-offset:3px"}, L().again); b.onclick=()=>fb.replaceChildren(); fb.replaceChildren(res===1?L().before1:L().before0, b); }
@@ -1547,13 +1550,13 @@ firstPaint = false;
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
   const box = document.createElement("div"); box.className = "installbox"; box.hidden = true;
-  box.innerHTML = '<h3 class="ih"></h3><p class="ip"></p><div class="row8"><button type="button" class="btn sec ib" hidden></button></div><p class="note ii" hidden></p>';
+  box.innerHTML = '<h3 class="ih"></h3><p class="ip"></p><div class="row8"><button type="button" class="btn sec ib" hidden></button></div><p class="note ii" hidden></p><p class="note"><a class="ig" href="cai-dat.html"></a></p>';
   const note = document.createElement("p"); note.className = "note cfnote"; note.hidden = !T.en.note;
   host.append(box, note);
   let prompt = null, state = "none";
   const L = () => T[document.documentElement.lang==="vi" ? "vi" : "en"];
   function paint(){ const t=L(); box.querySelector(".ih").textContent=t.h; box.querySelector(".ip").textContent = state==="done" ? t.done : t.p;
-    const b=box.querySelector(".ib"); b.textContent=t.b; b.hidden = state!=="prompt"; const i=box.querySelector(".ii"); i.textContent=t.ios; i.hidden = state!=="ios";
+    const b=box.querySelector(".ib"); b.textContent=t.b; b.hidden = state!=="prompt"; const i=box.querySelector(".ii"); i.textContent=t.ios; box.querySelector(".ig").textContent = document.documentElement.lang==="vi" ? "Xem hướng dẫn cài có hình" : "See the picture guide (in Vietnamese)"; i.hidden = state!=="ios";
     box.hidden = standalone || state==="none"; note.textContent = t.note; }
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt = e; state = "prompt"; paint(); });
   addEventListener("appinstalled", () => { state = "done"; prompt = null; paint(); });
@@ -1566,6 +1569,7 @@ firstPaint = false;
 <script src="assets/fx.js?v=20261223a" defer></script>
 <script src="assets/nav.js?v=20261222a" defer></script>
 <script src="assets/motion.js?v=20261223a" defer></script>
+<script src="assets/qol.js?v=20261231b" defer></script>
 <script src="assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>

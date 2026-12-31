@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cài The Standard lên điện thoại · The Standard</title>
+<meta name="description" content="Cách thêm The Standard vào màn hình chính iPhone, điện thoại Android và máy tính. Miễn phí, không cần App Store hay CH Play.">
+<link rel="canonical" href="https://lehoanglh2305.github.io/thestandard/cai-dat.html">
+<meta property="og:site_name" content="The Standard">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lehoanglh2305.github.io/thestandard/cai-dat.html">
+<meta property="og:title" content="Cài The Standard lên điện thoại">
+<meta property="og:description" content="Làm theo hình, mất khoảng một phút. Miễn phí, không cần App Store hay CH Play.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://lehoanglh2305.github.io/thestandard/og-learning-hub.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4e6cf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1813" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{var t=localStorage.getItem("standardRouteMap.v1.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--ink:#4b2a22;--muted:#6b4a3e;--canvas:#f4e6cf;--surface-card:#fffaf2;--cream-strong:#ead6b6;--hairline:#d9c3a3;--coral-text:#1f5bb5;--on:#fffaf2;--sans:Barlow,Arial,sans-serif;--display:"Barlow Condensed","Arial Narrow",sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--ink:#f4e6cf;--muted:#d9c3a3;--canvas:#2a1813;--surface-card:#3a221b;--cream-strong:#4f3027;--hairline:#6b4a3e;--coral-text:#9dbdf2;--on:#2a1813;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f4e6cf;--muted:#d9c3a3;--canvas:#2a1813;--surface-card:#3a221b;--cream-strong:#4f3027;--hairline:#6b4a3e;--coral-text:#9dbdf2;--on:#2a1813;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 18px/1.55 var(--sans)}
+h1,h2,h3,p,ol,ul{margin:0}
+a{color:var(--coral-text);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral-text);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.mark img{height:22px;width:auto;display:block}.mark .dark{display:none}
+:root[data-theme="dark"] .mark .light{display:none}:root[data-theme="dark"] .mark .dark{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mark .light{display:none}:root:not([data-theme="light"]) .mark .dark{display:block}}
+h1{margin-top:28px;font:800 clamp(42px,8vw,72px)/1 var(--display);text-transform:uppercase;text-wrap:balance}
+.lede{max-width:60ch;margin-top:14px;font-size:20px}
+.now{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:16px 20px;border:1px solid var(--hairline);border-radius:18px;background:var(--surface-card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--on);font-weight:600;text-decoration:none}
+:root .btn{color:var(--canvas)}
+.btn.sec{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.tabs{display:flex;gap:4px;width:max-content;max-width:100%;margin-top:32px;padding:4px;border:1.5px solid var(--hairline);border-radius:999px}
+.tabs button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:transparent;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--canvas)}
+@media (max-width:400px){.tabs button{padding:0 14px}}
+.steps{display:grid;gap:28px 24px;margin-top:24px;padding:0;list-style:none}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps h3{margin-top:16px;font-size:20px;line-height:1.3}
+.steps p{margin-top:6px;color:var(--muted)}
+.pic{display:grid;place-items:center;padding:22px 12px;border-radius:20px;background:var(--cream-strong)}
+.pic svg{width:min(210px,70%);height:auto;display:block}
+.pic text{font-family:var(--sans)}
+.cap{margin-top:14px;font-size:15px;color:var(--muted)}
+h2{margin-top:56px;font:800 36px/1.05 var(--display);text-transform:uppercase}
+.tips{display:grid;gap:10px;margin-top:14px;padding-left:22px;max-width:70ch}
+.share{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.share code{padding:12px 16px;border:1px solid var(--hairline);border-radius:12px;background:var(--surface-card);font:400 16px/1.4 var(--sans);overflow-wrap:anywhere}
+footer{margin-top:64px;padding:24px 0 40px;border-top:1px solid var(--hairline);color:var(--muted);font-size:16px}
+</style>
+<link rel="stylesheet" href="assets/qol.css?v=20261231b">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="ph"><rect x="4" y="4" width="192" height="312" rx="28" fill="#fff" stroke="#4b2a22" stroke-width="5"/><rect x="74" y="14" width="52" height="8" rx="4" fill="#4b2a22"/></g>
+  <g id="pg"><rect x="24" y="66" width="104" height="14" rx="7" fill="#4b2a22"/><rect x="24" y="92" width="150" height="8" rx="4" fill="#e2d3bb"/><rect x="24" y="108" width="132" height="8" rx="4" fill="#e2d3bb"/><rect x="24" y="130" width="152" height="60" rx="12" fill="#f4e6cf"/></g>
+  <g id="sq" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-6-3h-3v13H9V-3H6M0 4v-14M-4.500-6 0-10.500 4.500-6"/></g>
+  <g id="tap"><circle r="20" fill="none" stroke="#1f5bb5" stroke-width="4"/></g>
+</defs></svg>
+
+<header class="wrap top-in">
+  <a class="mark" href="./" aria-label="The Standard, trang chủ"><img class="light" src="assets/logo-black.png" alt="The Standard" width="174" height="22"><img class="dark" src="assets/logo-white.png" alt="" width="174" height="22"></a>
+</header>
+
+<main class="wrap">
+  <h1>Cài The Standard lên điện thoại</h1>
+  <p class="lede">Mất khoảng một phút, miễn phí, không cần App Store hay CH Play. Cài xong, bạn mở bài học từ màn hình chính như một ứng dụng.</p>
+
+  <div class="now" id="now" hidden><span id="nowT">Máy này cài được ngay bằng một nút.</span><button type="button" class="btn" id="nowB">Cài ứng dụng</button></div>
+
+  <div class="tabs" role="tablist" aria-label="Loại máy">
+    <button type="button" role="tab" id="t-ip" aria-controls="p-ip" aria-selected="true">iPhone</button>
+    <button type="button" role="tab" id="t-an" aria-controls="p-an" aria-selected="false" tabindex="-1">Android</button>
+    <button type="button" role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false" tabindex="-1">Máy tính</button>
+  </div>
+
+  <section role="tabpanel" id="p-ip" aria-labelledby="t-ip">
+    <ol class="steps">
+      <li><div class="pic"><svg viewBox="0 0 200 320" role="img" aria-label="Nút Chia sẻ trên thanh dưới của trình duyệt"><use href="#ph"/><use href="#pg"/><path d="M8 262h184" stroke="#d9c3a3" stroke-width="2"/><use href="#sq" transform="translate(100 286)" stroke="#1f5bb5"/><use href="#tap" transform="translate(100 285)"/></svg></div>
+        <h3>1. Bấm nút Chia sẻ (Share)</h3><p>Mở trang này bằng Safari hoặc Chrome. Nút Chia sẻ là hình vuông có mũi tên chỉ lên. Nếu không thấy, bấm nút ba chấm trước.</p></li>
+      <li><div class="pic"><svg viewBox="0 0 200 320" role="img" aria-label="Dòng Thêm vào Màn hình chính trong bảng Chia sẻ"><use href="#ph"/><use href="#pg"/><path d="M8 146a16 16 0 0 1 16-16h152a16 16 0 0 1 16 16v142a26 26 0 0 1-26 26H34a26 26 0 0 1-26-26z" fill="#efe4d2"/><rect x="20" y="148" width="160" height="34" rx="10" fill="#fff"/><rect x="32" y="161" width="84" height="8" rx="4" fill="#e2d3bb"/><rect x="20" y="192" width="160" height="44" rx="10" fill="#fff" stroke="#1f5bb5" stroke-width="4"/><text x="30" y="211" font-size="11.500" font-weight="600" fill="#4b2a22">Thêm vào MH chính</text><text x="30" y="226" font-size="10" fill="#6b4a3e">Add to Home Screen</text><g fill="none" stroke="#1f5bb5" stroke-width="2.400" stroke-linecap="round"><rect x="150" y="204" width="20" height="20" rx="5"/><path d="M160 209v10M155 214h10"/></g><rect x="20" y="246" width="160" height="34" rx="10" fill="#fff"/><rect x="32" y="259" width="62" height="8" rx="4" fill="#e2d3bb"/></svg></div>
+        <h3>2. Chọn Thêm vào Màn hình chính</h3><p>Tên tiếng Anh là Add to Home Screen. Kéo bảng xuống để tìm. Nếu chưa thấy, bấm Xem thêm (View More).</p></li>
+      <li><div class="pic"><svg viewBox="0 0 200 320" role="img" aria-label="Biểu tượng con cú The Standard trên màn hình chính"><use href="#ph"/><g fill="#efe4d2"><rect x="24" y="48" width="38" height="38" rx="10"/><rect x="81" y="48" width="38" height="38" rx="10"/><rect x="138" y="48" width="38" height="38" rx="10"/><rect x="24" y="112" width="38" height="38" rx="10"/><rect x="138" y="112" width="38" height="38" rx="10"/><rect x="24" y="262" width="152" height="40" rx="14"/></g><image href="icon-192.png" x="77" y="108" width="46" height="46"/><rect x="73" y="104" width="54" height="54" rx="14" fill="none" stroke="#1f5bb5" stroke-width="4"/><text x="100" y="174" font-size="11.500" font-weight="600" fill="#4b2a22" text-anchor="middle">The Standard</text></svg></div>
+        <h3>3. Bấm Thêm (Add)</h3><p>Nếu có mục Mở dưới dạng ứng dụng web (Open as Web App) thì bật lên. Sau đó tìm biểu tượng con cú trên màn hình chính.</p></li>
+    </ol>
+  </section>
+
+  <section role="tabpanel" id="p-an" aria-labelledby="t-an" hidden>
+    <ol class="steps">
+      <li><div class="pic"><svg viewBox="0 0 200 320" role="img" aria-label="Nút ba chấm ở góc trên bên phải của Chrome"><use href="#ph"/><g transform="translate(0 18)"><use href="#pg"/></g><rect x="22" y="36" width="124" height="24" rx="12" fill="#efe4d2"/><g fill="#1f5bb5"><circle cx="168" cy="40" r="2.800"/><circle cx="168" cy="48" r="2.800"/><circle cx="168" cy="56" r="2.800"/></g><use href="#tap" transform="translate(168 48)"/></svg></div>
+        <h3>1. Bấm nút ba chấm</h3><p>Mở trang này bằng Chrome. Nút ba chấm nằm ở góc trên bên phải.</p></li>
+      <li><div class="pic"><svg viewBox="0 0 200 320" role="img" aria-label="Dòng Thêm vào màn hình chính trong trình đơn Chrome"><use href="#ph"/><use href="#pg"/><rect x="42" y="38" width="146" height="212" rx="12" fill="#efe4d2"/><g fill="#d9c3a3"><rect x="56" y="56" width="70" height="8" rx="4"/><rect x="56" y="82" width="90" height="8" rx="4"/><rect x="56" y="108" width="58" height="8" rx="4"/><rect x="56" y="204" width="78" height="8" rx="4"/><rect x="56" y="228" width="50" height="8" rx="4"/></g><rect x="48" y="132" width="134" height="52" rx="10" fill="#fff" stroke="#1f5bb5" stroke-width="4"/><text x="58" y="154" font-size="10.500" font-weight="600" fill="#4b2a22">Thêm vào màn hình</text><text x="58" y="168" font-size="10.500" font-weight="600" fill="#4b2a22">chính</text></svg></div>
+        <h3>2. Chọn Thêm vào màn hình chính</h3><p>Tên tiếng Anh là Add to Home screen. Một số máy ghi Cài đặt ứng dụng (Install app).</p></li>
+      <li><div class="pic"><svg viewBox="0 0 200 320" role="img" aria-label="Hộp thoại có nút Cài đặt"><use href="#ph"/><use href="#pg"/><rect x="18" y="112" width="164" height="118" rx="18" fill="#efe4d2"/><image href="icon-192.png" x="32" y="128" width="40" height="40"/><text x="82" y="146" font-size="12.500" font-weight="600" fill="#4b2a22">The Standard</text><text x="82" y="162" font-size="10" fill="#6b4a3e">Cài đặt ứng dụng?</text><rect x="98" y="184" width="72" height="32" rx="16" fill="#1f5bb5"/><text x="134" y="204" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Cài đặt</text></svg></div>
+        <h3>3. Bấm Cài đặt (Install)</h3><p>Sau đó tìm biểu tượng con cú The Standard trên màn hình chính hoặc trong danh sách ứng dụng.</p></li>
+    </ol>
+  </section>
+
+  <section role="tabpanel" id="p-pc" aria-labelledby="t-pc" hidden>
+    <ol class="steps">
+      <li><h3>1. Mở trang bằng Chrome hoặc Edge</h3><p>Dùng máy tính Windows hoặc Mac.</p></li>
+      <li><h3>2. Bấm biểu tượng cài đặt</h3><p>Biểu tượng nằm ở cuối thanh địa chỉ. Nếu không thấy, mở trình đơn của trình duyệt và tìm mục cài trang này thành ứng dụng.</p></li>
+      <li><h3>3. Bấm Cài đặt (Install)</h3><p>The Standard mở trong cửa sổ riêng, không có thanh địa chỉ.</p></li>
+    </ol>
+  </section>
+  <p class="cap">Hình chỉ để minh họa. Tên nút và vị trí có thể khác một chút tùy điện thoại và phiên bản trình duyệt.</p>
+
+  <h2>Lưu ý</h2>
+  <ul class="tips">
+    <li>Nếu link mở ngay trong Zalo hay Facebook, hãy sao chép link rồi dán vào Safari hoặc Chrome.</li>
+    <li>Cài xong, bạn nên học luôn trong ứng dụng. Tiến độ đã học trên trình duyệt có thể không chuyển sang.</li>
+    <li>Những trang đã mở có thể xem lại khi mất mạng. Trò chơi cần có mạng.</li>
+  </ul>
+
+  <h2>Gửi cho bạn học</h2>
+  <div class="share"><code id="url">https://lehoanglh2305.github.io/thestandard/cai-dat.html</code><button type="button" class="btn" id="copy">Sao chép link</button><span id="copied" role="status"></span></div>
+</main>
+
+<footer class="wrap"><a href="learning-hub.html">Vào Tự học</a> · <a href="route-map.html">Lộ trình A1 đến C2</a> · © 2026 The Standard</footer>
+
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, tabs = ['ip', 'an', 'pc'];
+  function pick(k, focus) { tabs.forEach(function (x) { var on = x === k; $('t-' + x).setAttribute('aria-selected', on); $('t-' + x).tabIndex = on ? 0 : -1; $('p-' + x).hidden = !on; }); if (focus) $('t-' + k).focus(); }
+  tabs.forEach(function (k, i) {
+    $('t-' + k).onclick = function () { pick(k); };
+    $('t-' + k).onkeydown = function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d) % 3], true); } };
+  });
+  var ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  pick(ios ? 'ip' : /android/i.test(ua) ? 'an' : matchMedia('(min-width:768px)').matches ? 'pc' : 'ip');
+
+  var ask = null, on = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  function done() { $('now').hidden = false; $('nowB').hidden = true; $('nowT').textContent = 'Máy này đã cài The Standard. Bạn mở từ biểu tượng con cú trên màn hình chính.'; }
+  if (on) done();
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; $('now').hidden = false; });
+  addEventListener('appinstalled', done);
+  $('nowB').onclick = function () { if (!ask) return; ask.prompt(); ask = null; $('now').hidden = true; };
+
+  $('copy').onclick = function () {
+    var u = $('url').textContent, say = function (t) { $('copied').textContent = t; };
+    var hand = function () { getSelection().selectAllChildren($('url')); say('Link đã được chọn, bạn bấm sao chép.'); };
+    navigator.clipboard ? navigator.clipboard.writeText(u).then(function () { say('Đã sao chép.'); }, hand) : hand();
+  };
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+<script src="assets/qol.js?v=20261231b" defer></script>
+<script src="assets/dem.js?v=20261231a" defer></script>
+</body>
+</html>

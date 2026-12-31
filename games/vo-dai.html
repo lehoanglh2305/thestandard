@@ -180,7 +180,7 @@ body.fight.tight .fb{min-height:18px;margin-top:4px}
 </head>
 <body>
 <div class="toast" id="toast"></div>
-<div class="wrap">
+<div class="wrap" role="main">
   <header class="top">
     <a class="brand" href="./" title="Về trang trò chơi"><img src="../assets/logo-black.png" alt="The Standard, về trang trò chơi" width="760" height="96"></a>
     <h1 class="title comic">VÕ ĐÀI NGỮ PHÁP</h1>
@@ -710,6 +710,7 @@ function chooseOpt(i, k) {
 }
 function answerQ(i, ok) {
   if (!G || G.phase !== 'fight') return;
+  window.TSQ&&TSQ.ans();
   document.querySelectorAll('.opt,#ans,#chk').forEach(x => x.disabled = true);
   if (ok) SFX.ok();
   input(i, { t: 'ans', id: G.q, ok, ms: performance.now() - G.qStart });
@@ -1161,6 +1162,7 @@ document.fonts && document.fonts.ready.then(() => { BG = null; drawHome(); });
 }
 </script>
 <script src="tu-bai-hoc.js?v=20261222b"></script>
+<script src="../assets/qol.js?v=20261231b" defer></script>
 <script src="../assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>

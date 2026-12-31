@@ -1,0 +1,74 @@
+/* The Standard: search box, continue strip, daily goal and lesson text size (assets/qol.js).
+   Colours come from each page's own tokens, so light and dark need no extra rules. */
+.tq-open,.tq-dlg,.tq-strip,.tq-toast,.tq-seg{
+  --q-fg:var(--ink,var(--cocoa,#4b2a22)); --q-bg:var(--surface-card,var(--paper,#fffaf2)); --q-in:var(--canvas,var(--cream,#f4e6cf));
+  --q-line:var(--hairline,var(--sand,#d9c3a3)); --q-soft:var(--muted,var(--mocha,#7a5648)); --q-ac:var(--coral-text,var(--cobalt,#1f5bb5));
+  --q-font:var(--font-sans,var(--sans,Barlow,Arial,sans-serif))}
+.tq-i{display:inline-flex;flex:none}
+.tq-i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tq-open{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;padding:0;border:1.5px solid var(--q-fg);border-radius:999px;background:transparent;color:var(--q-fg);cursor:pointer}
+@media (max-width:400px){.tsn-row .tq-open{width:40px;height:40px}.tsn-row:has(.langsw){gap:8px}.tsn-row:has(.langsw) .tsn-brand img{height:19px}}@media (max-width:379px){.tsn-row:has(.langsw) .tsn-brand img{height:16px}}
+.tq-open:hover{background:var(--q-bg)}
+.tq-open:focus-visible,.tq-dlg :focus-visible,.tq-strip :focus-visible,.tq-toast :focus-visible,.tq-seg :focus-visible{outline:3px solid var(--q-ac);outline-offset:2px;box-shadow:none}
+html.tq-lock{overflow:hidden}
+
+.tq-dlg{width:min(640px,calc(100vw - 24px));max-width:none;max-height:min(720px,calc(100dvh - 24px));margin:12px auto auto;padding:0;border:1px solid var(--q-line);border-radius:20px;background:var(--q-bg);color:var(--q-fg);font:400 16px/1.45 var(--q-font);overflow:hidden;box-shadow:0 24px 60px rgba(20,12,8,.35)}
+.tq-dlg[open]{display:flex;flex-direction:column}
+@media (min-width:768px){.tq-dlg{margin-top:9vh}}
+.tq-dlg::backdrop{background:rgba(20,12,8,.55)}
+.tq-bar{display:flex;align-items:center;gap:10px;flex:none;padding:10px 10px 10px 16px;border-bottom:1px solid var(--q-line)}
+.tq-bar input{flex:1;min-width:0;height:44px;padding:0;border:0;background:transparent;color:inherit;font:400 18px/1.3 var(--q-font);appearance:none}
+.tq-bar input:focus-visible{outline:none}
+.tq-bar input::placeholder{color:var(--q-soft);opacity:1}
+.tq-bar input::-webkit-search-cancel-button{display:none}
+.tq-x{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+.tq-x:hover{background:var(--q-in)}
+.tq-sc{overflow-y:auto;overscroll-behavior:contain;padding:8px}
+.tq-info{margin:0;padding:4px 10px;color:var(--q-soft);font-size:15px}.tq-info:empty{display:none}
+.tq-h{margin:8px 10px 4px;color:var(--q-soft);font-weight:600;font-size:15px}
+.tq-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 10px;border-radius:12px;color:var(--q-fg);text-decoration:none}
+.tq-row:hover,.tq-row:focus{background:var(--q-in)}
+.tq-row b,.tq-cont b{display:block;font-weight:600}
+.tq-row small,.tq-cont small{display:block;color:var(--q-soft);font-size:14px}
+.tq-row em{flex:none;color:var(--q-soft);font-style:normal;font-size:14px}
+.tq-row-c{background:var(--q-in)}
+.tq-extra{margin-top:8px;padding:14px 10px 8px;border-top:1px solid var(--q-line)}
+.tq-set{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 6px;font-weight:600}
+.tq-per{color:var(--q-soft);font-size:14px}
+
+.tq-seg{display:inline-flex;align-items:stretch;padding:2px;border:1.5px solid var(--q-line);border-radius:999px}
+.tq-seg button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--q-fg);font:600 16px/1 var(--q-font);cursor:pointer}
+.tq-dlg .tq-seg button{min-width:48px;min-height:40px}
+.tq-seg button[aria-pressed="true"]{background:var(--q-fg);color:var(--q-in)}
+.tq-aa{font:600 17px/1 var(--q-font)}
+html[data-tq-size="s"] .tq-aa{font-size:14px}html[data-tq-size="l"] .tq-aa{font-size:21px;background:var(--q-fg);color:var(--q-in)}
+/* lesson header on phones: a smaller logo and a round light/dark button leave room for search and text size */
+@media (max-width:480px){.top-in .tools{gap:6px}.top-in .mark img{height:18px}.top-in #themeBtn{width:42px;height:42px;padding:0;justify-content:center;font-size:0}.top-in #themeBtn::before{content:"";width:18px;height:18px;border:2px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}}
+
+.tq-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;width:100%;max-width:var(--max,none);margin:0 auto;padding:10px var(--gutter,0px);font:400 16px/1.35 var(--q-font);color:var(--q-fg)}
+.tq-strip{min-height:82px}@media (max-width:575px){.tq-strip.tq-2{min-height:152px}}
+.tq-strip[hidden]{display:none}
+.tq-strip>*{flex:1 1 260px;min-width:0;min-height:60px;padding:8px 16px;border:1px solid var(--q-line);border-radius:16px;background:var(--q-bg)}
+.tq-cont{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--q-fg);text-decoration:none}
+.tq-cont:hover{border-color:var(--q-fg)}
+.tq-cont .tq-i{transition:transform .2s}.tq-cont:hover .tq-i{transform:translateX(3px)}
+.tq-goal{display:flex;align-items:center;gap:12px}
+.tq-gt b{display:block;font-weight:600}.tq-gt small{color:var(--q-soft);font-size:14px}
+.tq-ring{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(closest-side,var(--q-bg) 76%,transparent 78%),conic-gradient(var(--q-ac) calc(var(--p)*360deg),var(--q-line) 0)}
+.tq-ring i{font:600 15px/1 var(--q-font);font-style:normal}
+.tq-st{flex:none;margin-left:auto;font:600 22px/1 var(--q-font);text-align:center}.tq-st small{display:block;margin-top:3px;font-size:14px;color:var(--q-soft)}
+.is-met .tq-ring{background:var(--q-ac);color:var(--q-bg)}
+
+.tq-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;width:min(420px,calc(100vw - 24px));transform:translateX(-50%);padding:12px 48px 12px 14px;border:1px solid var(--q-line);border-radius:18px;background:var(--q-bg);color:var(--q-fg);font:400 16px/1.4 var(--q-font);box-shadow:0 16px 40px rgba(20,12,8,.3)}
+.tq-toast p{margin:0}.tq-toast .ow-done{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.tq-toast .tq-x{position:absolute;top:4px;right:4px}.tq-tst{text-align:center;color:var(--q-soft);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.tq-toast{animation:tqUp .35s cubic-bezier(.2,0,0,1)}@keyframes tqUp{from{opacity:0;transform:translate(-50%,16px)}}}
+
+/* lesson text size: the whole lesson scales, so tables and drawings keep their proportions */
+html[data-tq-size="s"] body main{zoom:.92}
+html[data-tq-size="l"] body main{zoom:1.16}
+@media print{.tq-open,.tq-strip,.tq-seg,.tq-toast{display:none!important}}
+/* home header on phones: the logo keeps its shape next to the search button */
+@media (max-width:480px){.nav-row .brand img{width:auto;height:auto;max-width:100%}.nav-row .brand{min-width:0;flex:0 1 auto}}
+.lessonnav .pill{white-space:normal;max-width:100%}
+@media (max-width:400px){.nav-row{gap:8px}}

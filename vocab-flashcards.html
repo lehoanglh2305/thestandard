@@ -241,6 +241,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
 <link rel="stylesheet" href="assets/nav.css?v=20261223a">
 <link rel="stylesheet" href="assets/motion.css?v=20261223a">
+<link rel="stylesheet" href="assets/qol.css?v=20261231b">
 </head>
 <body>
 <header class="tsn">
@@ -455,6 +456,7 @@ td.formal{font-weight:600;color:var(--cocoa)}
         <a href="route-map.html" data-fvi="Lộ trình" data-fen="Route map">Lộ trình</a>
         <a href="learning-hub.html" data-fvi="Tự học" data-fen="Self study">Tự học</a>
               <a href="games/index.html" data-fvi="Trò chơi ngữ pháp" data-fen="Grammar games">Trò chơi ngữ pháp</a>
+        <a href="cai-dat.html" data-fvi="Cài lên điện thoại" data-fen="Install on your phone">Cài lên điện thoại</a>
       </nav>
       <nav class="sf-col" aria-label="Về tôi" data-fvl="Về tôi" data-fel="About">
         <h3 data-fvi="Về tôi" data-fen="About">Về tôi</h3>
@@ -1128,6 +1130,7 @@ function showQ(){
   });
 }
 function settle(c, ok, more){
+  window.TSQ&&TSQ.ans();
   pr.locked = true;
   if (ok) pr.right++; else { pr.missed.push(c); setMark(c, "learning"); }
   $("prNote").className = "fb " + (ok ? "ok" : "bad");
@@ -1147,6 +1150,7 @@ function showMatch(){
     if (!pr.pick) { $("prNote").className = "fb"; $("prNote").textContent = "Tap a phrase on the left first."; return; }
     var c = pr.qs[+pr.pick.getAttribute("data-l")], w = words[+b.getAttribute("data-r")];
     if (c === w) {
+      window.TSQ&&TSQ.ans();
       [pr.pick, b].forEach(function(x){ x.classList.add("right"); x.setAttribute("aria-disabled", "true"); });
       pr.pick.setAttribute("aria-pressed", "false"); pr.pick.textContent = pairOf(c); pr.pick = null;
       $("prNote").className = "fb ok"; $("prNote").textContent = "Correct. " + c.ex[0];
@@ -1198,6 +1202,7 @@ if (!openHash()) build();
 })();
 </script>
 <script src="assets/nav.js?v=20261222a" defer></script>
+<script src="assets/qol.js?v=20261231b" defer></script>
 <script src="assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>

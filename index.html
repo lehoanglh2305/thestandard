@@ -882,18 +882,10 @@ html.intro-on,html.intro-on body{overflow:hidden}
    "url": "https://lehoanglh2305.github.io/thestandard/",
    "image": "https://lehoanglh2305.github.io/thestandard/assets/le-hoang.webp",
    "email": "lehoang.lh2305@gmail.com",
-   "worksFor": {
-    "@type": "CollegeOrUniversity",
-    "name": "Trường Đại học CMC"
-   },
    "alumniOf": [
     {
      "@type": "CollegeOrUniversity",
      "name": "University of York"
-    },
-    {
-     "@type": "CollegeOrUniversity",
-     "name": "Trường Đại học Văn Lang"
     }
    ],
    "hasCredential": [
@@ -909,11 +901,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
     {
      "@type": "EducationalOccupationalCredential",
      "name": "BA English Language",
-     "credentialCategory": "degree",
-     "recognizedBy": {
-      "@type": "CollegeOrUniversity",
-      "name": "Trường Đại học Văn Lang"
-     }
+     "credentialCategory": "degree"
     },
     {
      "@type": "EducationalOccupationalCredential",
@@ -1022,6 +1010,20 @@ html.intro-on,html.intro-on body{overflow:hidden}
 <link rel="stylesheet" href="assets/shell.css?v=20261115a">
 <link rel="stylesheet" href="assets/fx.css?v=20261222a">
 <link rel="stylesheet" href="assets/motion.css?v=20261223a">
+<link rel="stylesheet" href="assets/qol.css?v=20261231b">
+<style>
+.faq-list{display:grid;gap:10px;max-width:860px}
+.faq{border:1px solid var(--sand);border-radius:var(--radiusMd);background:var(--paper)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 20px;font-weight:600;font-size:19px;line-height:1.3;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ico{transition:transform .25s var(--easeOut)}
+.faq[open] summary .ico{transform:rotate(180deg)}
+.faq p{max-width:66ch;padding:0 20px 18px}
+.faq-more,.cv-ask{margin-top:20px}
+.role-head + ul{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.faq summary .ico{transition:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="The Standard">
@@ -1125,11 +1127,13 @@ html.intro-on,html.intro-on body{overflow:hidden}
   <a href="#experience" class="sub" data-vi="Kinh nghiệm" data-en="Experience">Kinh nghiệm</a>
   <a href="#education" class="sub" data-vi="Học vấn" data-en="Education">Học vấn</a>
   <a href="#skills" class="sub" data-vi="Kỹ năng" data-en="Skills">Kỹ năng</a>
+  <a href="#faq" data-vi="Câu hỏi thường gặp" data-en="Common questions">Câu hỏi thường gặp</a>
   <a href="route-map.html" data-vi="Lộ trình" data-en="Route map">Lộ trình</a>
   <a href="learning-hub.html" data-vi="Tự học" data-en="Self study">Tự học</a>
   <a href="#apply" class="btn" data-vi="Đăng ký khóa học" data-en="Apply for a course">Đăng ký khóa học</a>
 </div>
 
+<div class="tq-strip" data-keep="1" hidden></div><script>(function(e){var d={};try{d=JSON.parse(localStorage.ts_qol||"{}")||{}}catch(x){}var c=!!d.last;e.hidden=!c&&!d.n;if(c)e.className+=" tq-2"})(document.currentScript.previousElementSibling)</script>
 <main>
 
 <section class="hero" id="home">
@@ -1273,7 +1277,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
     <details class="profile reveal" id="profileBox">
       <summary>
         <span class="profile-sum">
-          <span class="profile-line" data-vi="Giảng viên tiếng Anh, Đại học CMC · Thạc sĩ TESOL, Đại học York · IELTS 7.5 · TOEIC 965" data-en="English lecturer, CMC University · MA TESOL, University of York · IELTS 7.5 · TOEIC 965">Giảng viên tiếng Anh, Đại học CMC · Thạc sĩ TESOL, Đại học York · IELTS 7.5 · TOEIC 965</span>
+          <span class="profile-line" data-vi="Giảng viên tiếng Anh bậc đại học · Thạc sĩ TESOL, Đại học York · IELTS 7.5 · TOEIC 965" data-en="University English lecturer · MA TESOL, University of York · IELTS 7.5 · TOEIC 965">Giảng viên tiếng Anh bậc đại học · Thạc sĩ TESOL, Đại học York · IELTS 7.5 · TOEIC 965</span>
           <span class="profile-parts" data-vi="Kinh nghiệm giảng dạy, học vấn, chứng chỉ và kỹ năng" data-en="Teaching experience, education, certifications and skills">Kinh nghiệm giảng dạy, học vấn, chứng chỉ và kỹ năng</span>
         </span>
         <span class="profile-btn"><span class="when-closed" data-vi="Mở hồ sơ" data-en="Open profile">Mở hồ sơ</span><span class="when-open" data-vi="Thu gọn" data-en="Close profile">Thu gọn</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span>
@@ -1286,94 +1290,46 @@ html.intro-on,html.intro-on body{overflow:hidden}
         </div>
         <div class="timeline" id="timeline">
           <div class="timeline-fill" id="timelineFill" aria-hidden="true"></div>
-          <div class="role reveal">
-        <div class="role-head">
-          <span class="role-title" data-vi="Giảng viên tiếng Anh" data-en="English Language Lecturer">Giảng viên tiếng Anh</span>
-          <span class="role-dates" data-vi="08/2026 đến nay" data-en="08/2026 &amp;ndash; Present">08/2026 đến nay</span>
+        <div class="role reveal">
+          <div class="role-head">
+            <span class="role-title" data-vi="Giảng viên tiếng Anh bậc đại học" data-en="University English Lecturer">Giảng viên tiếng Anh bậc đại học</span>
+            <span class="role-dates" data-vi="04/2025 đến nay" data-en="04/2025 to now">04/2025 đến nay</span>
+          </div>
+          <ul>
+          <li data-vi="Giảng dạy tiếng Anh cho sinh viên các chương trình đại học." data-en="Teaches English to students on undergraduate programmes.">Giảng dạy tiếng Anh cho sinh viên các chương trình đại học.</li>
+          <li data-vi="Thiết kế đề cương, chuẩn bị đề thi, đánh giá kết quả học tập và cố vấn học tập." data-en="Designs syllabuses, prepares exams, assesses learning outcomes and advises students.">Thiết kế đề cương, chuẩn bị đề thi, đánh giá kết quả học tập và cố vấn học tập.</li>
+          <li data-vi="Thực hiện nghiên cứu học thuật song song với giảng dạy." data-en="Carries out academic research alongside teaching.">Thực hiện nghiên cứu học thuật song song với giảng dạy.</li>
+          </ul>
         </div>
-        <div class="role-org" data-vi="Trường Đại học CMC, Việt Nam &middot; Toàn thời gian" data-en="CMC University, Vietnam &amp;middot; Full time">Trường Đại học CMC, Việt Nam · Toàn thời gian</div>
-        <ul>
-          <li data-vi="Giảng dạy tiếng Anh cho các chương trình đại học, đáp ứng định mức 345 giờ giảng mỗi năm học." data-en="Delivers English language instruction for undergraduate programmes, meeting the standard 345 teaching hours per academic year.">Giảng dạy tiếng Anh cho các chương trình đại học, đáp ứng định mức 345 giờ giảng mỗi năm học.</li>
-          <li data-vi="Thực hiện nghiên cứu học thuật theo định mức 195 giờ mỗi năm, hướng tới các công bố khoa học." data-en="Conducts academic research toward the required 195 research hours per year, working toward published output.">Thực hiện nghiên cứu học thuật theo định mức 195 giờ mỗi năm, hướng tới các công bố khoa học.</li>
-          <li data-vi="Đảm nhận 140 giờ công tác chuyên môn mỗi năm: thiết kế đề cương, chuẩn bị đề thi, coi thi và cố vấn học tập." data-en="Contributes 140 annual hours to departmental duties: syllabus design, exam preparation, invigilation, and academic advising.">Đảm nhận 140 giờ công tác chuyên môn mỗi năm: thiết kế đề cương, chuẩn bị đề thi, coi thi và cố vấn học tập.</li>
-          <li data-vi="Áp dụng phương pháp lấy người học làm trung tâm để nâng cao kỹ năng giao tiếp và kết quả học tập của sinh viên." data-en="Applies student centred teaching methods to strengthen learners&#x27; communication skills and academic performance.">Áp dụng phương pháp lấy người học làm trung tâm để nâng cao kỹ năng giao tiếp và kết quả học tập của sinh viên.</li>
-        </ul>
-      </div>
-
-      <div class="role reveal">
-        <div class="role-head">
-          <span class="role-title" data-vi="Giảng viên thỉnh giảng, Viện Ngôn ngữ" data-en="Adjunct Language Institute Lecturer">Giảng viên thỉnh giảng, Viện Ngôn ngữ</span>
-          <span class="role-dates" data-vi="04/2025 đến 08/2026" data-en="04/2025 &amp;ndash; 08/2026">04/2025 đến 08/2026</span>
+        <div class="role reveal">
+          <div class="role-head">
+            <span class="role-title" data-vi="Giáo viên TOEIC và Tiếng Anh giao tiếp" data-en="TOEIC and Communicative English Teacher">Giáo viên TOEIC và Tiếng Anh giao tiếp</span>
+            <span class="role-dates" data-vi="03/2026 đến 08/2026" data-en="03/2026 to 08/2026">03/2026 đến 08/2026</span>
+          </div>
+          <ul>
+          <li data-vi="Dạy tiếng Anh giao tiếp và luyện thi TOEIC cho sinh viên và người đi làm." data-en="Taught practical communication and TOEIC preparation to university students and working professionals.">Dạy tiếng Anh giao tiếp và luyện thi TOEIC cho sinh viên và người đi làm.</li>
+          <li data-vi="Theo dõi kết quả thi thử và nhận xét cụ thể để khắc phục từng điểm yếu." data-en="Followed mock test results and gave targeted feedback on each weak point.">Theo dõi kết quả thi thử và nhận xét cụ thể để khắc phục từng điểm yếu.</li>
+          </ul>
         </div>
-        <div class="role-org" data-vi="Trường Đại học Văn Lang, Việt Nam" data-en="Van Lang University, Vietnam">Trường Đại học Văn Lang, Việt Nam</div>
-        <ul>
-          <li data-vi="Giảng dạy tiếng Anh cho sinh viên các khoa khác theo phân công của Viện Ngôn ngữ." data-en="Taught English to students from other faculties, as assigned by the Language Institute.">Giảng dạy tiếng Anh cho sinh viên các khoa khác theo phân công của Viện Ngôn ngữ.</li>
-          <li data-vi="Đánh giá kết quả học tập của sinh viên theo tiến độ đào tạo và kế hoạch môn học." data-en="Assessed students&#x27; learning outcomes against the training schedule and course plan.">Đánh giá kết quả học tập của sinh viên theo tiến độ đào tạo và kế hoạch môn học.</li>
-          <li data-vi="Tham gia xây dựng kế hoạch đào tạo, nội dung môn học, chương trình và giáo trình." data-en="Contributed to developing training plans, course content, programmes, and textbooks.">Tham gia xây dựng kế hoạch đào tạo, nội dung môn học, chương trình và giáo trình.</li>
-          <li data-vi="Tham gia các buổi tập huấn và hội thảo để nâng cao chuyên môn và phát triển liên tục." data-en="Took part in training sessions and workshops to build professional skills and pursue continuous development.">Tham gia các buổi tập huấn và hội thảo để nâng cao chuyên môn và phát triển liên tục.</li>
-        </ul>
-        <p class="note"><span data-vi="Hồ sơ giảng dạy và minh chứng chất lượng được lưu trên" data-en="Teaching portfolio and quality evidence maintained via">Hồ sơ giảng dạy và minh chứng chất lượng được lưu trên</span> <a href="https://notebook.google.com/notebook/f728ff78-2f43-43ec-90dc-522e5067fe1e" target="_blank" rel="noopener">Google Notebook</a>.</p>
-      </div>
-
-      <div class="role reveal">
-        <div class="role-head">
-          <span class="role-title" data-vi="Giáo viên TOEIC và Tiếng Anh giao tiếp" data-en="TOEIC / Communicative English Teacher">Giáo viên TOEIC và Tiếng Anh giao tiếp</span>
-          <span class="role-dates" data-vi="03/2026 đến 08/2026" data-en="03/2026 &amp;ndash; 08/2026">03/2026 đến 08/2026</span>
-        </div>
-        <div class="role-org" data-vi="IMAP Việt Nam &middot; Bán thời gian" data-en="IMAP Vietnam &amp;middot; Part time">IMAP Việt Nam · Bán thời gian</div>
-        <ul>
-          <li data-vi="Thiết kế và giảng dạy các bài học tập trung vào giao tiếp tiếng Anh thực tế và luyện thi TOEIC cho sinh viên và người đi làm." data-en="Designed and delivered lessons focused on practical English communication and TOEIC test preparation for university students and working professionals.">Thiết kế và giảng dạy các bài học tập trung vào giao tiếp tiếng Anh thực tế và luyện thi TOEIC cho sinh viên và người đi làm.</li>
-          <li data-vi="Tổ chức các hoạt động rèn kỹ năng có tính tương tác, các buổi chiến lược làm bài và các buổi chia sẻ chuyên môn nội bộ." data-en="Facilitated interactive skill building activities, test taking strategy sessions, and internal academic knowledge sharing sessions.">Tổ chức các hoạt động rèn kỹ năng có tính tương tác, các buổi chiến lược làm bài và các buổi chia sẻ chuyên môn nội bộ.</li>
-          <li data-vi="Theo dõi kết quả của học viên trong các bài giao tiếp và bài thi thử TOEIC, đưa ra nhận xét cụ thể và điều chỉnh phương pháp để khắc phục từng điểm yếu." data-en="Monitored student performance in communication tasks and mock TOEIC practice, giving targeted feedback and adapting teaching methods to close specific skill gaps.">Theo dõi kết quả của học viên trong các bài giao tiếp và bài thi thử TOEIC, đưa ra nhận xét cụ thể và điều chỉnh phương pháp để khắc phục từng điểm yếu.</li>
-        </ul>
-      </div>
-
-      <details class="timeline-more" id="earlierRoles">
-        <summary class="timeline-toggle"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>
-          <span class="when-closed" data-vi="Xem thêm 3 vị trí trước đây" data-en="Show 3 earlier roles">Xem thêm 3 vị trí trước đây</span>
-          <span class="when-open" data-vi="Thu gọn các vị trí trước đây" data-en="Hide earlier roles">Thu gọn các vị trí trước đây</span>
-        </summary>
-        <div class="timeline-more-inner">
-        <div class="role">
+        <div class="role reveal">
           <div class="role-head">
             <span class="role-title" data-vi="Giáo viên Tiếng Anh tổng quát" data-en="General English Teacher">Giáo viên Tiếng Anh tổng quát</span>
-            <span class="role-dates" data-vi="08/2025 đến 01/2026" data-en="08/2025 &amp;ndash; 01/2026">08/2025 đến 01/2026</span>
+            <span class="role-dates" data-vi="09/2024 đến 01/2026" data-en="09/2024 to 01/2026">09/2024 đến 01/2026</span>
           </div>
-          <div class="role-org" data-vi="Be U English, Việt Nam" data-en="Be U English, Vietnam">Be U English, Việt Nam</div>
           <ul>
-            <li data-vi="Giảng dạy tiếng Anh cho học viên nhỏ tuổi theo phân công của quản lý trực tiếp." data-en="Taught English to junior learners, as assigned by the line manager.">Giảng dạy tiếng Anh cho học viên nhỏ tuổi theo phân công của quản lý trực tiếp.</li>
-            <li data-vi="Hỗ trợ và dẫn dắt các buổi hội thảo và tập huấn chuyên môn trong và ngoài trung tâm." data-en="Supported and led internal and external workshops and academic training sessions.">Hỗ trợ và dẫn dắt các buổi hội thảo và tập huấn chuyên môn trong và ngoài trung tâm.</li>
-            <li data-vi="Theo dõi và đánh giá tiến bộ của học viên, điều chỉnh giáo án phù hợp với nhu cầu và phong cách học của từng người." data-en="Monitored and assessed students&#x27; progress, adjusting lesson plans to suit individual needs and learning styles.">Theo dõi và đánh giá tiến bộ của học viên, điều chỉnh giáo án phù hợp với nhu cầu và phong cách học của từng người.</li>
+          <li data-vi="Dạy cả bốn kỹ năng nghe, nói, đọc, viết, điều chỉnh giáo án theo từng người học." data-en="Taught all four skills and adjusted lesson plans to each learner.">Dạy cả bốn kỹ năng nghe, nói, đọc, viết, điều chỉnh giáo án theo từng người học.</li>
+          <li data-vi="Hướng dẫn học viên làm bài thi thử IELTS và TOEIC." data-en="Guided students through IELTS and TOEIC mock exams.">Hướng dẫn học viên làm bài thi thử IELTS và TOEIC.</li>
           </ul>
         </div>
-
-        <div class="role">
+        <div class="role reveal">
           <div class="role-head">
-            <span class="role-title" data-vi="Giáo viên Tiếng Anh tổng quát" data-en="General English Teacher">Giáo viên Tiếng Anh tổng quát</span>
-            <span class="role-dates" data-vi="09/2024 đến 08/2025" data-en="09/2024 &amp;ndash; 08/2025">09/2024 đến 08/2025</span>
+            <span class="role-title" data-vi="Giáo viên Tiếng Anh chương trình Bộ GD&amp;ĐT" data-en="MOET English Teacher">Giáo viên Tiếng Anh chương trình Bộ GD&amp;ĐT</span>
+            <span class="role-dates" data-vi="05/2022 đến 08/2023" data-en="05/2022 to 08/2023">05/2022 đến 08/2023</span>
           </div>
-          <div class="role-org" data-vi="Trung tâm Anh ngữ ACE, Việt Nam" data-en="ACE English Centre, Vietnam">Trung tâm Anh ngữ ACE, Việt Nam</div>
           <ul>
-            <li data-vi="Thiết kế và giảng dạy các bài học lấy người học làm trung tâm, bao quát cả bốn kỹ năng nghe, đọc, viết và nói." data-en="Designed and delivered student centred lessons covering all four English skills: listening, reading, writing, and speaking.">Thiết kế và giảng dạy các bài học lấy người học làm trung tâm, bao quát cả bốn kỹ năng nghe, đọc, viết và nói.</li>
-            <li data-vi="Hướng dẫn học viên làm bài thi thử IELTS và TOEIC, đưa ra nhận xét mang tính xây dựng và chiến lược làm bài." data-en="Guided students through IELTS and TOEIC mock exams, providing constructive feedback and test taking strategies.">Hướng dẫn học viên làm bài thi thử IELTS và TOEIC, đưa ra nhận xét mang tính xây dựng và chiến lược làm bài.</li>
-            <li data-vi="Theo dõi và đánh giá tiến bộ của học viên, điều chỉnh giáo án phù hợp với nhu cầu và phong cách học của từng người." data-en="Monitored and assessed students&#x27; progress, adjusting lesson plans to suit individual needs and learning styles.">Theo dõi và đánh giá tiến bộ của học viên, điều chỉnh giáo án phù hợp với nhu cầu và phong cách học của từng người.</li>
+          <li data-vi="Hỗ trợ giáo viên nước ngoài trong quản lý lớp học và phiên dịch." data-en="Supported foreign teachers with classroom management and translation.">Hỗ trợ giáo viên nước ngoài trong quản lý lớp học và phiên dịch.</li>
           </ul>
         </div>
-
-        <div class="role">
-          <div class="role-head">
-            <span class="role-title" data-vi="Giáo viên Tiếng Anh chương trình Bộ GD&amp;ĐT" data-en="MOET English Teacher">Giáo viên Tiếng Anh chương trình Bộ GD&ĐT</span>
-            <span class="role-dates" data-vi="05/2022 đến 08/2023" data-en="05/2022 &amp;ndash; 08/2023">05/2022 đến 08/2023</span>
-          </div>
-          <div class="role-org" data-vi="Trường EMASI Vạn Phúc, Việt Nam" data-en="EMASI Van Phuc School, Vietnam">Trường EMASI Vạn Phúc, Việt Nam</div>
-          <ul>
-            <li data-vi="Hỗ trợ giáo viên nước ngoài trong quản lý lớp học và phiên dịch." data-en="Supported foreign teachers with classroom management and translation.">Hỗ trợ giáo viên nước ngoài trong quản lý lớp học và phiên dịch.</li>
-            <li data-vi="Quản lý môi trường lớp học và nhịp độ bài giảng để nâng cao kết quả học tập." data-en="Managed the classroom environment and lesson pacing to improve learning outcomes.">Quản lý môi trường lớp học và nhịp độ bài giảng để nâng cao kết quả học tập.</li>
-            <li data-vi="Hướng dẫn học sinh thực hiện các nhiệm vụ trên lớp và đưa ra nhận xét mang tính xây dựng." data-en="Guided students through classroom tasks, providing constructive feedback.">Hướng dẫn học sinh thực hiện các nhiệm vụ trên lớp và đưa ra nhận xét mang tính xây dựng.</li>
-          </ul>
-        </div>
-        </div>
-      </details>
         </div>
       </div>
       <div class="profile-part" id="education">
@@ -1391,7 +1347,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
             </div>
             <div class="edu-item">
               <div class="deg" data-vi="Cử nhân Ngôn ngữ Anh" data-en="BA English Language">Cử nhân Ngôn ngữ Anh</div>
-              <div class="inst" data-vi="Trường Đại học Văn Lang, Việt Nam" data-en="Van Lang University, Vietnam">Trường Đại học Văn Lang, Việt Nam</div>
+              <div class="inst" data-vi="Việt Nam" data-en="Vietnam">Việt Nam</div>
               <div class="dates" data-vi="2019 đến 2023 &middot; Bốn năm, toàn thời gian" data-en="2019 &amp;ndash; 2023 &amp;middot; Four years, full time">2019 đến 2023 · Bốn năm, toàn thời gian</div>
             </div>
           </div>
@@ -1401,7 +1357,6 @@ html.intro-on,html.intro-on body{overflow:hidden}
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>IELTS 7.5 (2026)</span></li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>TOEIC 965 (2025)</span></li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Chứng nhận Gemini" data-en="Gemini Certified">Chứng nhận Gemini</span></li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Giấy chứng nhận ghi nhận của EMASI" data-en="EMASI Certificate of Recognition">Giấy chứng nhận ghi nhận của EMASI</span></li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Chứng chỉ bồi dưỡng nghiệp vụ sư phạm dành cho giảng viên đại học" data-en="Certificate of Professional Development in Pedagogy for University Lecturers">Chứng chỉ bồi dưỡng nghiệp vụ sư phạm dành cho giảng viên đại học</span></li>
             </ul>
           </div>
@@ -1469,6 +1424,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
           </div>
         </div>
       </div>
+      <p class="cv-ask"><span data-vi="Cần xem CV đầy đủ?" data-en="Need the full CV?">Cần xem CV đầy đủ?</span> <a href="mailto:lehoang.lh2305@gmail.com?subject=CV%20request" data-vi="Gửi email để yêu cầu" data-en="Request it by email">Gửi email để yêu cầu</a>.</p>
       </div>
     </details>
     </div>
@@ -1504,6 +1460,45 @@ html.intro-on,html.intro-on body{overflow:hidden}
         <span class="learn-go"><span data-vi="Chọn trò chơi" data-en="Pick a game">Chọn trò chơi</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
     </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="inner">
+    <div class="section-head">
+      <span class="stamp reveal" data-vi="05 · Hỏi đáp" data-en="05 · Questions">05 · Hỏi đáp</span>
+      <h2 data-fx="reveal" data-vi="Câu hỏi thường gặp" data-en="Common questions">Câu hỏi thường gặp</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary><span data-vi="Tôi nên chọn khóa nào?" data-en="Which course should I take?">Tôi nên chọn khóa nào?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p data-vi="Có bốn khóa: IELTS, TOEIC, APTIS mục tiêu B2 và tiếng Anh nền tảng. Nếu bạn chưa chắc, cứ điền trình độ hiện tại và điểm mục tiêu trong form. The Standard sẽ tư vấn khóa phù hợp." data-en="There are four courses: IELTS, TOEIC, APTIS with a B2 target, and Foundation English. If you are not sure, put your current level and target score in the form and the Standard will suggest one.">Có bốn khóa: IELTS, TOEIC, APTIS mục tiêu B2 và tiếng Anh nền tảng. Nếu bạn chưa chắc, cứ điền trình độ hiện tại và điểm mục tiêu trong form. The Standard sẽ tư vấn khóa phù hợp.</p>
+      </details>
+      <details class="faq">
+        <summary><span data-vi="Học online hay học trực tiếp?" data-en="Are lessons online or in person?">Học online hay học trực tiếp?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p data-vi="Các khóa trên trang này học 1 kèm 1 online. Với IELTS, bạn có thể hỏi thêm về hình thức nhóm hoặc trực tiếp khi tư vấn." data-en="The courses on this page are 1 on 1 online. For IELTS, you can ask about group or in person lessons during the consultation.">Các khóa trên trang này học 1 kèm 1 online. Với IELTS, bạn có thể hỏi thêm về hình thức nhóm hoặc trực tiếp khi tư vấn.</p>
+      </details>
+      <details class="faq">
+        <summary><span data-vi="Một tuần học mấy buổi?" data-en="How many lessons are there each week?">Một tuần học mấy buổi?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p data-vi="Lộ trình IELTS tính theo 2 buổi mỗi tuần, mỗi buổi 1 giờ 30 phút. Với các khóa khác, lịch được trao đổi khi tư vấn, dựa trên thời gian bạn điền trong form." data-en="The IELTS roadmap is based on 2 lessons a week, 90 minutes each. For the other courses, the schedule is discussed in the consultation, based on the times you give in the form.">Lộ trình IELTS tính theo 2 buổi mỗi tuần, mỗi buổi 1 giờ 30 phút. Với các khóa khác, lịch được trao đổi khi tư vấn, dựa trên thời gian bạn điền trong form.</p>
+      </details>
+      <details class="faq">
+        <summary><span data-vi="Học phí bao nhiêu?" data-en="How much does it cost?">Học phí bao nhiêu?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p data-vi="Học phí được báo riêng khi tư vấn, tùy khóa và hình thức học." data-en="Fees are given privately in the consultation and depend on the course and the lesson format.">Học phí được báo riêng khi tư vấn, tùy khóa và hình thức học.</p>
+      </details>
+      <details class="faq">
+        <summary><span data-vi="Điền form xong thì sao?" data-en="What happens after I send the form?">Điền form xong thì sao?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p data-vi="The Standard sẽ liên hệ qua điện thoại hoặc Zalo để tư vấn lộ trình. Sau khi hai bên thống nhất, bạn bắt đầu học." data-en="The Standard contacts you by phone or Zalo to suggest a study path. Once you both agree on it, lessons start.">The Standard sẽ liên hệ qua điện thoại hoặc Zalo để tư vấn lộ trình. Sau khi hai bên thống nhất, bạn bắt đầu học.</p>
+      </details>
+      <details class="faq">
+        <summary><span data-vi="Phần tự học và trò chơi có mất phí không?" data-en="Are the study tools and games free?">Phần tự học và trò chơi có mất phí không?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p data-vi="Không. Bạn dùng miễn phí và không cần tạo tài khoản. Tiến độ được lưu trên chính máy của bạn, nên máy khác sẽ không thấy." data-en="Yes, they are free and need no account. Progress is saved on your own device, so another device will not show it.">Không. Bạn dùng miễn phí và không cần tạo tài khoản. Tiến độ được lưu trên chính máy của bạn, nên máy khác sẽ không thấy.</p>
+      </details>
+      <details class="faq">
+        <summary><span data-vi="Có dùng trên điện thoại được không?" data-en="Can I use it on my phone?">Có dùng trên điện thoại được không?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p data-vi="Được. Bạn có thể thêm The Standard vào màn hình chính như một ứng dụng. <a href=&quot;cai-dat.html&quot;>Xem cách cài</a>." data-en="Yes. You can add The Standard to your home screen like an app. <a href=&quot;cai-dat.html&quot;>See how to install it</a> (in Vietnamese).">Được. Bạn có thể thêm The Standard vào màn hình chính như một ứng dụng. <a href="cai-dat.html">Xem cách cài</a>.</p>
+      </details>
+    </div>
+    <p class="faq-more"><span data-vi="Còn câu hỏi khác?" data-en="Have another question?">Còn câu hỏi khác?</span> <a href="mailto:lehoang.lh2305@gmail.com" data-vi="Gửi email cho the Standard" data-en="Email the Standard">Gửi email cho the Standard</a>.</p>
   </div>
 </section>
 </main>
@@ -1551,11 +1546,13 @@ html.intro-on,html.intro-on body{overflow:hidden}
         <a href="route-map.html" data-fvi="Lộ trình" data-fen="Route map">Lộ trình</a>
         <a href="learning-hub.html" data-fvi="Tự học" data-fen="Self study">Tự học</a>
               <a href="games/index.html" data-fvi="Trò chơi ngữ pháp" data-fen="Grammar games">Trò chơi ngữ pháp</a>
+        <a href="cai-dat.html" data-fvi="Cài lên điện thoại" data-fen="Install on your phone">Cài lên điện thoại</a>
       </nav>
       <nav class="sf-col" aria-label="Về tôi" data-fvl="Về tôi" data-fel="About">
         <h3 data-fvi="Về tôi" data-fen="About">Về tôi</h3>
         <a href="#about" data-fvi="Giới thiệu" data-fen="About me">Giới thiệu</a>
         <a href="#how" data-fvi="Cách học" data-fen="How it works">Cách học</a>
+        <a href="#faq" data-fvi="Câu hỏi thường gặp" data-fen="Common questions">Câu hỏi thường gặp</a>
         <a href="#apply" data-fvi="Đăng ký học" data-fen="Apply">Đăng ký học</a>
       </nav>
     </div>
@@ -2071,6 +2068,7 @@ cover.addEventListener('pointerdown',function(e){
 </script>
 <script src="assets/fx.js?v=20261223a" defer></script>
 <script src="assets/motion.js?v=20261223a" defer></script>
+<script src="assets/qol.js?v=20261231b" defer></script>
 <script src="assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>
