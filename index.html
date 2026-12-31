@@ -664,13 +664,13 @@ html.anim-paused .cover *{animation-play-state:paused!important}
   .mobile-panel.open a{animation:rise .42s var(--easeSpring) both;animation-delay:calc(var(--i,0) * 35ms)}
 }
 
-/* demo: Zalo in hero, contact, mobile bar */
-.contact-zalo{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.contact-zalo-note{font-size:15px;color:var(--cocoa);opacity:.85}
+/* email in hero, contact, mobile bar */
+.contact-mail{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.contact-mail-note{font-size:15px;color:var(--cocoa);opacity:.85}
 .mobile-apply{padding:0;gap:0;overflow:hidden}
 .mobile-apply-link{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 16px 0 20px;color:inherit;text-decoration:none}
-.mobile-zalo{display:flex;align-items:center;gap:6px;min-height:56px;padding:0 18px;color:var(--cocoa);background:var(--cream);font-weight:700;font-size:16px;text-decoration:none;border-left:2px solid var(--cobalt)}
-.mobile-zalo .ico{width:20px;height:20px}
+.mobile-mail{display:flex;align-items:center;gap:6px;min-height:56px;padding:0 18px;color:var(--cocoa);background:var(--cream);font-weight:700;font-size:16px;text-decoration:none;border-left:2px solid var(--cobalt)}
+.mobile-mail .ico{width:20px;height:20px}
 .mobile-apply-main{white-space:nowrap}
 @media (max-width:440px){.mobile-apply-sub{display:none}}
 
@@ -761,10 +761,10 @@ html.anim-paused .hero .stamp::after,html.anim-paused .route-map .plane{animatio
 .how.start .step-tag{grid-column:2;justify-self:start;font-size:13px;padding:2px 10px}
 .how.start .step h3{grid-column:2;font-size:22px}
 .how.start .step p{grid-column:2;font-size:16px}
-.start .contact-zalo{margin-top:20px}
-.start .contact-zalo .btn.second{background:transparent;border-color:var(--cream);color:var(--cream)}
-.start .contact-zalo .btn.second:hover{background:var(--cream);color:var(--cobalt)}
-.start .contact-zalo-note{color:var(--cream);opacity:.9}
+.start .contact-mail{margin-top:20px}
+.start .contact-mail .btn.second{background:transparent;border-color:var(--cream);color:var(--cream)}
+.start .contact-mail .btn.second:hover{background:var(--cream);color:var(--cobalt)}
+.start .contact-mail-note{color:var(--cream);opacity:.9}
 .start .enrol-card{color:var(--cocoa);box-shadow:0 18px 40px -20px rgb(10 25 60 / .6)}
 .how.start{overflow:clip}
 @media (min-width:1024px){.start-copy{position:sticky;top:calc(var(--navH) + 24px)}}
@@ -1146,7 +1146,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
       </ul>
       <div class="actions">
         <a href="#apply" class="btn" data-vi="Đăng ký khóa học" data-en="Apply for a course">Đăng ký khóa học</a>
-        <a href="https://zalo.me/0382308059" class="btn second" target="_blank" rel="noopener" aria-label="Nhắn Zalo 0382308059 (mở trong thẻ mới)" data-vi-label="Nhắn Zalo 0382308059 (mở trong thẻ mới)" data-en-label="Message on Zalo 0382308059 (opens in a new tab)"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-vi="Nhắn Zalo" data-en="Message on Zalo">Nhắn Zalo</span></a>
+        <a href="mailto:lehoang.lh2305@gmail.com" class="btn second"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-vi="Gửi email" data-en="Send an email">Gửi email</span></a>
       </div>
     </div>
     <div class="hero-art" id="heroArt">
@@ -1204,7 +1204,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
       <div class="section-head">
         <span class="stamp reveal" data-vi="02 · Bắt đầu" data-en="02 · Get started">02 · Bắt đầu</span>
         <h2 data-fx="reveal" data-vi="Ba bước để bắt đầu" data-en="Three steps to start">Ba bước để bắt đầu</h2>
-        <p class="lead reveal" data-vi="Nhận dạy 1 kèm 1 online và luyện thi, song song với công việc giảng viên đại học tại TP. Hồ Chí Minh." data-en="Available for 1 on 1 online tutoring and exam preparation, alongside university lecturing in Ho Chi Minh City.">Nhận dạy 1 kèm 1 online và luyện thi, song song với công việc giảng viên đại học tại TP. Hồ Chí Minh.</p>
+        <p class="lead reveal" data-vi="Nhận dạy 1 kèm 1 online và luyện thi, song song với công việc giảng viên đại học." data-en="Available for 1 on 1 online tutoring and exam preparation, alongside university lecturing.">Nhận dạy 1 kèm 1 online và luyện thi, song song với công việc giảng viên đại học.</p>
       </div>
     <ol class="steps" id="how">
       <li class="step s1 reveal-lid">
@@ -1226,9 +1226,9 @@ html.intro-on,html.intro-on body{overflow:hidden}
         <p data-vi="Học IELTS, TOEIC, APTIS hoặc Foundation theo lộ trình đã thống nhất." data-en="Study IELTS, TOEIC, APTIS, or Foundation on the path you agreed.">Học IELTS, TOEIC, APTIS hoặc Foundation theo lộ trình đã thống nhất.</p>
       </li>
     </ol>
-      <div class="contact-zalo">
-        <a href="https://zalo.me/0382308059" class="btn second" target="_blank" rel="noopener" aria-label="Nhắn Zalo 0382308059 (mở trong thẻ mới)" data-vi-label="Nhắn Zalo 0382308059 (mở trong thẻ mới)" data-en-label="Message on Zalo 0382308059 (opens in a new tab)"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-vi="Nhắn Zalo 0382308059" data-en="Zalo 0382308059">Nhắn Zalo 0382308059</span></a>
-        <p class="contact-zalo-note" data-vi="Muốn hỏi nhanh trước khi điền form? Nhắn Zalo." data-en="Prefer a quick question before the form? Message on Zalo.">Muốn hỏi nhanh trước khi điền form? Nhắn Zalo.</p>
+      <div class="contact-mail">
+        <a href="mailto:lehoang.lh2305@gmail.com" class="btn second"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-vi="Gửi email" data-en="Send an email">Gửi email</span></a>
+        <p class="contact-mail-note" data-vi="Muốn hỏi nhanh trước khi điền form? Gửi email." data-en="Prefer a quick question before the form? Send an email.">Muốn hỏi nhanh trước khi điền form? Gửi email.</p>
       </div>
     </div>
     <div class="enrol-card reveal" id="apply">
@@ -1238,7 +1238,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
       <ul class="enrol-courses" aria-label="Các khóa học" data-en-label="Courses offered" data-vi-label="Các khóa học">
         <li class="c-ielts">IELTS</li><li class="c-toeic">TOEIC</li><li class="c-aptis">APTIS</li><li class="c-found">Foundation</li>
       </ul>
-      <p class="enrol-privacy"><strong data-vi="Quyền riêng tư" data-en="Privacy">Quyền riêng tư</strong> <span data-vi="Thông tin bạn điền được lưu trên Google Forms và chỉ dùng để liên hệ, tư vấn lộ trình học cho bạn. Muốn xem, sửa hoặc xóa thông tin đã gửi, bạn nhắn Zalo 0382308059. Trang đếm lượt xem bằng GoatCounter, không dùng cookie và không gửi tên hay số điện thoại của bạn." data-en="Your answers are stored in Google Forms and used only to contact you and suggest a study path. To see, correct, or delete what you sent, message Zalo 0382308059. Page views are counted with GoatCounter, without cookies and without sending your name or phone number.">Thông tin bạn điền được lưu trên Google Forms và chỉ dùng để liên hệ, tư vấn lộ trình học cho bạn. Muốn xem, sửa hoặc xóa thông tin đã gửi, bạn nhắn Zalo 0382308059. Trang đếm lượt xem bằng GoatCounter, không dùng cookie và không gửi tên hay số điện thoại của bạn.</span></p>
+      <p class="enrol-privacy"><strong data-vi="Quyền riêng tư" data-en="Privacy">Quyền riêng tư</strong> <span data-vi="Thông tin bạn điền được lưu trên Google Forms và chỉ dùng để liên hệ, tư vấn lộ trình học cho bạn. Muốn xem, sửa hoặc xóa thông tin đã gửi, bạn gửi email tới lehoang.lh2305@gmail.com. Trang đếm lượt xem bằng GoatCounter, không dùng cookie và không gửi tên hay số điện thoại của bạn." data-en="Your answers are stored in Google Forms and used only to contact you and suggest a study path. To see, correct, or delete what you sent, email lehoang.lh2305@gmail.com. Page views are counted with GoatCounter, without cookies and without sending your name or phone number.">Thông tin bạn điền được lưu trên Google Forms và chỉ dùng để liên hệ, tư vấn lộ trình học cho bạn. Muốn xem, sửa hoặc xóa thông tin đã gửi, bạn gửi email tới lehoang.lh2305@gmail.com. Trang đếm lượt xem bằng GoatCounter, không dùng cookie và không gửi tên hay số điện thoại của bạn.</span></p>
       <a class="btn enrol-open" href="https://docs.google.com/forms/d/e/1FAIpQLSfGWEipEsZr5GRUIIRxdKu7-KlHfduLwIL8_TNK8G9FbY0_YA/viewform?usp=pp_url&amp;entry.249182866=__other_option__&amp;entry.249182866.other_option_response=Website" target="_blank" rel="noopener"><span data-vi="Mở form đăng ký" data-en="Open the application form">Mở form đăng ký</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <div class="enrol-embed" id="enrolEmbed" data-fx="skeleton-frame">
         <iframe title="Course application form" src="https://docs.google.com/forms/d/e/1FAIpQLSfGWEipEsZr5GRUIIRxdKu7-KlHfduLwIL8_TNK8G9FbY0_YA/viewform?embedded=true&amp;usp=pp_url&amp;entry.249182866=__other_option__&amp;entry.249182866.other_option_response=Website" loading="lazy"></iframe>
@@ -1260,7 +1260,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
         <img decoding="async" loading="lazy" width="560" height="637" src="assets/le-hoang.webp" alt="Lê Hoàng đứng dưới bộ xương cá voi xanh tại Bảo tàng Lịch sử Tự nhiên, London" data-en-alt="Lê Hoàng standing beneath the blue whale skeleton at the Natural History Museum, London" data-vi-alt="Lê Hoàng đứng dưới bộ xương cá voi xanh tại Bảo tàng Lịch sử Tự nhiên, London">
       </div>
       <div class="about-body reveal">
-        <p data-vi="Lê Hoàng là giảng viên tiếng Anh có bằng Thạc sĩ TESOL của Đại học York, với kinh nghiệm giảng dạy thực tế ở bậc đại học, luyện thi và tiếng Anh tổng quát tại TP. Hồ Chí Minh." data-en="Lê Hoàng is a TESOL qualified English lecturer with an MA from the University of York and hands on teaching experience across university, exam preparation, and general English settings in Ho Chi Minh City.">Lê Hoàng là giảng viên tiếng Anh có bằng Thạc sĩ TESOL của Đại học York, với kinh nghiệm giảng dạy thực tế ở bậc đại học, luyện thi và tiếng Anh tổng quát tại TP. Hồ Chí Minh.</p>
+        <p data-vi="Lê Hoàng là giảng viên tiếng Anh có bằng Thạc sĩ TESOL của Đại học York, với kinh nghiệm giảng dạy thực tế ở bậc đại học, luyện thi và tiếng Anh tổng quát." data-en="Lê Hoàng is a TESOL qualified English lecturer with an MA from the University of York and hands on teaching experience across university, exam preparation, and general English settings.">Lê Hoàng là giảng viên tiếng Anh có bằng Thạc sĩ TESOL của Đại học York, với kinh nghiệm giảng dạy thực tế ở bậc đại học, luyện thi và tiếng Anh tổng quát.</p>
         <p data-vi="Việc giảng dạy trên lớp luôn đi cùng nghiên cứu học thuật, hướng tới những tiến bộ đo lường được về kỹ năng giao tiếp và kết quả thi của người học." data-en="Classroom practice is paired with ongoing academic research, working toward measurable gains in learners&#x27; communication skills and exam results.">Việc giảng dạy trên lớp luôn đi cùng nghiên cứu học thuật, hướng tới những tiến bộ đo lường được về kỹ năng giao tiếp và kết quả thi của người học.</p>
         <div class="stat-row stagger">
           <div class="stat" style="--i:0"><span class="n" data-count="7.5">7.5</span><small><span>IELTS</span> &middot; <span data-vi="Chứng chỉ 2026" data-en="Certified 2026">Chứng chỉ 2026</span></small></div>
@@ -1291,7 +1291,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
           <span class="role-title" data-vi="Giảng viên tiếng Anh" data-en="English Language Lecturer">Giảng viên tiếng Anh</span>
           <span class="role-dates" data-vi="08/2026 đến nay" data-en="08/2026 &amp;ndash; Present">08/2026 đến nay</span>
         </div>
-        <div class="role-org" data-vi="Trường Đại học CMC, TP. Hồ Chí Minh, Việt Nam &middot; Toàn thời gian" data-en="CMC University, Ho Chi Minh City, Vietnam &amp;middot; Full time">Trường Đại học CMC, TP. Hồ Chí Minh, Việt Nam · Toàn thời gian</div>
+        <div class="role-org" data-vi="Trường Đại học CMC, Việt Nam &middot; Toàn thời gian" data-en="CMC University, Vietnam &amp;middot; Full time">Trường Đại học CMC, Việt Nam · Toàn thời gian</div>
         <ul>
           <li data-vi="Giảng dạy tiếng Anh cho các chương trình đại học, đáp ứng định mức 345 giờ giảng mỗi năm học." data-en="Delivers English language instruction for undergraduate programmes, meeting the standard 345 teaching hours per academic year.">Giảng dạy tiếng Anh cho các chương trình đại học, đáp ứng định mức 345 giờ giảng mỗi năm học.</li>
           <li data-vi="Thực hiện nghiên cứu học thuật theo định mức 195 giờ mỗi năm, hướng tới các công bố khoa học." data-en="Conducts academic research toward the required 195 research hours per year, working toward published output.">Thực hiện nghiên cứu học thuật theo định mức 195 giờ mỗi năm, hướng tới các công bố khoa học.</li>
@@ -1305,7 +1305,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
           <span class="role-title" data-vi="Giảng viên thỉnh giảng, Viện Ngôn ngữ" data-en="Adjunct Language Institute Lecturer">Giảng viên thỉnh giảng, Viện Ngôn ngữ</span>
           <span class="role-dates" data-vi="04/2025 đến 08/2026" data-en="04/2025 &amp;ndash; 08/2026">04/2025 đến 08/2026</span>
         </div>
-        <div class="role-org" data-vi="Trường Đại học Văn Lang, TP. Hồ Chí Minh, Việt Nam" data-en="Van Lang University, Ho Chi Minh City, Vietnam">Trường Đại học Văn Lang, TP. Hồ Chí Minh, Việt Nam</div>
+        <div class="role-org" data-vi="Trường Đại học Văn Lang, Việt Nam" data-en="Van Lang University, Vietnam">Trường Đại học Văn Lang, Việt Nam</div>
         <ul>
           <li data-vi="Giảng dạy tiếng Anh cho sinh viên các khoa khác theo phân công của Viện Ngôn ngữ." data-en="Taught English to students from other faculties, as assigned by the Language Institute.">Giảng dạy tiếng Anh cho sinh viên các khoa khác theo phân công của Viện Ngôn ngữ.</li>
           <li data-vi="Đánh giá kết quả học tập của sinh viên theo tiến độ đào tạo và kế hoạch môn học." data-en="Assessed students&#x27; learning outcomes against the training schedule and course plan.">Đánh giá kết quả học tập của sinh viên theo tiến độ đào tạo và kế hoạch môn học.</li>
@@ -1320,7 +1320,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
           <span class="role-title" data-vi="Giáo viên TOEIC và Tiếng Anh giao tiếp" data-en="TOEIC / Communicative English Teacher">Giáo viên TOEIC và Tiếng Anh giao tiếp</span>
           <span class="role-dates" data-vi="03/2026 đến 08/2026" data-en="03/2026 &amp;ndash; 08/2026">03/2026 đến 08/2026</span>
         </div>
-        <div class="role-org" data-vi="IMAP Việt Nam, TP. Hồ Chí Minh, Việt Nam &middot; Bán thời gian" data-en="IMAP Vietnam, Ho Chi Minh City, Vietnam &amp;middot; Part time">IMAP Việt Nam, TP. Hồ Chí Minh, Việt Nam · Bán thời gian</div>
+        <div class="role-org" data-vi="IMAP Việt Nam &middot; Bán thời gian" data-en="IMAP Vietnam &amp;middot; Part time">IMAP Việt Nam · Bán thời gian</div>
         <ul>
           <li data-vi="Thiết kế và giảng dạy các bài học tập trung vào giao tiếp tiếng Anh thực tế và luyện thi TOEIC cho sinh viên và người đi làm." data-en="Designed and delivered lessons focused on practical English communication and TOEIC test preparation for university students and working professionals.">Thiết kế và giảng dạy các bài học tập trung vào giao tiếp tiếng Anh thực tế và luyện thi TOEIC cho sinh viên và người đi làm.</li>
           <li data-vi="Tổ chức các hoạt động rèn kỹ năng có tính tương tác, các buổi chiến lược làm bài và các buổi chia sẻ chuyên môn nội bộ." data-en="Facilitated interactive skill building activities, test taking strategy sessions, and internal academic knowledge sharing sessions.">Tổ chức các hoạt động rèn kỹ năng có tính tương tác, các buổi chiến lược làm bài và các buổi chia sẻ chuyên môn nội bộ.</li>
@@ -1339,7 +1339,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
             <span class="role-title" data-vi="Giáo viên Tiếng Anh tổng quát" data-en="General English Teacher">Giáo viên Tiếng Anh tổng quát</span>
             <span class="role-dates" data-vi="08/2025 đến 01/2026" data-en="08/2025 &amp;ndash; 01/2026">08/2025 đến 01/2026</span>
           </div>
-          <div class="role-org" data-vi="Be U English, TP. Hồ Chí Minh, Việt Nam" data-en="Be U English, Ho Chi Minh City, Vietnam">Be U English, TP. Hồ Chí Minh, Việt Nam</div>
+          <div class="role-org" data-vi="Be U English, Việt Nam" data-en="Be U English, Vietnam">Be U English, Việt Nam</div>
           <ul>
             <li data-vi="Giảng dạy tiếng Anh cho học viên nhỏ tuổi theo phân công của quản lý trực tiếp." data-en="Taught English to junior learners, as assigned by the line manager.">Giảng dạy tiếng Anh cho học viên nhỏ tuổi theo phân công của quản lý trực tiếp.</li>
             <li data-vi="Hỗ trợ và dẫn dắt các buổi hội thảo và tập huấn chuyên môn trong và ngoài trung tâm." data-en="Supported and led internal and external workshops and academic training sessions.">Hỗ trợ và dẫn dắt các buổi hội thảo và tập huấn chuyên môn trong và ngoài trung tâm.</li>
@@ -1352,7 +1352,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
             <span class="role-title" data-vi="Giáo viên Tiếng Anh tổng quát" data-en="General English Teacher">Giáo viên Tiếng Anh tổng quát</span>
             <span class="role-dates" data-vi="09/2024 đến 08/2025" data-en="09/2024 &amp;ndash; 08/2025">09/2024 đến 08/2025</span>
           </div>
-          <div class="role-org" data-vi="Trung tâm Anh ngữ ACE, TP. Hồ Chí Minh, Việt Nam" data-en="ACE English Centre, Ho Chi Minh City, Vietnam">Trung tâm Anh ngữ ACE, TP. Hồ Chí Minh, Việt Nam</div>
+          <div class="role-org" data-vi="Trung tâm Anh ngữ ACE, Việt Nam" data-en="ACE English Centre, Vietnam">Trung tâm Anh ngữ ACE, Việt Nam</div>
           <ul>
             <li data-vi="Thiết kế và giảng dạy các bài học lấy người học làm trung tâm, bao quát cả bốn kỹ năng nghe, đọc, viết và nói." data-en="Designed and delivered student centred lessons covering all four English skills: listening, reading, writing, and speaking.">Thiết kế và giảng dạy các bài học lấy người học làm trung tâm, bao quát cả bốn kỹ năng nghe, đọc, viết và nói.</li>
             <li data-vi="Hướng dẫn học viên làm bài thi thử IELTS và TOEIC, đưa ra nhận xét mang tính xây dựng và chiến lược làm bài." data-en="Guided students through IELTS and TOEIC mock exams, providing constructive feedback and test taking strategies.">Hướng dẫn học viên làm bài thi thử IELTS và TOEIC, đưa ra nhận xét mang tính xây dựng và chiến lược làm bài.</li>
@@ -1365,7 +1365,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
             <span class="role-title" data-vi="Giáo viên Tiếng Anh chương trình Bộ GD&amp;ĐT" data-en="MOET English Teacher">Giáo viên Tiếng Anh chương trình Bộ GD&ĐT</span>
             <span class="role-dates" data-vi="05/2022 đến 08/2023" data-en="05/2022 &amp;ndash; 08/2023">05/2022 đến 08/2023</span>
           </div>
-          <div class="role-org" data-vi="Trường EMASI Vạn Phúc, TP. Hồ Chí Minh, Việt Nam" data-en="EMASI Van Phuc School, Ho Chi Minh City, Vietnam">Trường EMASI Vạn Phúc, TP. Hồ Chí Minh, Việt Nam</div>
+          <div class="role-org" data-vi="Trường EMASI Vạn Phúc, Việt Nam" data-en="EMASI Van Phuc School, Vietnam">Trường EMASI Vạn Phúc, Việt Nam</div>
           <ul>
             <li data-vi="Hỗ trợ giáo viên nước ngoài trong quản lý lớp học và phiên dịch." data-en="Supported foreign teachers with classroom management and translation.">Hỗ trợ giáo viên nước ngoài trong quản lý lớp học và phiên dịch.</li>
             <li data-vi="Quản lý môi trường lớp học và nhịp độ bài giảng để nâng cao kết quả học tập." data-en="Managed the classroom environment and lesson pacing to improve learning outcomes.">Quản lý môi trường lớp học và nhịp độ bài giảng để nâng cao kết quả học tập.</li>
@@ -1391,7 +1391,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
             </div>
             <div class="edu-item">
               <div class="deg" data-vi="Cử nhân Ngôn ngữ Anh" data-en="BA English Language">Cử nhân Ngôn ngữ Anh</div>
-              <div class="inst" data-vi="Trường Đại học Văn Lang, TP. Hồ Chí Minh, Việt Nam" data-en="Van Lang University, Ho Chi Minh City, Vietnam">Trường Đại học Văn Lang, TP. Hồ Chí Minh, Việt Nam</div>
+              <div class="inst" data-vi="Trường Đại học Văn Lang, Việt Nam" data-en="Van Lang University, Vietnam">Trường Đại học Văn Lang, Việt Nam</div>
               <div class="dates" data-vi="2019 đến 2023 &middot; Bốn năm, toàn thời gian" data-en="2019 &amp;ndash; 2023 &amp;middot; Four years, full time">2019 đến 2023 · Bốn năm, toàn thời gian</div>
             </div>
           </div>
@@ -1408,7 +1408,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
         </div>
         <div class="route-panel reveal">
           <div class="route-label" data-vi="Hành trình học tập" data-en="Education Journey">Hành trình học tập</div>
-          <svg class="route-map" viewBox="0 0 1000 280" role="img" aria-label="Hành trình từ TP. Hồ Chí Minh đến York, Vương quốc Anh, khoảng 10.100 km" data-vi-label="Hành trình từ TP. Hồ Chí Minh đến York, Vương quốc Anh, khoảng 10.100 km" data-en-label="Journey from Ho Chi Minh City to York, UK, about 10,100 km">
+          <svg class="route-map" viewBox="0 0 1000 280" role="img" aria-label="Hành trình từ Việt Nam đến York, Vương quốc Anh, khoảng 10.100 km" data-vi-label="Hành trình từ Việt Nam đến York, Vương quốc Anh, khoảng 10.100 km" data-en-label="Journey from Vietnam to York, UK, about 10,100 km">
             <defs><pattern id="routeDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1.2" fill="#1f5bb5"/><circle cx="6.7" cy="6.7" r="1.2" fill="#1f5bb5"/></pattern></defs>
             <path class="dots" d="M60 250 C 90 200 170 180 230 200 C 260 230 220 260 180 266 Z" opacity=".55"/>
             <path class="dots" d="M760 120 C 800 70 900 60 950 100 C 960 150 900 190 840 180 C 800 170 770 150 760 120 Z" opacity=".55"/>
@@ -1419,7 +1419,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
           </svg>
           <div class="route-legend">
             <div>
-              <div class="route-city" data-vi="TP. Hồ Chí Minh" data-en="Ho Chi Minh City">TP. Hồ Chí Minh</div>
+              <div class="route-city" data-vi="Việt Nam" data-en="Vietnam">Việt Nam</div>
               <div class="route-sub" data-vi="Quê nhà &middot; Cử nhân Ngôn ngữ Anh" data-en="Home base &amp;middot; BA English Language">Quê nhà · Cử nhân Ngôn ngữ Anh</div>
             </div>
             <div class="route-distance">&#8776; 10,100 km</div>
@@ -1514,7 +1514,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
     <span class="mobile-apply-main" data-vi="Đăng ký khóa học" data-en="Apply for a course">Đăng ký khóa học</span>
     <span class="mobile-apply-sub" data-vi="Form 3 phút" data-en="3 minute form">Form 3 phút</span>
   </a>
-  <a class="mobile-zalo" href="https://zalo.me/0382308059" target="_blank" rel="noopener" aria-label="Nhắn Zalo (mở trong thẻ mới)" data-vi-label="Nhắn Zalo (mở trong thẻ mới)" data-en-label="Message on Zalo (opens in a new tab)"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Zalo</span></a>
+  <a class="mobile-mail" href="mailto:lehoang.lh2305@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Email</span></a>
 </div>
 
 <footer class="sf sf-eng sf-ink-cobalt sf-e-land sf-has-bar">
@@ -1526,7 +1526,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
         <h2 class="sf-head" data-fvi="Đi từng bước đến đúng đích" data-fen="One step at a time, to the right goal">Đi từng bước đến đúng đích</h2>
       </div>
       <div class="sf-actions">
-        <a class="sf-btn sf-btn-main" href="https://zalo.me/0382308059" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-fvi="Nhắn Zalo" data-fen="Message on Zalo">Nhắn Zalo</span></a>
+        <a class="sf-btn sf-btn-main" href="#apply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-fvi="Đăng ký khóa học" data-fen="Apply for a course">Đăng ký khóa học</span></a>
         <a class="sf-btn sf-btn-ghost" href="mailto:lehoang.lh2305@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Gửi email" data-fen="Send email">Gửi email</span></a>
       </div>
     </div>
@@ -1535,9 +1535,8 @@ html.intro-on,html.intro-on body{overflow:hidden}
         <img class="sf-logo" src="assets/logo-white.png" alt="The Standard" width="760" height="96">
         <p class="sf-tag" data-fvi="Từng bước, đúng lộ trình, đến đúng đích." data-fen="Step by step, on the right route, to the right goal.">Từng bước, đúng lộ trình, đến đúng đích.</p>
         <ul class="sf-contact">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Zalo 0382308059</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>lehoang.lh2305@gmail.com</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Online toàn quốc, offline tại Gò Vấp" data-fen="Online nationwide, offline in Gò Vấp">Online toàn quốc, offline tại Gò Vấp</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Học online toàn quốc" data-fen="Online, nationwide">Học online toàn quốc</span></li>
         </ul>
       </div>
       <nav class="sf-col" aria-label="Khoá học" data-fvl="Khoá học" data-fel="Courses">
@@ -2072,6 +2071,6 @@ cover.addEventListener('pointerdown',function(e){
 </script>
 <script src="assets/fx.js?v=20261223a" defer></script>
 <script src="assets/motion.js?v=20261223a" defer></script>
-<script src="assets/dem.js?v=20261228b" defer></script>
+<script src="assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>
