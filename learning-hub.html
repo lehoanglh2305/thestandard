@@ -42,6 +42,7 @@
   background-image:radial-gradient(circle at 50% 50%,var(--kDot) 0 36%,transparent 40%),linear-gradient(var(--kDot2),var(--kDot2));
   background-size:3px 3px,100% 100%}
 .k-big.k-l{left:2.4cqw}.k-big.k-r{right:2.4cqw;top:6%;line-height:.84}
+html[lang="en"] .k-big.k-r{font-size:min(13cqh,9cqw);letter-spacing:-.16em}
 .k-shelf{position:absolute;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;z-index:10;touch-action:pan-y}
 .k-floor{position:absolute;left:50%;top:calc(var(--cy) + var(--H)*.47);width:min(96cqw,calc(var(--H)*3.6));height:calc(var(--H)*.26);transform:translateX(-50%);z-index:9;pointer-events:none;
   background:radial-gradient(50% 50% at 50% 40%,var(--kFloor),var(--kFloor2) 55%,transparent 72%)}
@@ -1076,7 +1077,7 @@ h1,.hero h1{font-weight:800;text-transform:uppercase;line-height:1.16;letter-spa
 <section class="kwrap" id="kwrap" aria-labelledby="lessonsT">
 <h2 class="k-h1" id="lessonsT" data-i="lessonsT">12 thì: bài học chuyên sâu</h2>
 <div class="k-big k-l" aria-hidden="true">12</div>
-<div class="k-big k-r" aria-hidden="true">THÌ</div>
+<div class="k-big k-r" aria-hidden="true" data-k="big">THÌ</div>
 <div class="k-floor" aria-hidden="true"></div>
 <section class="k-shelf" id="shelf" aria-label="Kệ 12 thì" data-kl="shelf"><div class="k-stage" id="stage"></div></section>
 <button class="kplay" id="play" aria-label="Mở bài học" data-kl="openA"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z" fill="currentColor"/></svg></button>
@@ -2276,8 +2277,8 @@ const FILMS = [
  {id:'tuong-lai-hoan-thanh-tiep-dien',g:'tl',t:'Tương lai hoàn thành tiếp diễn',en:'Future Perfect Continuous',f:'S + will have been + V-ing',p:'By June, we will have been working on this project for a year.',im:'cl',pos:'70%',flt:'grayscale(1) contrast(1.05)'},
 ];
 const HUB = {'qua-khu-don':'past-simple','qua-khu-tiep-dien':'past-continuous','qua-khu-hoan-thanh':'past-perfect','qua-khu-hoan-thanh-tiep-dien':'past-perfect-continuous','hien-tai-don':'present-simple','hien-tai-tiep-dien':'present-continuous','hien-tai-hoan-thanh':'present-perfect','hien-tai-hoan-thanh-tiep-dien':'present-perfect-continuous','tuong-lai-don':'future-simple','tuong-lai-tiep-dien':'future-continuous','tuong-lai-hoan-thanh':'future-perfect','tuong-lai-hoan-thanh-tiep-dien':'future-perfect-continuous'};
-const KT = {vi:{shelf:'Kệ 12 thì',openA:'Mở bài học',prevA:'Thì trước',nextA:'Thì sau',timeA:'Trục thời gian',detailA:'Chi tiết bài học',hint:'Kéo, vuốt hoặc dùng phím mũi tên. Bấm bìa băng để xem bài.',close:'Đóng',credit:'Bài học có trục thời gian, hình minh họa, câu bị động và bài tập tự chấm.',open:'Mở bài học',practice:'Luyện thì này',lesson:'Bài',learned:'Đã học',notYet:'Chưa học',quiz:['Kiểm tra gần nhất: sai','Kiểm tra gần nhất: đúng'],noQuiz:'Chưa làm kiểm tra',g:{qk:'Quá khứ',ht:'Hiện tại',tl:'Tương lai'}},
- en:{shelf:'The 12 tense shelf',openA:'Open the lesson',prevA:'Previous tense',nextA:'Next tense',timeA:'Timeline',detailA:'Lesson details',hint:'Drag, swipe or use the arrow keys. Click the front cover to see the lesson.',close:'Close',credit:'Each lesson has a timeline, pictures, the passive and self-marking exercises (in Vietnamese).',open:'Open the lesson',practice:'Practise this tense',lesson:'Lesson',learned:'Learned',notYet:'Not learned yet',quiz:['Last check: wrong','Last check: right'],noQuiz:'No check yet',g:{qk:'Past',ht:'Present',tl:'Future'}}};
+const KT = {vi:{big:'THÌ',shelf:'Kệ 12 thì',openA:'Mở bài học',prevA:'Thì trước',nextA:'Thì sau',timeA:'Trục thời gian',detailA:'Chi tiết bài học',hint:'Kéo, vuốt hoặc dùng phím mũi tên. Bấm bìa băng để xem bài.',close:'Đóng',credit:'Bài học có trục thời gian, hình minh họa, câu bị động và bài tập tự chấm.',open:'Mở bài học',practice:'Luyện thì này',lesson:'Bài',learned:'Đã học',notYet:'Chưa học',quiz:['Kiểm tra gần nhất: sai','Kiểm tra gần nhất: đúng'],noQuiz:'Chưa làm kiểm tra',g:{qk:'Quá khứ',ht:'Hiện tại',tl:'Tương lai'}},
+ en:{big:'TENSES',shelf:'The 12 tense shelf',openA:'Open the lesson',prevA:'Previous tense',nextA:'Next tense',timeA:'Timeline',detailA:'Lesson details',hint:'Drag, swipe or use the arrow keys. Click the front cover to see the lesson.',close:'Close',credit:'Each lesson has a timeline, pictures, the passive and self-marking exercises (in Vietnamese).',open:'Open the lesson',practice:'Practise this tense',lesson:'Lesson',learned:'Learned',notYet:'Not learned yet',quiz:['Last check: wrong','Last check: right'],noQuiz:'No check yet',g:{qk:'Past',ht:'Present',tl:'Future'}}};
 const lang = () => document.documentElement.lang === 'en' ? 'en' : 'vi', K = () => KT[lang()];
 const tl = f => lang() === 'en' ? f.en : f.t, ts = f => lang() === 'en' ? f.t : f.en, gl = g => K().g[g];
 const prog = f => { try { const id = HUB[f.id]; return {done: !!state.tt.done[id], quiz: has(state.tt.quiz, id) ? state.tt.quiz[id] : null}; } catch (e) { return {done: false, quiz: null}; } };
