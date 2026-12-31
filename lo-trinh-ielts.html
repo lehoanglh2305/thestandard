@@ -333,8 +333,8 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
     <p class="verdict" id="verdict" hidden></p>
     <p class="fine" id="fine"></p>
     <div class="cta">
-      <a class="btn" href="https://zalo.me/[da-go-so]" target="_blank" rel="noopener">Nhắn Zalo [da-go-so]</a>
-      <span class="fee">Học phí được báo riêng qua Zalo, tùy hình thức học: 1 kèm 1 hoặc nhóm, online hoặc offline tại [đã gỡ địa điểm].</span>
+      <a class="btn" href="index.html#apply">Đăng ký tư vấn</a>
+      <span class="fee">Học phí được báo riêng khi tư vấn, tùy hình thức học: 1 kèm 1 hoặc nhóm, online hoặc offline.</span>
     </div>
   </section>
 
@@ -406,7 +406,7 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
         <h2 class="sf-head" data-fvi="Đi từng bước đến đúng đích" data-fen="One step at a time, to the right goal">Đi từng bước đến đúng đích</h2>
       </div>
       <div class="sf-actions">
-        <a class="sf-btn sf-btn-main" href="https://zalo.me/[da-go-so]" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-fvi="Nhắn Zalo" data-fen="Message on Zalo">Nhắn Zalo</span></a>
+        <a class="sf-btn sf-btn-main" href="index.html#apply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-fvi="Đăng ký khóa học" data-fen="Apply for a course">Đăng ký khóa học</span></a>
         <a class="sf-btn sf-btn-ghost" href="mailto:lehoang.lh2305@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Gửi email" data-fen="Send email">Gửi email</span></a>
       </div>
     </div>
@@ -415,9 +415,8 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
         <img class="sf-logo" src="assets/logo-white.png" alt="The Standard" width="760" height="96">
         <p class="sf-tag" data-fvi="Từng bước, đúng lộ trình, đến đúng đích." data-fen="Step by step, on the right route, to the right goal.">Từng bước, đúng lộ trình, đến đúng đích.</p>
         <ul class="sf-contact">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Zalo [da-go-so]</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>lehoang.lh2305@gmail.com</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Online toàn quốc, offline tại [đã gỡ địa điểm]" data-fen="Online nationwide, offline in [đã gỡ địa điểm]">Online toàn quốc, offline tại [đã gỡ địa điểm]</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fvi="Học online toàn quốc" data-fen="Online, nationwide">Học online toàn quốc</span></li>
         </ul>
       </div>
       <nav class="sf-col" aria-label="Khoá học" data-fvl="Khoá học" data-fel="Courses">
@@ -617,11 +616,11 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
     else if(D >= mMin){
       need = Math.ceil(P.totMax / weeks) - CLASS_H;
       cls = 'warn';
-      txt = 'Có thể kịp hạn tháng ' + ym(state.deadline) + ' nếu tiến độ tốt. ' + (need <= 10 ? 'Để kịp cả theo mức chậm, nên tự học khoảng ' + need + ' giờ mỗi tuần.' : 'Để chắc chắn kịp, nên nhắn Zalo để tư vấn lịch học tăng cường.');
+      txt = 'Có thể kịp hạn tháng ' + ym(state.deadline) + ' nếu tiến độ tốt. ' + (need <= 10 ? 'Để kịp cả theo mức chậm, nên tự học khoảng ' + need + ' giờ mỗi tuần.' : 'Để chắc chắn kịp, nên đăng ký tư vấn lịch học tăng cường.');
     } else {
       need = Math.ceil(P.totMin / weeks) - CLASS_H;
       cls = 'bad';
-      txt = 'Khó kịp hạn tháng ' + ym(state.deadline) + ' với lịch hiện tại. ' + (need <= 10 ? 'Cần tự học ít nhất khoảng ' + need + ' giờ mỗi tuần, theo mức nhanh.' : 'Lịch 2 buổi mỗi tuần chưa đủ. Nên cân nhắc lùi hạn hoặc nhắn Zalo để tư vấn lịch học tăng cường.');
+      txt = 'Khó kịp hạn tháng ' + ym(state.deadline) + ' với lịch hiện tại. ' + (need <= 10 ? 'Cần tự học ít nhất khoảng ' + need + ' giờ mỗi tuần, theo mức nhanh.' : 'Lịch 2 buổi mỗi tuần chưa đủ. Nên cân nhắc lùi hạn hoặc đăng ký tư vấn lịch học tăng cường.');
     }
     v.className = 'verdict ' + cls; v.textContent = txt;
   }
@@ -812,6 +811,6 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
 <script src="assets/fx.js?v=20261223a" defer></script>
 <script src="assets/nav.js?v=20261222a" defer></script>
 <script src="assets/motion.js?v=20261223a" defer></script>
-<script src="assets/dem.js?v=20261228b" defer></script>
+<script src="assets/dem.js?v=20261231a" defer></script>
 </body>
 </html>
