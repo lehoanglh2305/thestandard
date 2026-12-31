@@ -44,13 +44,13 @@ h1{margin-top:28px;font:800 clamp(42px,8vw,72px)/1 var(--display);text-transform
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--on);font-weight:600;text-decoration:none}
 :root .btn{color:var(--canvas)}
 .btn.sec{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
-.grid{display:grid;gap:32px 48px;margin-top:28px;align-items:start}
-@media (min-width:800px){.grid{grid-template-columns:300px 1fr}}
-.cover{width:min(300px,70vw);height:auto;display:block;border-radius:6px;box-shadow:0 18px 36px -18px rgb(0 0 0/.55)}
-.card{padding:24px;border:1px solid var(--hairline);border-radius:20px;background:var(--surface-card)}
-.card h2{margin:0;font:800 32px/1.05 var(--display);text-transform:uppercase}
+.grid{display:grid;gap:32px 64px;margin-top:32px;align-items:center}
+@media (min-width:800px){.grid{grid-template-columns:380px 1fr}.grid h1{margin-top:0}}
+.cover{width:min(380px,78vw);height:auto;display:block;border-radius:4px;box-shadow:0 22px 40px -20px rgb(0 0 0/.6)}
+.by{margin-top:12px;font-weight:600}
+form{margin-top:28px;max-width:460px}
 label{display:block;margin-top:18px;font-weight:600}
-input{width:100%;min-height:52px;margin-top:6px;padding:0 16px;border:1.5px solid var(--muted);border-radius:12px;background:var(--canvas);color:var(--ink);font:400 18px/1.3 var(--sans)}
+input{width:100%;min-height:52px;margin-top:6px;padding:0 16px;border:0;border-bottom:2px solid var(--ink);border-radius:10px 10px 0 0;background:var(--surface-card);color:var(--ink);font:400 18px/1.3 var(--sans)}
 #code{font-size:22px;font-weight:600;text-transform:uppercase}
 .hint{margin-top:6px;font-size:16px;color:var(--muted)}
 #go{width:100%;margin-top:22px;min-height:54px;font-size:18px}
@@ -70,12 +70,13 @@ footer{margin-top:64px;padding:24px 0 40px;border-top:1px solid var(--hairline);
 </header>
 
 <main class="wrap">
+  <div class="grid">
+    <img class="cover" src="assets/sach-ngu-phap-bia.webp?v=2" width="744" height="1052" alt="Bìa sách The Standard Grammar, biên soạn bởi Thạc sĩ Lê Hoàng">
+    <div>
   <h1>The Standard Grammar</h1>
   <p class="lede">Sách ngữ pháp song ngữ Anh Việt, 42 Unit từ thành phần câu đến viết học thuật, có bài tập và đáp án. Sách dành cho học viên của The Standard.</p>
-  <div class="grid">
-    <img class="cover" src="assets/sach-ngu-phap-bia.webp" width="661" height="935" alt="Bìa sách The Standard Grammar">
-    <form class="card" id="f" novalidate>
-      <h2>Nhập mã để tải</h2>
+  <p class="by">Biên soạn: Thạc sĩ Lê Hoàng</p>
+    <form id="f" novalidate>
       <p class="warn" id="inapp" hidden>Bạn đang mở trang trong Zalo hoặc Facebook, nơi này thường chặn tải file. Hãy bấm nút ba chấm rồi chọn mở bằng Safari hoặc Chrome trước khi nhập mã.</p>
       <label for="name">Họ và tên</label>
       <input id="name" name="name" autocomplete="name" maxlength="60" required>
@@ -87,6 +88,7 @@ footer{margin-top:64px;padding:24px 0 40px;border-top:1px solid var(--hairline);
       <p id="again" hidden><a id="save" download="The Standard Grammar.pdf">Lưu file nếu máy chưa tự tải</a></p>
       <p class="hint">Tên và mã của bạn được in nhỏ ở cuối mỗi trang sách và được lưu lại để thầy quản lý mã.</p>
     </form>
+    </div>
   </div>
   <h2>Lưu ý</h2>
   <ul class="tips">
