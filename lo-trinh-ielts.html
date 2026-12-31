@@ -302,7 +302,7 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
   <section class="lid">
     <span class="stamp">Ước tính miễn phí</span>
     <h1>Lộ trình IELTS</h1>
-    <p>Chọn trình độ, mục tiêu và số giờ tự học để xem cần học bao lâu và khi nào có thể đạt điểm. Lịch học cố định 2 buổi mỗi tuần, mỗi buổi 1 giờ 30 phút.</p>
+    <p>Chọn trình độ, mục tiêu và số giờ tự học để xem cần học bao lâu và khi nào có thể đạt điểm. Lịch học cố định 2 buổi mỗi tuần, mỗi buổi 2 tiếng.</p>
   </section>
 
   <section class="card" aria-label="Thông tin của bạn">
@@ -376,7 +376,7 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
     </div>
     <div class="stabs" role="tablist" aria-label="Chọn giai đoạn" id="stabs"></div>
     <div class="skpanel" id="skpanel" role="tabpanel"></div>
-    <p class="sknote">Lịch dùng để tham khảo. Giáo viên điều chỉnh theo kết quả kiểm tra định kỳ của từng học viên. Một buổi 90 phút gồm: ôn bài cũ, học điểm mới, luyện tập, chữa bài và giao bài về nhà.</p>
+    <p class="sknote">Lịch dùng để tham khảo. Giáo viên điều chỉnh theo kết quả kiểm tra định kỳ của từng học viên. Một buổi 2 tiếng gồm: ôn bài cũ, học điểm mới, luyện tập, chữa bài và giao bài về nhà.</p>
   </section>
 
   <section class="card notes" aria-label="Lưu ý">
@@ -451,7 +451,7 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
 
 <script>
 (function(){
-  var CLASS_H = 3, WPM = 4.33;
+  var CLASS_H = 4, WPM = 4.33;
   var ORDER = ['pre','A1','A2','B1','B2','C1'];
   var LV = {
     pre:{min:0,max:0,name:'Mất gốc',sub:'chưa đạt A1'},
@@ -553,7 +553,7 @@ details .in{display:grid;gap:10px;margin-top:8px;font-size:15px;color:var(--moch
     document.querySelectorAll('#startPills .pill').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === state.start); });
     document.querySelectorAll('#targetPills .pill').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === state.target); b.disabled = idx(b.dataset.k) <= idx(state.start); });
     $('selfHrs').value = state.self; $('selfVal').textContent = state.self + ' giờ';
-    $('weekHint').textContent = 'Tổng ' + P.weekly + ' giờ mỗi tuần: 3 giờ trên lớp và ' + state.self + ' giờ tự học.' + (state.self < 3 ? ' Nên tự học ít nhất 3 giờ.' : '');
+    $('weekHint').textContent = 'Tổng ' + P.weekly + ' giờ mỗi tuần: ' + CLASS_H + ' giờ trên lớp và ' + state.self + ' giờ tự học.' + (state.self < 3 ? ' Nên tự học ít nhất 3 giờ.' : '');
 
     var mMin = P.toM(P.totMin), mMax = P.toM(P.totMax);
     var from = state.start === 'B1' ? 'B1 còn lỗ hổng' : (state.start === 'pre' ? 'mất gốc' : LV[state.start].name);
