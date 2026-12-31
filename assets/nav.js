@@ -17,6 +17,8 @@
         dvi: "Xem câu lớn lên từng lớp, 29 cấu trúc", den: "Watch a sentence grow, 29 structures" },
       { href: "vocab-flashcards.html", vi: "Vocab Flashcards", en: "Vocab Flashcards",
         dvi: "Thẻ từ, chính tả và gõ nhanh", den: "Flashcards, spelling and speed typing" },
+      { href: "sach-ngu-phap.html", vi: "Sách ngữ pháp", en: "Grammar book",
+        dvi: "The Standard Grammar, tải bằng mã học viên", den: "The Standard Grammar, download with a student code" },
       { href: "games/index.html", vi: "Trò chơi ngữ pháp", en: "Grammar games",
         dvi: "Đấu Tháp và Võ Đài, đấu với máy hoặc online", den: "Tower Battle and Arena, against the computer or online" }
     ] }
