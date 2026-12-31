@@ -1020,6 +1020,16 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .faq[open] summary .ico{transform:rotate(180deg)}
 .faq p{max-width:66ch;padding:0 20px 18px}
 .faq-more,.cv-ask{margin-top:20px}
+/* FAQ band: cobalt ground, cream cards, key facts marked */
+.faq-band{background:var(--cobalt);color:var(--cream)}
+.faq-band h2{text-wrap:balance}
+.faq-band .section-head .stamp,.faq-band .faq-more a{color:var(--cream)}
+.faq-band .faq{color:var(--cocoa);border-color:transparent}
+.faq-band .faq summary .ico{flex:none;box-sizing:content-box;width:20px;height:20px;padding:7px;border-radius:50%;background:var(--cobalt);color:var(--cream)}
+.faq-band .faq b{font-weight:600;padding:1px 3px;border-radius:4px;background:#ffd98a;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.faq-band .faq summary:focus-visible{outline-color:#ffd98a}
+.faq-band .faq-more a:focus-visible{outline-color:var(--cream)}
+@media (min-width:1024px){.faq-band .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto 1fr;column-gap:56px}.faq-band .section-head{margin-bottom:0}.faq-band .faq-list{grid-column:2;grid-row:1/3;max-width:none}}
 .role-head + ul{margin-top:12px}
 @media (prefers-reduced-motion:reduce){.faq summary .ico{transition:none}}
 </style>
@@ -1462,7 +1472,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
     </div>
   </div>
 </section>
-<section id="faq">
+<section id="faq" class="faq-band">
   <div class="inner">
     <div class="section-head">
       <span class="stamp reveal" data-vi="05 · Hỏi đáp" data-en="05 · Questions">05 · Hỏi đáp</span>
@@ -1471,43 +1481,43 @@ html.intro-on,html.intro-on body{overflow:hidden}
     <div class="faq-list">
       <details class="faq">
         <summary><span data-vi="Tôi nên chọn khóa nào?" data-en="Which course should I take?">Tôi nên chọn khóa nào?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Có bốn khóa: IELTS, TOEIC, APTIS mục tiêu B2 và tiếng Anh nền tảng. Nếu bạn chưa chắc, cứ điền trình độ hiện tại và điểm mục tiêu trong form. The Standard sẽ tư vấn khóa phù hợp." data-en="There are four courses: IELTS, TOEIC, APTIS with a B2 target, and Foundation English. If you are not sure, put your current level and target score in the form and the Standard will suggest one.">Có bốn khóa: IELTS, TOEIC, APTIS mục tiêu B2 và tiếng Anh nền tảng. Nếu bạn chưa chắc, cứ điền trình độ hiện tại và điểm mục tiêu trong form. The Standard sẽ tư vấn khóa phù hợp.</p>
+        <p data-vi="Có bốn khóa: <b>IELTS, TOEIC, APTIS mục tiêu B2 và tiếng Anh nền tảng</b>. Nếu bạn chưa chắc, cứ điền trình độ hiện tại và điểm mục tiêu trong form. The Standard sẽ tư vấn khóa phù hợp." data-en="There are four courses: <b>IELTS, TOEIC, APTIS with a B2 target, and Foundation English</b>. If you are not sure, put your current level and target score in the form and the Standard will suggest one.">Có bốn khóa: <b>IELTS, TOEIC, APTIS mục tiêu B2 và tiếng Anh nền tảng</b>. Nếu bạn chưa chắc, cứ điền trình độ hiện tại và điểm mục tiêu trong form. The Standard sẽ tư vấn khóa phù hợp.</p>
       </details>
       <details class="faq">
         <summary><span data-vi="Học online hay học trực tiếp?" data-en="Are lessons online or in person?">Học online hay học trực tiếp?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Các khóa trên trang này học 1 kèm 1 online qua Google Meet. Với IELTS, bạn có thể hỏi thêm về hình thức nhóm hoặc trực tiếp khi tư vấn." data-en="The courses on this page are 1 on 1 online, on Google Meet. For IELTS, you can ask about group or in person lessons during the consultation.">Các khóa trên trang này học 1 kèm 1 online qua Google Meet. Với IELTS, bạn có thể hỏi thêm về hình thức nhóm hoặc trực tiếp khi tư vấn.</p>
+        <p data-vi="Các khóa trên trang này học <b>1 kèm 1 online qua Google Meet</b>. Với IELTS, bạn có thể hỏi thêm về hình thức nhóm hoặc trực tiếp khi tư vấn." data-en="The courses on this page are <b>1 on 1 online, on Google Meet</b>. For IELTS, you can ask about group or in person lessons during the consultation.">Các khóa trên trang này học <b>1 kèm 1 online qua Google Meet</b>. Với IELTS, bạn có thể hỏi thêm về hình thức nhóm hoặc trực tiếp khi tư vấn.</p>
       </details>
       <details class="faq">
         <summary><span data-vi="Một tuần học mấy buổi?" data-en="How many lessons are there each week?">Một tuần học mấy buổi?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Lộ trình IELTS tính theo 2 buổi mỗi tuần, mỗi buổi 1 giờ 30 phút. Với các khóa khác, lịch được trao đổi khi tư vấn, dựa trên thời gian bạn điền trong form." data-en="The IELTS roadmap is based on 2 lessons a week, 90 minutes each. For the other courses, the schedule is discussed in the consultation, based on the times you give in the form.">Lộ trình IELTS tính theo 2 buổi mỗi tuần, mỗi buổi 1 giờ 30 phút. Với các khóa khác, lịch được trao đổi khi tư vấn, dựa trên thời gian bạn điền trong form.</p>
+        <p data-vi="Lộ trình IELTS tính theo <b>2 buổi mỗi tuần, mỗi buổi 1 giờ 30 phút</b>. Với các khóa khác, lịch được trao đổi khi tư vấn, dựa trên thời gian bạn điền trong form." data-en="The IELTS roadmap is based on <b>2 lessons a week, 90 minutes each</b>. For the other courses, the schedule is discussed in the consultation, based on the times you give in the form.">Lộ trình IELTS tính theo <b>2 buổi mỗi tuần, mỗi buổi 1 giờ 30 phút</b>. Với các khóa khác, lịch được trao đổi khi tư vấn, dựa trên thời gian bạn điền trong form.</p>
       </details>
-      <details class="faq">
+      <details class="faq" open>
         <summary><span data-vi="Có được học thử không?" data-en="Is there a trial lesson?">Có được học thử không?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Có. Mỗi học viên được học thử một buổi duy nhất." data-en="Yes. Each student can take one trial lesson only.">Có. Mỗi học viên được học thử một buổi duy nhất.</p>
+        <p data-vi="Có. Mỗi học viên được học thử <b>một buổi duy nhất</b>." data-en="Yes. Each student can take <b>one trial lesson only</b>.">Có. Mỗi học viên được học thử <b>một buổi duy nhất</b>.</p>
       </details>
-      <details class="faq">
+      <details class="faq" open>
         <summary><span data-vi="Nghỉ học có được học bù không?" data-en="Can I make up a missed lesson?">Nghỉ học có được học bù không?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Có, nếu bạn báo trước khoảng 4 đến 5 tiếng. Nếu bạn nghỉ đột xuất, không kịp báo trước, The Standard vẫn cho học bù một lần trong khóa học. Từ lần nghỉ đột xuất thứ hai, buổi đó không được học bù." data-en="Yes, if you give about 4 to 5 hours of notice. If something comes up suddenly and you cannot give that notice, one such lesson per course can still be made up. From the second time, the lesson is not made up.">Có, nếu bạn báo trước khoảng 4 đến 5 tiếng. Nếu bạn nghỉ đột xuất, không kịp báo trước, The Standard vẫn cho học bù một lần trong khóa học. Từ lần nghỉ đột xuất thứ hai, buổi đó không được học bù.</p>
+        <p data-vi="Có, nếu bạn <b>báo trước khoảng 4 đến 5 tiếng</b>. Nếu bạn nghỉ đột xuất, không kịp báo trước, The Standard vẫn cho <b>học bù một lần trong khóa học</b>. Từ lần nghỉ đột xuất thứ hai, buổi đó không được học bù." data-en="Yes, if you give <b>about 4 to 5 hours of notice</b>. If something comes up suddenly and you cannot give that notice, <b>one such lesson per course can still be made up</b>. From the second time, the lesson is not made up.">Có, nếu bạn <b>báo trước khoảng 4 đến 5 tiếng</b>. Nếu bạn nghỉ đột xuất, không kịp báo trước, The Standard vẫn cho <b>học bù một lần trong khóa học</b>. Từ lần nghỉ đột xuất thứ hai, buổi đó không được học bù.</p>
       </details>
       <details class="faq">
         <summary><span data-vi="Học phí bao nhiêu?" data-en="How much does it cost?">Học phí bao nhiêu?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Học phí được báo riêng khi tư vấn, tùy khóa và hình thức học." data-en="Fees are given privately in the consultation and depend on the course and the lesson format.">Học phí được báo riêng khi tư vấn, tùy khóa và hình thức học.</p>
+        <p data-vi="Học phí được <b>báo riêng khi tư vấn</b>, tùy khóa và hình thức học." data-en="Fees are <b>given privately in the consultation</b> and depend on the course and the lesson format.">Học phí được <b>báo riêng khi tư vấn</b>, tùy khóa và hình thức học.</p>
       </details>
-      <details class="faq">
+      <details class="faq" open>
         <summary><span data-vi="Thanh toán như thế nào?" data-en="How do I pay?">Thanh toán như thế nào?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Bạn chuyển khoản bằng mã QR. The Standard gửi mã riêng cho bạn sau khi hai bên thống nhất khóa học." data-en="You pay by bank transfer with a QR code. The Standard sends you the code privately once you both agree on the course.">Bạn chuyển khoản bằng mã QR. The Standard gửi mã riêng cho bạn sau khi hai bên thống nhất khóa học.</p>
+        <p data-vi="Bạn <b>chuyển khoản bằng mã QR</b>. The Standard gửi mã riêng cho bạn sau khi hai bên thống nhất khóa học." data-en="You pay by <b>bank transfer with a QR code</b>. The Standard sends you the code privately once you both agree on the course.">Bạn <b>chuyển khoản bằng mã QR</b>. The Standard gửi mã riêng cho bạn sau khi hai bên thống nhất khóa học.</p>
       </details>
       <details class="faq">
         <summary><span data-vi="Điền form xong thì sao?" data-en="What happens after I send the form?">Điền form xong thì sao?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="The Standard sẽ liên hệ qua điện thoại hoặc Zalo để tư vấn lộ trình. Sau khi hai bên thống nhất, bạn bắt đầu học." data-en="The Standard contacts you by phone or Zalo to suggest a study path. Once you both agree on it, lessons start.">The Standard sẽ liên hệ qua điện thoại hoặc Zalo để tư vấn lộ trình. Sau khi hai bên thống nhất, bạn bắt đầu học.</p>
+        <p data-vi="The Standard sẽ <b>liên hệ qua điện thoại hoặc Zalo</b> để tư vấn lộ trình. Sau khi hai bên thống nhất, bạn bắt đầu học." data-en="The Standard <b>contacts you by phone or Zalo</b> to suggest a study path. Once you both agree on it, lessons start.">The Standard sẽ <b>liên hệ qua điện thoại hoặc Zalo</b> để tư vấn lộ trình. Sau khi hai bên thống nhất, bạn bắt đầu học.</p>
       </details>
       <details class="faq">
         <summary><span data-vi="Phần tự học và trò chơi có mất phí không?" data-en="Are the study tools and games free?">Phần tự học và trò chơi có mất phí không?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Không. Bạn dùng miễn phí và không cần tạo tài khoản. Tiến độ được lưu trên chính máy của bạn, nên máy khác sẽ không thấy." data-en="Yes, they are free and need no account. Progress is saved on your own device, so another device will not show it.">Không. Bạn dùng miễn phí và không cần tạo tài khoản. Tiến độ được lưu trên chính máy của bạn, nên máy khác sẽ không thấy.</p>
+        <p data-vi="Không. Bạn dùng <b>miễn phí và không cần tạo tài khoản</b>. Tiến độ được lưu trên chính máy của bạn, nên máy khác sẽ không thấy." data-en="Yes, they are <b>free and need no account</b>. Progress is saved on your own device, so another device will not show it.">Không. Bạn dùng <b>miễn phí và không cần tạo tài khoản</b>. Tiến độ được lưu trên chính máy của bạn, nên máy khác sẽ không thấy.</p>
       </details>
       <details class="faq">
         <summary><span data-vi="Có dùng trên điện thoại được không?" data-en="Can I use it on my phone?">Có dùng trên điện thoại được không?</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p data-vi="Được. Bạn có thể thêm The Standard vào màn hình chính như một ứng dụng. <a href=&quot;cai-dat.html&quot;>Xem cách cài</a>." data-en="Yes. You can add The Standard to your home screen like an app. <a href=&quot;cai-dat.html&quot;>See how to install it</a> (in Vietnamese).">Được. Bạn có thể thêm The Standard vào màn hình chính như một ứng dụng. <a href="cai-dat.html">Xem cách cài</a>.</p>
+        <p data-vi="Được. Bạn có thể <b>thêm The Standard vào màn hình chính</b> như một ứng dụng. <a href=&quot;cai-dat.html&quot;>Xem cách cài</a>." data-en="Yes. You can <b>add The Standard to your home screen</b> like an app. <a href=&quot;cai-dat.html&quot;>See how to install it</a> (in Vietnamese).">Được. Bạn có thể <b>thêm The Standard vào màn hình chính</b> như một ứng dụng. <a href="cai-dat.html">Xem cách cài</a>.</p>
       </details>
     </div>
     <p class="faq-more"><span data-vi="Còn câu hỏi khác?" data-en="Have another question?">Còn câu hỏi khác?</span> <a href="mailto:lehoang.lh2305@gmail.com" data-vi="Gửi email cho the Standard" data-en="Email the Standard">Gửi email cho the Standard</a>.</p>
