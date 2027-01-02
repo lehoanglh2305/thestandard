@@ -94,6 +94,7 @@
   /* ---------- in the browser ---------- */
   var doc = root.document;
   var parts = location.pathname.split("/"), page = parts.pop() || "index.html";
+  if (page.indexOf(".") < 0) page += ".html";  // some hosts drop .html from the address
   if (parts[parts.length - 1] === "games") { BASE = "../"; page = "games/" + page; }
   else if (page === "index.html") page = "./";
   function lang() { return (doc.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
