@@ -15,8 +15,8 @@
   var isLesson = /\/ngu-phap\//.test(location.pathname);
 
   /* which blocks rise in, per page type; siblings in the same parent are staggered */
-  var isRoad = /\/(route-map|lo-trinh-ielts)\.html$/.test(location.pathname);
-  var isHub = /\/learning-hub\.html$/.test(location.pathname);
+  var isRoad = /\/(route-map|lo-trinh-ielts)(\.html)?$/.test(location.pathname);
+  var isHub = /\/learning-hub(\.html)?$/.test(location.pathname);
   var REVEAL = isLesson ? [
     "main > section > h2", "main > section > .intro", "main > section .tlc", "main > section .ex > li",
     "main > section .note", "main > section .card", "main > section table"
